@@ -14,8 +14,7 @@
         <% } %>
     </header>
     <article class="rendered">
-        <%- page.content %>
+        <%- page.title === 'Publications' ? publication_index(page.content) : page.content %>
     </article>
     <%- partial('_partial/footer') %>
-    <% if (page.title === 'Publications') { %><%- theme_js('js/publist-tidy.js') %><% } %>
 </div>

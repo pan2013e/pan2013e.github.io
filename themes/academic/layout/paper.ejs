@@ -4,13 +4,10 @@
         <% if (page.venue) { %><p class="kicker"><%- page.venue %></p><% } %>
         <h1><%= page.title %></h1>
         <p class="paper-authors"><%- page.authors %></p>
-        <% const plinks = [];
-           if (page.pdf) plinks.push({ name: 'PDF', url: page.pdf });
-           if (page.code) plinks.push({ name: 'Code', url: page.code });
-           (page.extra_links || []).forEach(l => plinks.push(l)); %>
-        <% if (plinks.length) { %>
-        <p class="paper-links">
-            <% plinks.forEach(function (l) { %><a href="<%- url_for(l.url) %>" data-no-icon target="_blank" rel="noopener"><%= l.name %></a><% }); %>
+        <% const links = paper_resources(page); %>
+        <% if (links.length) { %>
+        <p class="resource-links paper-links">
+            <%- partial('_partial/resource-links', { links: links }) %>
         </p>
         <% } %>
     </header>

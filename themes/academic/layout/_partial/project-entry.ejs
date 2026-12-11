@@ -17,8 +17,18 @@
         <% if (item.year) { %><span class="row-aside"><%= item.year %></span><% } %>
     </div>
     <p class="row-sub project-summary"><%- item.summary %></p>
-    <p class="meta-line">
-        <% if (item.stack && item.stack.length) { %><span class="meta-fact"><%= item.stack.join(', ') %></span><% } %>
-        <% links.forEach(function (l) { %><a href="<%- url_for(l.url) %>" data-no-icon<% if (isExternal(l.url)) { %> target="_blank" rel="noopener"<% } %>><%= l.name %></a><% }); %>
-    </p>
+    <% if ((item.stack && item.stack.length) || links.length) { %>
+    <div class="project-meta">
+        <% if (item.stack && item.stack.length) { %>
+        <ul class="tag-list" aria-label="Technologies">
+            <% item.stack.forEach(function (tag) { %><li><%= tag %></li><% }); %>
+        </ul>
+        <% } %>
+        <% if (links.length) { %>
+        <p class="resource-links">
+            <%- partial('_partial/resource-links', { links: links }) %>
+        </p>
+        <% } %>
+    </div>
+    <% } %>
 </li>

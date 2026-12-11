@@ -11,7 +11,7 @@
 <%# Every link here navigates the whole tab: data-no-window keeps the home
     page's floating-window handler from intercepting site navigation. %>
 <header class="site-header">
-    <a class="site-brand" href="<%- config.root %>" data-no-window<% if (isHome) { %> aria-current="page"<% } %>><%= config.name %></a>
+    <a class="site-brand" href="<%- config.root %>" data-no-window<% if (isHome) { %> aria-current="page"<% } %>><%= isHome ? 'Home' : config.name %></a>
     <nav class="site-menu" aria-label="Site">
         <ul>
             <% items.forEach(function (item) { %>

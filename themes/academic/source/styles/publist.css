@@ -128,18 +128,19 @@
     padding-top: 0.5rem;
     pointer-events: none;
 }
-/* The entry title already links to the paper page, so [paper] is redundant.
-   [bibtex] is not — keep it. */
-.pub-links a[href] {
-    display: none;
+.pub-list .pub-block .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
 }
 
-/* These two carry no href — they are clipboard/disclosure controls the plugin
-   wires up in JS — so the rule above leaves them alone. */
+/* The plugin wires up the clipboard and abstract actions. */
 .pub-links .pub-link-bibtex,
 .pub-links .pub-link-abstract {
     display: inline-block;
-    margin-right: 0.6em;
+    margin-inline-start: 0.25rem;
     font-family: var(--font-sans);
     font-size: 0.78rem;
     letter-spacing: 0.03em;
@@ -165,7 +166,7 @@
 
 /* Beats main.css's a[target="_blank"]:not(...)::after, which marks off-site
    links: in this list every title and venue would carry the mark. */
-:root .pub-list a[target]::after {
+:root .pub-list a[target]:not(.resource-link)::after {
     content: none;
 }
 
@@ -301,15 +302,16 @@
     height: auto;
     padding: 0.3rem 0.6rem;
     border: 1px solid var(--rule);
-    border-radius: 0.45rem;
-    background: var(--background);
+    border-radius: 999px;
+    background: var(--tint);
     color: var(--accent-strong);
     font: 500 0.85rem/1.4 var(--font-sans);
 }
 
 :root .publist-search-panel details > summary[aria-haspopup="true"]:hover,
 :root .publist-search-panel details[open] > summary[aria-haspopup="true"] {
-    background: var(--tint);
+    border-color: var(--accent);
+    background: var(--surface);
 }
 
 :root .publist-search-panel details > summary[aria-haspopup="true"]:focus-visible {
