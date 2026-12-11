@@ -33,30 +33,8 @@
     - name: Releases
       url: https://github.com/pan2013e/meta-harness/releases
 
-- name: Burst Frame Deduplicator
-  year: 2026
-  stack: [Rust, SwiftUI, GTK, WASM, ONNX]
-  summary: >-
-    Culls burst photos into posture-aware similarity stacks and recommends
-    keepers by scoring sharpness, exposure and framing. Native macOS and Linux
-    apps, a CLI and a static WebAssembly edition, with CPU/GPU back-ends
-    selected per machine.
-  links:
-    - name: GitHub
-      url: https://github.com/pan2013e/burst-frame-deduplicator
-
-- name: vLLM logits processors
-  year: 2025
-  stack: [Python, vLLM]
-  summary: >-
-    A collection of custom logits processors for the vLLM inference engine,
-    used in research and day-to-day work.
-  links:
-    - name: GitHub
-      url: https://github.com/pan2013e/vllm-logits-processors
-
 - name: ZJU Beamer template
-  year: 2020–
+  year: 2020
   featured: true
   stack: [LaTeX]
   summary: >-
@@ -65,32 +43,3 @@
   links:
     - name: GitHub
       url: https://github.com/pan2013e/ZJU-beamer-template
-
-- name: SE response letter
-  year: 2025
-  stack: [LaTeX]
-  summary: >-
-    A LaTeX template for revision response letters at software-engineering
-    conferences and journals.
-  links:
-    - name: GitHub
-      url: https://github.com/pan2013e/SE-Response-Letter
-
-- name: rv6
-  year: 2023
-  stack: [Rust, RISC-V]
-  summary: >-
-    A RISC-V operating system kernel written in Rust, running on QEMU.
-  links:
-    - name: GitHub
-      url: https://github.com/pan2013e/rv6
-
-- name: MiniSQL
-  year: 2021
-  stack: [C++]
-  summary: >-
-    A small relational DBMS implementing a subset of standard SQL, built for
-    the Database Systems course at Zhejiang University.
-  links:
-    - name: GitHub
-      url: https://github.com/pan2013e/MiniSQL
