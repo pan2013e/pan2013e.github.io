@@ -9,18 +9,18 @@
         g.items.push(p);
     });
 %>
-<div class="page wide-projects">
+<div class="page">
     <%- partial('_partial/site-header') %>
-    <header class="post header right">
+    <header class="page-header">
         <h1><%= page.title %></h1>
         <% if (page.description) { %><p class="page-lede"><%- page.description %></p><% } %>
     </header>
-    <% groups.forEach(function (group) { %>
-    <h2 class="left"><%= group.name %></h2>
-    <section class="right" aria-label="<%= group.name %>">
-        <div class="project-list">
+    <% groups.forEach(function (group, i) { %>
+    <section class="section" aria-labelledby="h-group-<%= i %>">
+        <div class="section-head"><h2 id="h-group-<%= i %>"><%= group.name %></h2></div>
+        <ul class="row-list project-list">
             <% group.items.forEach(function (item) { %><%- partial('_partial/project-entry', { item: item }) %><% }); %>
-        </div>
+        </ul>
     </section>
     <% }); %>
     <%- partial('_partial/footer') %>

@@ -9,32 +9,25 @@
 %>
 <div class="page">
     <%- partial('_partial/site-header', { section: '/blog' }) %>
-    <%- partial('_partial/post-nav', { back: { url: '/blog', label: 'Blog' } }) %>
-    <header class="post header right">
+    <header class="page-header">
         <h1><%= page.title %></h1>
-        <p class="post-meta">
+        <p class="meta-line">
             <time datetime="<%= date(page.date, 'YYYY-MM-DD') %>"><%= date(page.date, 'D MMMM YYYY') %></time>
-            <span aria-hidden="true">&middot;</span>
             <span><%= reading_minutes(page.content) %> min read</span>
             <% if (page.updated && date(page.updated, 'YYYY-MM-DD') !== date(page.date, 'YYYY-MM-DD')) { %>
-            <span aria-hidden="true">&middot;</span>
             <span>Updated <time datetime="<%= date(page.updated, 'YYYY-MM-DD') %>"><%= date(page.updated, 'D MMM YYYY') %></time></span>
             <% } %>
-            <% if (tags.length) { %>
-            <span aria-hidden="true">&middot;</span>
-            <span class="post-tags"><%= tags.join(', ') %></span>
-            <% } %>
+            <% if (tags.length) { %><span class="post-tags"><%= tags.join(', ') %></span><% } %>
         </p>
     </header>
-    <div class="rendered">
+    <article class="rendered">
         <%- page.content %>
-    </div>
+    </article>
     <% if (newer || older) { %>
-    <nav class="post-pager right" aria-label="More posts">
+    <nav class="post-pager" aria-label="More posts">
         <% if (older) { %><a class="pager-older" href="<%- config.root %><%- older.path %>"><span class="pager-label">Previous</span><%= older.title %></a><% } else { %><span></span><% } %>
         <% if (newer) { %><a class="pager-newer" href="<%- config.root %><%- newer.path %>"><span class="pager-label">Next</span><%= newer.title %></a><% } %>
     </nav>
     <% } %>
     <%- partial('_partial/footer') %>
-    <%- theme_js('js/format-two-columns.js') %>
 </div>

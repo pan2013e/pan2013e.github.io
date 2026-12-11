@@ -95,7 +95,7 @@ hexo.extend.helper.register('posts_by_layout', function (layout) {
 /*
  * Whether a nav item is the current section. Matching is by path prefix on
  * the page's own path, so /posts/<paper> pages light up "Publications" only
- * via an explicit `section` in their layout (see post-nav.ejs).
+ * via an explicit `section` in their layout.
  */
 hexo.extend.helper.register('nav_is_active', function (item, page, section) {
     if (section && item.match) return item.match === section;

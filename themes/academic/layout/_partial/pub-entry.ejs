@@ -13,18 +13,20 @@
     // conferences, journals and preprints all format the same way.
     const series = String(item.venue || '').split(/[:']/)[0].trim();
     const venueShort = series ? `${series} ’${date(item.date, 'YY')}` : date(item.date, 'YYYY');
+    const isExternal = (u) => /^https?:/.test(u) || /\.pdf$/i.test(u);
 %>
-<%# Same row as a CV entry: title left, venue flush right where the dates sit,
-    so every section on the page shares one left edge. %>
+<%# Three lines, one left edge: title, authors, then a meta line with the venue
+    and every link. The venue keeps the right-hand column that dates use in
+    the CV sections, so the eye can run down one column of years. %>
 <li class="row-item">
     <div class="row-head">
         <a class="entry-title" href="<%- config.root %><%- item.path %>"><%= item.title %></a>
         <span class="row-aside" title="<%= item.venue %>"><%= venueShort %></span>
     </div>
-    <p class="row-sub">
-        <% if (authors) { %><span class="entry-authors"><%- authors %></span><% } %>
-        <% links.forEach(function (l) { %>
-        <a class="inline-link" href="<%- url_for(l.url) %>" data-no-icon<% if (/^https?:/.test(l.url) || /\.pdf$/i.test(l.url)) { %> target="_blank" rel="noopener"<% } %>><%= l.name %></a>
-        <% }); %>
+    <% if (authors) { %><p class="row-sub entry-authors"><%- authors %></p><% } %>
+    <% if (links.length) { %>
+    <p class="meta-line">
+        <% links.forEach(function (l) { %><a href="<%- url_for(l.url) %>" data-no-icon<% if (isExternal(l.url)) { %> target="_blank" rel="noopener"<% } %>><%= l.name %></a><% }); %>
     </p>
+    <% } %>
 </li>

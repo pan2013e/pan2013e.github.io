@@ -1,15 +1,13 @@
-<div class="page<%= page.wide ? ' wide' : '' %>">
+<div class="page">
     <%- partial('_partial/site-header', { section: '/projects' }) %>
-    <%- partial('_partial/post-nav', { back: { url: '/projects', label: 'Projects' } }) %>
-    <header class="post header right">
+    <header class="page-header">
         <h1><%= page.title %></h1>
         <% if (page.link) { %>
-        <p class="entry-meta"><a href="<%- page.link %>"><%= page.link %></a></p>
+        <p class="meta-line"><a href="<%- page.link %>"><%= page.link %></a></p>
         <% } %>
     </header>
-    <div class="rendered">
+    <article class="rendered">
         <%- page.content %>
-    </div>
+    </article>
     <%- partial('_partial/footer') %>
-    <%- theme_js('js/format-two-columns.js') %>
 </div>

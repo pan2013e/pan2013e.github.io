@@ -1,28 +1,24 @@
 <%
-    const links = item.links || [];
+    const links = (item.links || []).slice();
+    if (item.page) links.push({ name: item.page_label || 'Write-up', url: item.page });
     // The name links to the write-up when there is one, else the primary link.
     const titleHref = item.page || (links[0] && links[0].url) || null;
     const isExternal = (u) => /^https?:/.test(u || '');
 %>
-<article class="project-item">
-    <header class="project-head">
-        <h3 class="project-name">
+<%# Same shape as a publication: name with the year in the date column, a
+    one-line summary, then a meta line — stack in grey, links in the accent. %>
+<li class="row-item project-item">
+    <div class="row-head">
+        <h3 class="entry-title project-name">
             <% if (titleHref) { %>
             <a href="<%- url_for(titleHref) %>" data-no-icon<% if (isExternal(titleHref)) { %> target="_blank" rel="noopener"<% } %>><%= item.name %></a>
             <% } else { %><%= item.name %><% } %>
         </h3>
-        <% if (item.year) { %><span class="project-year"><%= item.year %></span><% } %>
-    </header>
-    <p class="project-summary"><%- item.summary %></p>
-    <p class="project-meta">
-        <% if (item.stack && item.stack.length) { %>
-        <span class="project-stack"><%= item.stack.join(' · ') %></span>
-        <% } %>
-        <span class="entry-links">
-            <% links.forEach(function (l) { %>
-            <a href="<%- url_for(l.url) %>" data-no-icon<% if (isExternal(l.url)) { %> target="_blank" rel="noopener"<% } %>><%= l.name %></a>
-            <% }); %>
-            <% if (item.page) { %><a href="<%- url_for(item.page) %>"><%= item.page_label || 'Write-up' %></a><% } %>
-        </span>
+        <% if (item.year) { %><span class="row-aside"><%= item.year %></span><% } %>
+    </div>
+    <p class="row-sub project-summary"><%- item.summary %></p>
+    <p class="meta-line">
+        <% if (item.stack && item.stack.length) { %><span class="meta-fact"><%= item.stack.join(', ') %></span><% } %>
+        <% links.forEach(function (l) { %><a href="<%- url_for(l.url) %>" data-no-icon<% if (isExternal(l.url)) { %> target="_blank" rel="noopener"<% } %>><%= l.name %></a><% }); %>
     </p>
-</article>
+</li>

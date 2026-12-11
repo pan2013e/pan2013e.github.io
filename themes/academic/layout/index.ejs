@@ -31,76 +31,75 @@
 %>
 <div class="page index">
     <%- partial('_partial/site-header') %>
-    <%# The slot is a fixed-height grid item; the portrait inside it is taken
-        out of flow and anchored to the slot's right edge. Photos therefore
-        differ in width without ever resizing the grid track — which is what
-        made the whole page flash on every click — and a landscape shot simply
-        extends further left into the margin. %>
-    <div class="header left avatar-slot">
-        <div class="avatar-img" id="avatar-rotator" role="img"
-             aria-label="Portrait of <%= config.name %>" data-root="<%- config.root %>">
-            <% avatarPool.forEach(function (item) { %>
-            <template class="avatar-option" data-src="<%= item.src %>" data-caption="<%= item.caption || '' %>"></template>
-            <% }); %>
-            <div class="avatar-spinner" aria-hidden="true"></div>
-            <div class="avatar-caption"></div>
-            <% if (avatarPool.length > 1) { %>
-            <div class="avatar-hint" aria-hidden="true">click to browse</div>
+    <%# Text and portrait share one header row. The photo box has a fixed
+        size and crops whatever picture is shown (background-size: cover),
+        so cycling through landscape travel shots never moves the text. %>
+    <header class="hero">
+        <div class="hero-text">
+            <h1><%= config.name %></h1>
+            <% if (profile.headline) { %><p class="site-headline"><%- profile.headline %></p><% } %>
+            <p class="site-bio"><%- profile.bio || config.description %></p>
+            <% if (profile.open_to) { %><p class="site-open-to"><%- profile.open_to %></p><% } %>
+            <nav class="profile-links" aria-label="Profile links">
+                <ul>
+                    <% theme.social.forEach(function (item) { %>
+                    <% if (item.email) { %>
+                    <%
+                        // Two layers, so the page never carries a usable address:
+                        //   1. "@" and "." become " at " / " dot ", defeating the
+                        //      \S+@\S+ pattern harvesters scan for;
+                        //   2. that string is base64'd, so a harvester matching the
+                        //      spelled-out form finds nothing either.
+                        // Decoding the attribute still only yields the spelled-out
+                        // text. data-nosnippet keeps it out of search snippets.
+                        const spelled = item.email.replace(/@/g, ' at ').replace(/\./g, ' dot ');
+                        const packed = Buffer.from(spelled, 'utf8').toString('base64');
+                    %>
+                    <li class="email-item" data-icon="<%= item.icon || '' %>" data-nosnippet>
+                        <button type="button" class="email-reveal" aria-expanded="false"
+                                aria-describedby="email-address" data-e="<%= packed %>"><%= item.name %></button>
+                        <%# The <noscript> deliberately does NOT carry the address.
+                            A server cannot tell a scripting-less human from a
+                            scripting-less harvester, and most harvesters are the
+                            latter — putting the spelled-out form here would hand it
+                            to every one of them, undoing the encoding above. %>
+                        <span class="email-box" id="email-address" role="tooltip">
+                            <noscript>enable JavaScript, or see CV</noscript>
+                        </span>
+                    </li>
+                    <% } else { %>
+                    <%# `nofollow: true` marks a destination this site should not
+                        vouch for or advertise to crawlers. hexo-autonofollow only
+                        touches off-site links, and /photography is same-origin
+                        (a separate repo on the same domain), so it needs saying
+                        here. Pairs with the robots.txt disallow. %>
+                    <li data-icon="<%= item.icon || '' %>"><a href="<%- item.url %>" data-no-icon<% if (/^https?:/.test(item.url)) { %> target="_blank" rel="noopener"<% } else if (item.nofollow) { %> rel="nofollow noopener"<% } %>><%= item.name %></a></li>
+                    <% } %>
+                    <% }); %>
+                </ul>
+            </nav>
+        </div>
+        <div class="hero-photo avatar-slot">
+            <div class="avatar-img" id="avatar-rotator" role="img"
+                 aria-label="Portrait of <%= config.name %>" data-root="<%- config.root %>">
+                <% avatarPool.forEach(function (item) { %>
+                <template class="avatar-option" data-src="<%= item.src %>" data-caption="<%= item.caption || '' %>"></template>
+                <% }); %>
+                <div class="avatar-spinner" aria-hidden="true"></div>
+                <div class="avatar-caption"></div>
+                <% if (avatarPool.length > 1) { %>
+                <div class="avatar-hint" aria-hidden="true">click to browse</div>
+                <% } %>
+            </div>
+            <% if (headshot && headshot.src) { %>
+            <%# Only fetched when scripting is off — with JS the portrait is a CSS
+                background applied by avatar.js, so this costs nothing. %>
+            <noscript>
+                <img class="nojs-portrait" draggable="false" src="<%- url_for(headshot.src) %>"
+                     width="200" height="267" alt="<%= config.name %>">
+            </noscript>
             <% } %>
         </div>
-        <% if (headshot && headshot.src) { %>
-        <%# Only fetched when scripting is off — with JS the portrait is a CSS
-            background applied by avatar.js, so this costs nothing. %>
-        <noscript>
-            <img class="nojs-portrait" draggable="false" src="<%- url_for(headshot.src) %>"
-                 width="200" height="267" alt="<%= config.name %>">
-        </noscript>
-        <% } %>
-    </div>
-
-    <header class="header right">
-        <h1><%= config.name %></h1>
-        <% if (profile.headline) { %><p class="site-headline"><%- profile.headline %></p><% } %>
-        <p class="site-bio"><%- profile.bio || config.description %></p>
-        <% if (profile.open_to) { %><p class="site-open-to"><%- profile.open_to %></p><% } %>
-        <nav class="profile-links" aria-label="Profile links">
-            <ul>
-                <% theme.social.forEach(function (item) { %>
-                <% if (item.email) { %>
-                <%
-                    // Two layers, so the page never carries a usable address:
-                    //   1. "@" and "." become " at " / " dot ", defeating the
-                    //      \S+@\S+ pattern harvesters scan for;
-                    //   2. that string is base64'd, so a harvester matching the
-                    //      spelled-out form finds nothing either.
-                    // Decoding the attribute still only yields the spelled-out
-                    // text. data-nosnippet keeps it out of search snippets.
-                    const spelled = item.email.replace(/@/g, ' at ').replace(/\./g, ' dot ');
-                    const packed = Buffer.from(spelled, 'utf8').toString('base64');
-                %>
-                <li class="email-item" data-icon="<%= item.icon || '' %>" data-nosnippet>
-                    <button type="button" class="email-reveal" aria-expanded="false"
-                            aria-describedby="email-address" data-e="<%= packed %>"><%= item.name %></button>
-                    <%# The <noscript> deliberately does NOT carry the address.
-                        A server cannot tell a scripting-less human from a
-                        scripting-less harvester, and most harvesters are the
-                        latter — putting the spelled-out form here would hand it
-                        to every one of them, undoing the encoding above. %>
-                    <span class="email-box" id="email-address" role="tooltip">
-                        <noscript>enable JavaScript, or see CV</noscript>
-                    </span>
-                </li>
-                <% } else { %>
-                <%# `nofollow: true` marks a destination this site should not
-                    vouch for or advertise to crawlers. hexo-autonofollow only
-                    touches off-site links, and /photography is same-origin
-                    (a separate repo on the same domain), so it needs saying
-                    here. Pairs with the robots.txt disallow. %>
-                <li data-icon="<%= item.icon || '' %>"><a href="<%- item.url %>" data-no-icon<% if (/^https?:/.test(item.url)) { %> target="_blank" rel="noopener"<% } else if (item.nofollow) { %> rel="nofollow noopener"<% } %>><%= item.name %></a></li>
-                <% } %>
-                <% }); %>
-            </ul>
-        </nav>
     </header>
 
     <% if (avatarPool.length > 0) { %>
@@ -114,8 +113,8 @@
     <% order.forEach(function (key) { %>
 
     <% if (key === 'news' && news.length > 0) { %>
-    <h2 class="updates left">News</h2>
-    <section class="updates right" aria-label="News">
+    <section class="section updates" aria-labelledby="h-news">
+        <div class="section-head"><h2 id="h-news">News</h2></div>
         <ul class="row-list">
             <% news.each(function (item) { %><%- partial('_partial/article-excerpt', { item: item }) %><% }); %>
         </ul>
@@ -123,8 +122,8 @@
     <% } %>
 
     <% if (key === 'experience' && (info.experience || []).length > 0) { %>
-    <h2 class="experience left">Experience</h2>
-    <section class="experience right" aria-label="Experience">
+    <section class="section experience" aria-labelledby="h-experience">
+        <div class="section-head"><h2 id="h-experience">Experience</h2></div>
         <ul class="cv-list">
             <% info.experience.forEach(function (item) { %>
             <%- partial('_partial/cv-entry', { item: item, title: item.role, org: item.institution }) %>
@@ -134,8 +133,8 @@
     <% } %>
 
     <% if (key === 'education' && (info.education || []).length > 0) { %>
-    <h2 class="education left">Education</h2>
-    <section class="education right" aria-label="Education">
+    <section class="section education" aria-labelledby="h-education">
+        <div class="section-head"><h2 id="h-education">Education</h2></div>
         <ul class="cv-list">
             <% info.education.forEach(function (item) { %>
             <%- partial('_partial/cv-entry', { item: item, title: item.degree, org: item.institution }) %>
@@ -145,14 +144,14 @@
     <% } %>
 
     <% if (key === 'publications' && selected.length > 0) { %>
-    <%# The link is a sibling of the heading, not part of it: "Full list" is
-        navigation, and burying it inside the <h2> put it in the heading text
-        for screen readers and search engines alike. %>
-    <div class="publication left">
-        <h2>Selected Publications</h2>
-        <a class="section-sub" href="<%- config.root %>publications" data-no-window>All publications</a>
-    </div>
-    <section class="publication right" aria-label="Selected publications">
+    <%# The "All …" link is a sibling of the heading, not part of it: it is
+        navigation, and inside the <h2> it would become heading text for
+        screen readers and search engines. %>
+    <section class="section publication" aria-labelledby="h-publications">
+        <div class="section-head">
+            <h2 id="h-publications">Selected Publications</h2>
+            <a class="section-more" href="<%- config.root %>publications" data-no-window>All publications</a>
+        </div>
         <ul class="row-list">
             <% selected.forEach(function (item) { %><%- partial('_partial/pub-entry', { item: item }) %><% }); %>
         </ul>
@@ -160,27 +159,27 @@
     <% } %>
 
     <% if (key === 'projects' && featured.length > 0) { %>
-    <div class="projects left">
-        <h2>Projects</h2>
-        <% if (allProjects.length > featured.length) { %>
-        <a class="section-sub" href="<%- config.root %>projects" data-no-window>All <%= allProjects.length %> projects</a>
-        <% } %>
-    </div>
-    <section class="projects right" aria-label="Featured projects">
-        <div class="project-list">
-            <% featured.forEach(function (item) { %><%- partial('_partial/project-entry', { item: item }) %><% }); %>
+    <section class="section projects" aria-labelledby="h-projects">
+        <div class="section-head">
+            <h2 id="h-projects">Projects</h2>
+            <% if (allProjects.length > featured.length) { %>
+            <a class="section-more" href="<%- config.root %>projects" data-no-window>All <%= allProjects.length %> projects</a>
+            <% } %>
         </div>
+        <ul class="row-list project-list">
+            <% featured.forEach(function (item) { %><%- partial('_partial/project-entry', { item: item }) %><% }); %>
+        </ul>
     </section>
     <% } %>
 
     <% if (key === 'writing' && blogs.length > 0) { %>
-    <div class="blogs left">
-        <h2>Writing</h2>
-        <% if (blogTotal > blogs.length) { %>
-        <a class="section-sub" href="<%- config.root %>blog" data-no-window>All posts</a>
-        <% } %>
-    </div>
-    <section class="blogs right" aria-label="Recent blog posts">
+    <section class="section blogs" aria-labelledby="h-writing">
+        <div class="section-head">
+            <h2 id="h-writing">Writing</h2>
+            <% if (blogTotal > blogs.length) { %>
+            <a class="section-more" href="<%- config.root %>blog" data-no-window>All posts</a>
+            <% } %>
+        </div>
         <ul class="row-list">
             <% blogs.each(function (item) { %><%- partial('_partial/blog-excerpt', { item: item, dateFormat: 'MMM YYYY' }) %><% }); %>
         </ul>
@@ -188,8 +187,8 @@
     <% } %>
 
     <% if (key === 'skills' && (info.skills || []).length > 0) { %>
-    <h2 class="skills left">Skills</h2>
-    <section class="skills right" aria-label="Skills">
+    <section class="section skills" aria-labelledby="h-skills">
+        <div class="section-head"><h2 id="h-skills">Skills</h2></div>
         <dl class="def-list">
             <% info.skills.forEach(function (row) { %>
             <dt><%- row.label %></dt><dd><%- row.items %></dd>
@@ -199,8 +198,8 @@
     <% } %>
 
     <% if (key === 'awards' && (info.awards || []).length > 0) { %>
-    <h2 class="awards left">Honors</h2>
-    <section class="awards right" aria-label="Honors and awards">
+    <section class="section awards" aria-labelledby="h-awards">
+        <div class="section-head"><h2 id="h-awards">Honors</h2></div>
         <ul class="cv-list">
             <% info.awards.slice().sort((a, b) => b.year - a.year).forEach(function (item) { %>
             <li class="cv-item">

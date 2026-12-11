@@ -1,7 +1,6 @@
 <div class="page<%= page.wide ? ' wide' : '' %>">
     <%- partial('_partial/site-header') %>
-    <%- partial('_partial/post-nav') %>
-    <header class="post header right">
+    <header class="page-header">
         <h1><%= page.title %></h1>
         <% /* Only dated entries carry a timestamp. Standalone pages such as
               Publications live outside _posts, where Hexo falls back to the
@@ -9,17 +8,14 @@
               moved on every deploy without the content changing. */ %>
         <% const isDatedEntry = page.source && page.source.replace(/\\/g, '/').indexOf('_posts/') === 0; %>
         <% if (isDatedEntry && page.date) { %>
-        <p class="entry-meta">
-            <time datetime="<%= date(page.updated || page.date, 'YYYY-MM-DD') %>">
-                Last updated <%= date(page.updated || page.date, 'D MMMM YYYY') %>
-            </time>
+        <p class="meta-line">
+            <time datetime="<%= date(page.updated || page.date, 'YYYY-MM-DD') %>">Last updated <%= date(page.updated || page.date, 'D MMMM YYYY') %></time>
         </p>
         <% } %>
     </header>
-    <div class="rendered">
+    <article class="rendered">
         <%- page.content %>
-    </div>
+    </article>
     <%- partial('_partial/footer') %>
-    <%- theme_js('js/format-two-columns.js') %>
     <% if (page.title === 'Publications') { %><%- theme_js('js/publist-tidy.js') %><% } %>
 </div>
