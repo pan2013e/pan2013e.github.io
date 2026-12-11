@@ -13,11 +13,11 @@ experience:
       - 导师：<a href="https://abhikrc.com">Abhik Roychoudhury</a>
     highlights:
       - 开发了 <a href="/posts/ase26">ExplainBench</a>，用于评估软件工程智能体给出的代码解释（ASE ’26）。
-      - 共同开发了基于真实拉取请求的代码审查基准 <a href="/posts/arxiv26">c-CRAB</a>，现有审查智能体合计只能解决约 40% 的任务。
+      - 开发了基于真实拉取请求的代码审查基准 <a href="/posts/arxiv26">c-CRAB</a>，现有审查智能体合计只能解决约 40% 的任务。
 education:
   - institution: 浙江大学
     sub_institution: 区块链与数据安全全国重点实验室
-    degree: 人工智能博士
+    degree: 人工智能 · 博士
     duration: 2023 年 9 月至今
     misc:
       - >-
@@ -25,12 +25,12 @@ education:
         href="https://xing-hu.github.io">胡星</a> · 指导老师：<a href="https://xin-xia.github.io">夏鑫</a>
   - institution: 浙江大学
     sub_institution: 竺可桢学院
-    degree: 计算机科学与技术工学学士
+    degree: 计算机科学与技术 · 工学学士
     duration: 2019 年 9 月至 2023 年 6 月
 awards:
   - name: 国家奖学金
     year: 2024
-    committee: 中华人民共和国教育部
+    committee: 教育部
   - name: 优秀毕业生
     year: 2023
     committee: 浙江大学
