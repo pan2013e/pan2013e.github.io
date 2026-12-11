@@ -1,8 +1,12 @@
 <%# Blog row: title left, date flush right, optional one-line blurb below. %>
 <li class="row-item">
     <div class="row-head">
-        <a class="entry-title" href="<%- config.root %><%- item.path %>"><%= item.title %></a>
+        <a class="entry-title" href="<%= url_for(item.external_url || item.path) %>"<% if (item.external_url) { %> target="_blank" rel="noopener"<% } %>><%= item.title %></a>
+        <% if (item.external_url && item.date_precision === 'year') { %>
+        <time class="row-aside" datetime="<%= date(item.date, 'YYYY') %>"><%= date(item.date, 'YYYY') %></time>
+        <% } else { %>
         <time class="row-aside" datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, dateFormat || 'MMM D') %></time>
+        <% } %>
     </div>
     <% const blurb = item.description || (item.excerpt ? strip_html(item.excerpt).trim() : ''); %>
     <% if (blurb) { %><p class="row-sub"><%= truncate(blurb, { length: 180 }) %></p><% } %>

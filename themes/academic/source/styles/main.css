@@ -37,6 +37,11 @@
     --page-width: clamp(84rem, 70vw, 96rem);
     --measure: 44rem;
     --gutter: clamp(1rem, 4.5vw, 4.5rem);
+    --nav-offset: 4.15rem;
+    --control-height: 1.925rem;
+    --control-padding: 0.55rem;
+    --control-radius: 0.4rem;
+    --control-font: 550 0.81rem/1.3 var(--font-sans);
 
     /* Box-and-arrow "opens in a new tab" glyph, matching the floating window's
        own control. Used as a mask, so the fill colour here is irrelevant. */
@@ -56,10 +61,9 @@
     /* Serif for display (names, page titles) and long-form article prose;
        sans for everything that is scanned rather than read: lists, dates,
        navigation, metadata. */
-    --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
     --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Fira Code", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
     color-scheme: light;
 }
@@ -101,6 +105,7 @@
    jumping sideways when filtering the publication list changes page height. */
 html {
     scrollbar-gutter: stable both-edges;
+    scroll-padding-top: calc(var(--nav-offset) + 0.65rem);
     border-top: 3px solid var(--accent);
 }
 
@@ -245,14 +250,23 @@ pre * {
 /* --- Top bar -------------------------------------------------------------- */
 
 .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.35rem 1.5rem;
-    padding: 0.95rem 0;
+    gap: 0.3rem 1rem;
+    box-sizing: border-box;
+    min-height: var(--nav-offset);
+    padding: 0.55rem 0;
     margin-bottom: clamp(1.3rem, 3vw, 2.75rem);
     border-bottom: 1px solid var(--rule);
+    background: var(--background);
+    background: color-mix(in srgb, var(--background) 84%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     font-size: 0.9rem;
 }
 
@@ -269,29 +283,66 @@ pre * {
     text-decoration: none;
 }
 
-.site-brand[aria-current="page"] {
-    padding: 0.4rem 0.75rem;
-    border-radius: 999px;
-    background: var(--tint);
+.site-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    margin-inline-start: auto;
+}
+
+.site-menu ul,
+.pref-options {
+    border: 1px solid var(--rule);
+    border-radius: calc(var(--control-radius) + 0.2rem);
+    background: var(--surface);
+}
+
+.resource-link,
+.profile-links li > a,
+.profile-links li > .email-reveal,
+.site-menu a,
+.pref-options button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    min-height: var(--control-height);
+    padding: 0.12rem var(--control-padding);
+    border: 1px solid transparent;
+    border-radius: var(--control-radius);
+    font: var(--control-font);
+}
+
+.resource-link,
+.profile-links li > a,
+.profile-links li > .email-reveal {
+    border-color: var(--rule);
+    background: var(--surface);
+    color: var(--dark);
+}
+
+.resource-link:hover,
+.profile-links li > a:hover,
+.profile-links li > .email-reveal:hover {
+    border-color: var(--accent);
+    background: var(--hover);
     color: var(--accent-strong);
-    font: 600 0.9rem/1.6 var(--font-sans);
+    text-decoration: none;
 }
 
 .site-menu ul {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0.14rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.15rem 0.35rem;
+    gap: 0.12rem;
 }
 
 .site-menu a {
-    display: block;
     color: var(--muted);
-    padding: 0.4rem 0.75rem;
-    border-radius: 999px;
-    font-weight: 500;
 }
 
 .site-menu a:hover {
@@ -303,6 +354,7 @@ pre * {
 .site-menu a[aria-current="page"] {
     color: var(--accent-strong);
     background: var(--tint);
+    box-shadow: inset 0 -1px 0 var(--accent);
 }
 
 /* --- Home: hero ------------------------------------------------------------ */
@@ -365,27 +417,6 @@ pre * {
     font-size: 0.84rem;
 }
 
-.profile-links li > a,
-.profile-links li > .email-reveal {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45em;
-    color: var(--dark);
-    padding: 0.4rem 0.7rem;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: var(--surface);
-    line-height: 1.4;
-}
-
-.profile-links li > a:hover,
-.profile-links li > .email-reveal:hover {
-    color: var(--accent);
-    background: var(--tint);
-    border-color: var(--hero-edge);
-    text-decoration: none;
-}
-
 .profile-links li[data-icon] > :first-child::before {
     content: "";
     flex: none;
@@ -420,7 +451,6 @@ pre * {
 }
 
 .email-reveal {
-    font: inherit;
     cursor: help;
 }
 
@@ -652,19 +682,6 @@ a.entry-title:hover,
     line-height: 1.5;
 }
 
-.resource-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.38rem;
-    min-height: 1.85rem;
-    padding: 0.15rem 0.62rem;
-    border: 1px solid var(--hero-edge);
-    border-radius: 999px;
-    background: var(--tint);
-    color: var(--accent-strong);
-    font: 550 0.81rem/1.3 var(--font-sans);
-}
-
 .resource-link::after {
     content: "";
     width: 0.68em;
@@ -681,10 +698,19 @@ a.entry-title:hover,
     mask-image: var(--icon-external);
 }
 
-.resource-link:hover {
-    background: var(--surface);
-    border-color: var(--accent);
-    text-decoration: none;
+.resource-primary {
+    background: var(--tint);
+    border-color: var(--hero-edge);
+    color: var(--accent-strong);
+}
+
+.resource-utility {
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.resource-utility::after {
+    content: none;
 }
 
 .resource-link:hover::after {
@@ -756,26 +782,6 @@ a.entry-title:hover,
     color: var(--muted);
 }
 
-/* --- Skills ---------------------------------------------------------------- */
-
-.def-list {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: 0.45rem 1.5rem;
-    margin: 0.85rem 0 0;
-}
-
-.def-list dt {
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--muted);
-}
-
-.def-list dd {
-    margin: 0;
-    font-size: 0.93rem;
-}
-
 /* --- Inner pages ------------------------------------------------------------ */
 
 .page-header {
@@ -828,14 +834,7 @@ a.entry-title:hover,
     margin: 1.1rem 0 0;
 }
 
-.paper-links .resource-link {
-    min-height: 2.1rem;
-    padding-inline: 0.8rem;
-}
-
-/* --- Article prose ----------------------------------------------------------
-   Long-form text is set in the serif at a slightly larger size; headings,
-   captions and code stay in the interface faces. */
+/* --- Article prose --------------------------------------------------------- */
 
 .page:not(.wide) > .rendered,
 .page:not(.wide) > .page-header:has(+ .rendered),
@@ -852,9 +851,9 @@ a.entry-title:hover,
 }
 
 .rendered {
-    font-family: var(--font-serif);
-    font-size: 1.075rem;
-    line-height: 1.7;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.75;
 }
 
 .rendered > :first-child {
@@ -1048,27 +1047,19 @@ a.entry-title:hover,
 
 .pref-options {
     display: inline-flex;
-    gap: 0.1rem;
-    padding: 0.15rem;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: var(--surface);
+    gap: 0.12rem;
+    padding: 0.14rem;
 }
 
 .pref-options button {
-    font: inherit;
-    font-size: 0.78rem;
-    line-height: 1;
     color: var(--muted);
-    background: none;
-    border: none;
-    border-radius: 999px;
-    padding: 0.35rem 0.5rem;
+    background: transparent;
     cursor: pointer;
     white-space: nowrap;
 }
 
 .pref-options button:hover {
+    background: var(--hover);
     color: var(--dark);
 }
 
@@ -1090,11 +1081,11 @@ a.entry-title:hover,
     }
 
     .site-header {
-        gap: 0.35rem;
+        gap: 0.15rem 0.55rem;
     }
 
-    .site-menu a {
-        padding-inline: 0.55rem;
+    .index .site-header {
+        min-height: 3.6rem;
     }
 
     .hero {
@@ -1129,15 +1120,6 @@ a.entry-title:hover,
         row-gap: 0;
     }
 
-    .def-list {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 0;
-    }
-
-    .def-list dd + dt {
-        margin-top: 0.55rem;
-    }
-
     .email-box {
         left: 0;
         transform: none;
@@ -1147,18 +1129,21 @@ a.entry-title:hover,
         left: 1.5rem;
     }
 
-    .profile-links li > a,
-    .profile-links li > .email-reveal {
-        min-height: 2rem;
-        box-sizing: border-box;
-    }
-
     .site-footer {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .pref-options button {
-        padding: 0.45rem 0.4rem;
+}
+
+@media only screen and (max-width: 440px) {
+    :root {
+        --nav-offset: 6.25rem;
+        --control-padding: 0.42rem;
+    }
+
+    .site-header-actions {
+        --control-padding: 0.3rem;
+        --control-font: 550 0.75rem/1.3 var(--font-sans);
     }
 }

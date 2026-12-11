@@ -1,11 +1,26 @@
-/* Type scale.
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../assets/fonts/plus-jakarta-sans.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+}
 
-   No webfonts are downloaded. The serif stack resolves to Charter on macOS
-   and iOS, Sitka Text on Windows, and Georgia everywhere else — all of which
-   are designed for body text at reading sizes. The sans stack is reserved for
-   chrome: margin labels, navigation, footer, and the smart-window controls.
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../assets/fonts/plus-jakarta-sans-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 200 800;
+    font-display: swap;
+}
 
-   Font families themselves are declared as custom properties in main.css. */
+@font-face {
+    font-family: "Fira Code";
+    src: url("../assets/fonts/fira-code.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+}
 
 .bold {
     font-weight: 600;

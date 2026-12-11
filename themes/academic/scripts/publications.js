@@ -1,4 +1,4 @@
-const { parseFragment, serialize } = require('parse5');
+const { defaultTreeAdapter, parseFragment, serialize } = require('parse5');
 
 function paperResources(paper) {
     const links = [];
@@ -39,7 +39,18 @@ hexo.extend.helper.register('publication_index', function (html) {
         const href = anchor && attribute(anchor, 'href');
         const paper = href && papers.get(normalizePath(href.value));
         const actions = entry.childNodes.find(node => hasClass(node, 'pub-links'));
-        if (!paper || !actions) continue;
+        if (!actions) continue;
+
+        for (const control of actions.childNodes) {
+            const isBibTeX = hasClass(control, 'pub-link-bibtex');
+            if (!isBibTeX && !hasClass(control, 'pub-link-abstract')) continue;
+            control.tagName = control.nodeName = 'button';
+            control.attrs.push({ name: 'type', value: 'button' });
+            attribute(control, 'class').value += ' resource-link resource-utility';
+            control.childNodes = [];
+            defaultTreeAdapter.insertText(control, isBibTeX ? 'BibTeX' : 'Abstract');
+        }
+        if (!paper) continue;
 
         actions.childNodes = actions.childNodes.filter(node => attribute(node, 'href')?.value !== href.value);
         href.value = this.url_for(paper.path);

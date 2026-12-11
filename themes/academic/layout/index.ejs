@@ -14,15 +14,14 @@
     // after paint, which flashed empty headings on load.
     const updateLayouts = theme.update_items || [];
     const news = posts.filter(p => updateLayouts.includes(p.layout)).limit(5);
-    const limits = Object.assign({ projects: 4, writing: 3 }, theme.home_limits || {});
-    const allProjects = site.data.projects || [];
-    const featured = allProjects.filter(p => p.featured).slice(0, limits.projects);
+    const limits = Object.assign({ writing: 3 }, theme.home_limits || {});
+    const featured = (site.data.projects || []).filter(p => p.featured);
     const blogs = posts.filter(p => p.layout === 'blog').limit(limits.writing);
     const blogTotal = posts.filter(p => p.layout === 'blog').length;
     const profile = theme.profile || {};
     const info = theme.info || {};
     const order = theme.home_sections ||
-        ['news', 'experience', 'publications', 'projects', 'writing', 'education', 'skills', 'awards'];
+        ['news', 'education', 'experience', 'publications', 'projects', 'writing', 'awards'];
 
     // One newest-first list: on a short selection the reader wants recency,
     // not a conference / journal / preprint split.
@@ -154,9 +153,6 @@
     <section class="section projects" aria-labelledby="h-projects">
         <div class="section-head">
             <h2 id="h-projects">Projects</h2>
-            <% if (allProjects.length > featured.length) { %>
-            <a class="section-more" href="<%- config.root %>projects" data-no-window>All <%= allProjects.length %> projects</a>
-            <% } %>
         </div>
         <ul class="row-list project-list">
             <% featured.forEach(function (item) { %><%- partial('_partial/project-entry', { item: item }) %><% }); %>
@@ -167,7 +163,7 @@
     <% if (key === 'writing' && blogs.length > 0) { %>
     <section class="section blogs" aria-labelledby="h-writing">
         <div class="section-head">
-            <h2 id="h-writing">Writing</h2>
+            <h2 id="h-writing">Blogs</h2>
             <% if (blogTotal > blogs.length) { %>
             <a class="section-more" href="<%- config.root %>blog" data-no-window>All posts</a>
             <% } %>
@@ -175,17 +171,6 @@
         <ul class="row-list">
             <% blogs.each(function (item) { %><%- partial('_partial/blog-excerpt', { item: item, dateFormat: 'MMM YYYY' }) %><% }); %>
         </ul>
-    </section>
-    <% } %>
-
-    <% if (key === 'skills' && (info.skills || []).length > 0) { %>
-    <section class="section skills" aria-labelledby="h-skills">
-        <div class="section-head"><h2 id="h-skills">Skills</h2></div>
-        <dl class="def-list">
-            <% info.skills.forEach(function (row) { %>
-            <dt><%- row.label %></dt><dd><%- row.items %></dd>
-            <% }); %>
-        </dl>
     </section>
     <% } %>
 

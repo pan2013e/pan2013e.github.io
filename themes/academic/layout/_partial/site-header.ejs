@@ -11,15 +11,28 @@
 <%# Every link here navigates the whole tab: data-no-window keeps the home
     page's floating-window handler from intercepting site navigation. %>
 <header class="site-header">
-    <a class="site-brand" href="<%- config.root %>" data-no-window<% if (isHome) { %> aria-current="page"<% } %>><%= isHome ? 'Home' : config.name %></a>
-    <nav class="site-menu" aria-label="Site">
-        <ul>
-            <% items.forEach(function (item) { %>
-            <% const active = nav_is_active(item, page, navSection); %>
-            <li><a href="<%- url_for(item.url) %>" data-no-window data-no-icon
-                   <% if (item.file) { %>target="_blank" rel="noopener"<% } %>
-                   <% if (active) { %>aria-current="page"<% } %>><%= item.name %></a></li>
-            <% }); %>
-        </ul>
-    </nav>
+    <% if (!isHome) { %>
+    <a class="site-brand" href="<%- config.root %>" data-no-window><%= config.name %></a>
+    <% } %>
+    <div class="site-header-actions">
+        <nav class="site-menu" aria-label="Site">
+            <ul>
+                <% items.forEach(function (item) { %>
+                <% const active = nav_is_active(item, page, navSection); %>
+                <li><a href="<%- url_for(item.url) %>" data-no-window data-no-icon
+                       <% if (item.file) { %>target="_blank" rel="noopener"<% } %>
+                       <% if (active) { %>aria-current="page"<% } %>><%= item.name %></a></li>
+                <% }); %>
+            </ul>
+        </nav>
+        <div class="site-prefs">
+            <div class="pref-row">
+                <div class="pref-options" role="radiogroup" aria-label="Theme">
+                    <button type="button" role="radio" aria-checked="false" data-theme-choice="auto">Auto</button>
+                    <button type="button" role="radio" aria-checked="false" data-theme-choice="light">Light</button>
+                    <button type="button" role="radio" aria-checked="false" data-theme-choice="dark">Dark</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </header>

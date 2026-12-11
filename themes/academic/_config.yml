@@ -38,8 +38,7 @@ profile:
     I work on <strong>LLM coding agents</strong>: how to evaluate them
     rigorously, and how to make them dependable on real repositories, drawing
     on program analysis and software security. I also build developer tools
-    end to end, from a multi-agent coding workspace in Rust to a
-    cross-platform photo-culling app.
+    such as Meta-Harness, a workspace for collaborating with coding agents.
   # Research topics. Not shown on the page (the headline carries them); used
   # as schema.org `knowsAbout` for search engines.
   focus:
@@ -60,10 +59,7 @@ nav:
   - name: Publications
     url: /publications
     match: /publications
-  - name: Projects
-    url: /projects
-    match: /projects
-  - name: Blog
+  - name: Blogs
     url: /blog
     match: /blog
     hide_if_empty: blog
@@ -74,17 +70,15 @@ nav:
 # For a more academic front page, move `publications` above `experience`.
 home_sections:
   - news
+  - education
   - experience
   - publications
   - projects
   - writing
-  - education
-  - skills
   - awards
 
-# How many featured projects / recent blog posts the home page shows.
+# How many recent blog posts the home page shows.
 home_limits:
-  projects: 4
   writing: 3
 
 info:
@@ -111,16 +105,6 @@ info:
       sub_institution: Chu Kochen Honors College
       degree: B.Eng. in Computer Science and Technology
       duration: Sep 2019 – Jun 2023
-  # DRAFT — derived from your public repositories; trim or reorder freely.
-  skills:
-    - label: Languages
-      items: Python, Rust, Java, C/C++, TypeScript
-    - label: ML &amp; LLMs
-      items: LLM evaluation and benchmarking, agent harnesses, vLLM, Hugging Face
-    - label: Program analysis
-      items: Static analysis, bytecode analysis, type-directed retrieval, execution tracing
-    - label: Engineering
-      items: Desktop and CLI tooling, Docker, CI/CD, Git worktrees, WebAssembly
   awards:
     - name: National Scholarship
       year: 2024
