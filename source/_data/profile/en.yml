@@ -22,7 +22,7 @@ experience:
         Built <a href="/posts/ase26">ExplainBench</a>, a benchmark for evaluating the code
         explanations produced by software-engineering agents (ASE&rsquo;26).
       - >-
-        Co-developed <a href="/posts/arxiv26">c-CRAB</a>, a code review benchmark built from real
+        Developed <a href="/posts/arxiv26">c-CRAB</a>, a code review benchmark built from real
         pull requests; today&rsquo;s review agents together solve only about 40% of it.
 education:
   - institution: Zhejiang University
