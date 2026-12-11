@@ -47,7 +47,7 @@ function translateFilter(node, translate) {
 
 hexo.extend.helper.register('publication_index', function (html) {
     const document = parseFragment(html);
-    preparePublicationList(document, this.t);
+    preparePublicationList(document, this.control_label);
     const normalizePath = (url) => url.replace(/(?:\/index\.html|\/+)$/, '');
     const papers = new Map(this.site.posts.filter(post => post.layout === 'paper').toArray()
         .map(post => [normalizePath('/' + post.path), post]));
@@ -69,7 +69,7 @@ hexo.extend.helper.register('publication_index', function (html) {
             control.attrs.push({ name: 'type', value: 'button' });
             attribute(control, 'class').value += ' resource-link resource-utility';
             control.childNodes = [];
-            defaultTreeAdapter.insertText(control, isBibTeX ? 'BibTeX' : this.t('Abstract'));
+            defaultTreeAdapter.insertText(control, isBibTeX ? 'BibTeX' : this.control_label('Abstract'));
         }
         if (!paper) continue;
 

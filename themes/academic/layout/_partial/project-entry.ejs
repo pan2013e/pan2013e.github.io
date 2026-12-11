@@ -11,16 +11,16 @@
     <div class="row-head">
         <h3 class="entry-title project-name">
             <% if (titleHref) { %>
-            <a href="<%- isExternal(titleHref) ? url_for(titleHref) : localized_url(titleHref) %>" data-no-icon<% if (isExternal(titleHref)) { %> target="_blank" rel="noopener"<% } %>><%= t(item.name) %></a>
-            <% } else { %><%= t(item.name) %><% } %>
+            <a href="<%- isExternal(titleHref) ? url_for(titleHref) : localized_url(titleHref) %>" data-no-icon<% if (isExternal(titleHref)) { %> target="_blank" rel="noopener"<% } %>><%= item.name %></a>
+            <% } else { %><%= item.name %><% } %>
         </h3>
         <% if (item.year) { %><span class="row-aside"><%= item.year %></span><% } %>
     </div>
-    <p class="row-sub project-summary"><%- t(item.summary) %></p>
+    <p class="row-sub project-summary"><%- item.summary %></p>
     <% if ((item.stack && item.stack.length) || links.length) { %>
     <div class="project-meta">
         <% if (item.stack && item.stack.length) { %>
-        <ul class="tag-list" aria-label="<%= t('Technologies') %>">
+        <ul class="tag-list" aria-label="<%= __('technologies') %>">
             <% item.stack.forEach(function (tag) { %><li><%= tag %></li><% }); %>
         </ul>
         <% } %>

@@ -1,0 +1,26 @@
+- name: Meta-Harness
+  year: 2026
+  featured: true
+  stack:
+    - Rust
+    - TypeScript
+    - Docker
+  summary: >-
+    本地优先的协作工作区，让 Codex、Claude Code 等编程智能体在同一群聊中协作。调度智能体负责拆分任务，各智能体在独立的 Git 工作树中编辑。提供桌面应用和可自托管的
+    Docker 镜像。
+  page: /posts/meta-harness
+  page_label: Blog post
+  links:
+    - name: GitHub
+      url: https://github.com/pan2013e/meta-harness
+    - name: Releases
+      url: https://github.com/pan2013e/meta-harness/releases
+- name: 浙江大学 Beamer 模板
+  year: 2020–
+  featured: true
+  stack:
+    - LaTeX
+  summary: 浙江大学 Beamer 幻灯片模板，也可在 Overleaf 上使用。
+  links:
+    - name: GitHub
+      url: https://github.com/pan2013e/ZJU-beamer-template

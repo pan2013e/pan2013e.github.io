@@ -34,8 +34,9 @@ npm run check
 
 ## Adding a project
 
-Append an entry to `source/_data/projects.yml` (fields are documented at the
-top of the file). Set `featured: true` to show it on the home page.
+Append an entry to `source/_data/projects/en.yml` (fields are documented at the
+top of the file). For a Chinese entry, edit `source/_data/projects/zh-CN.yml`.
+Set `featured: true` to show a project on that locale's home page.
 
 ## Writing a blog post
 
@@ -52,8 +53,20 @@ published.
 
 ## Home page
 
-Profile text, top navigation, section order (`home_sections`), experience,
-education and awards all live in `themes/academic/_config.yml`.
+Edit the profile, experience, education, and honors in
+`source/_data/profile/en.yml` or `source/_data/profile/zh-CN.yml`. The theme
+configuration controls navigation and section order (`home_sections`).
+
+## Localization
+
+Keep reusable interface strings in the Hexo theme's `languages/` files and call
+`__` from templates. Chinese paper summaries live in
+`source/_data/paper_summaries/zh-CN.yml`, keyed by paper slug.
+
+To translate a blog post, create a Markdown page at
+`source/zh-cn/posts/<slug>/index.md` with `layout: blog`, `lang: zh-CN`, the
+same `date`, and a translated `title` and body. The Chinese listing uses that
+copy when present and otherwise links to the English article with a notice.
 
 ## Theme layout
 
@@ -63,7 +76,7 @@ education and awards all live in `themes/academic/_config.yml`.
 | `themes/academic/source/styles/` | CSS — edited directly, no build step |
 | `themes/academic/source/js/` | Browser JS — edited directly, no build step |
 | `themes/academic/_config.yml` | Profile, nav, section order, CV data, links, avatar |
-| `source/_data/projects.yml` | Projects list |
+| `source/_data/projects/` | Project content by locale |
 | `tools/check-publications.js` | Post ↔ BibTeX consistency check |
 
 Stylesheets are served unminified; they total a few KB and gzip handles the

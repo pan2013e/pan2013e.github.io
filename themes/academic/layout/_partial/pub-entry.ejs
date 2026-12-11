@@ -3,6 +3,7 @@
     // "<br><small>* Equal Contribution</small>" note; the compact list keeps
     // the asterisks and drops the note.
     const authors = String(item.authors || '').replace(/<br\s*\/?>[\s\S]*$/i, '').trim();
+    const summary = localized_data('paper_summaries')?.[item.slug] || item.tldr;
     const links = paper_resources(item).filter(link => link.name !== 'arXiv' || !item.pdf);
 
     // Venue reads "ICSE ’25": the series name from the venue key (ICSE'25,
@@ -25,10 +26,10 @@
         <%- partial('_partial/resource-links', { links: links }) %>
     </p>
     <% } %>
-    <% if (item.tldr) { %>
+    <% if (summary) { %>
     <details class="paper-tldr">
         <summary>TL;DR</summary>
-        <p class="row-sub"><%= t(item.tldr) %></p>
+        <p class="row-sub"><%= summary %></p>
     </details>
     <% } %>
 </li>

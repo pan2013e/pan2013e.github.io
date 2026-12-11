@@ -1,16 +1,16 @@
 <% const contents = toc(content, { min_depth: 2, max_depth: 3, list_number: false }); %>
 <div class="blog-content<%= typeof wide !== 'undefined' && wide ? ' reading-wide' : '' %>">
     <% if (contents) { %>
-    <nav class="blog-toc" aria-label="<%= t('Table of contents') %>">
+    <nav class="blog-toc" aria-label="<%= __('table_of_contents') %>">
         <details open>
-            <summary><%= t('On this page') %></summary>
+            <summary><%= __('on_this_page') %></summary>
             <%- contents %>
         </details>
     </nav>
     <% } %>
-    <article class="rendered"<% if (page.locale && !(typeof wide !== 'undefined' && wide)) { %> lang="en"<% } %>>
+    <article class="rendered"<% if (page.contentLanguage === 'en') { %> lang="en"<% } %>>
         <%- content %>
     </article>
 </div>
-<a class="back-to-top" href="#top" aria-label="<%= t('Back to top') %>"><span aria-hidden="true">↑</span><%= t('Back to top') %></a>
+<a class="back-to-top" href="#top" aria-label="<%= __('back_to_top') %>"><span aria-hidden="true">↑</span><%= __('back_to_top') %></a>
 <%- theme_js('js/reading.js') %>

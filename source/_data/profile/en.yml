@@ -1,0 +1,47 @@
+headline: Ph.D. student &middot; College of Artificial Intelligence, Zhejiang University
+bio: >-
+  I work on <strong>LLM coding agents</strong>: how to evaluate them rigorously, and how to make
+  them dependable on real repositories, drawing on program analysis and software security. I also
+  build developer tools such as Meta-Harness, a workspace for collaborating with coding agents.
+focus:
+  - Coding agents
+  - LLM evaluation
+  - Program analysis
+  - Software security
+open_to: ''
+experience:
+  - institution: National University of Singapore
+    sub_institution: Trustworthy and Secure Software (TSS) Group
+    role: Research Associate
+    location: Singapore
+    duration: Sep 2025 – Sep 2026
+    misc:
+      - 'Advisor: <a href="https://abhikrc.com">Abhik Roychoudhury</a>'
+    highlights:
+      - >-
+        Built <a href="/posts/ase26">ExplainBench</a>, a benchmark for evaluating the code
+        explanations produced by software-engineering agents (ASE&rsquo;26).
+      - >-
+        Co-developed <a href="/posts/arxiv26">c-CRAB</a>, a code review benchmark built from real
+        pull requests; today&rsquo;s review agents together solve only about 40% of it.
+education:
+  - institution: Zhejiang University
+    sub_institution: State Key Laboratory of Blockchain and Data Security
+    degree: Ph.D. in Artificial Intelligence
+    duration: Sep 2023 – Present
+    misc:
+      - >-
+        Supervisors: <a href="https://person.zju.edu.cn/en/xiaohu">Xiaohu Yang</a>, <a
+        href="https://xing-hu.github.io">Xing Hu</a> &middot; Advisor: <a
+        href="https://xin-xia.github.io">Xin Xia</a>
+  - institution: Zhejiang University
+    sub_institution: Chu Kochen Honors College
+    degree: B.Eng. in Computer Science and Technology
+    duration: Sep 2019 – Jun 2023
+awards:
+  - name: National Scholarship
+    year: 2024
+    committee: Ministry of Education, P.R.C.
+  - name: Outstanding Graduate
+    year: 2023
+    committee: Zhejiang University

@@ -2,19 +2,19 @@
     flush right in tabular figures so the column scans like a CV. %>
 <li class="cv-item">
     <div class="cv-head">
-        <span class="cv-title"><strong><%= t(title) %></strong>, <em><%= t(org) %></em></span>
-        <% if (item.duration) { %><span class="cv-date"><%= t(item.duration) %></span><% } %>
+        <span class="cv-title"><strong><%= title %></strong>, <em><%= org %></em></span>
+        <% if (item.duration) { %><span class="cv-date"><%= item.duration %></span><% } %>
     </div>
-    <% const sub = [item.sub_institution, item.location].filter(Boolean).map(t).join(' &middot; '); %>
+    <% const sub = [item.sub_institution, item.location].filter(Boolean).join(' &middot; '); %>
     <% if (sub) { %><span class="entry-meta"><%- sub %></span><% } %>
     <% if (item.misc && item.misc.length) { %>
     <ul class="cv-misc">
-        <% item.misc.forEach(function (content) { %><li><%- localized_html(t(content)) %></li><% }); %>
+        <% item.misc.forEach(function (content) { %><li><%- localized_html(content) %></li><% }); %>
     </ul>
     <% } %>
     <% if (item.highlights && item.highlights.length) { %>
     <ul class="cv-highlights">
-        <% item.highlights.forEach(function (content) { %><li><%- localized_html(t(content)) %></li><% }); %>
+        <% item.highlights.forEach(function (content) { %><li><%- localized_html(content) %></li><% }); %>
     </ul>
     <% } %>
 </li>
