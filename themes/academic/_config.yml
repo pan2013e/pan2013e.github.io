@@ -69,7 +69,7 @@ avatar_rotator:
   enabled: true
   # Shown on load. The images below are only reachable by clicking the photo.
   headshot:
-    src: /assets/avatars/1.jpg
+    src: /assets/avatars/1.webp
     caption: "ICSE 2025, Ottawa"
   images:
     - src: /assets/avatars/2.jpg

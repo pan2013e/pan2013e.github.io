@@ -1,6 +1,27 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { parseFragment, serialize } = require('parse5');
+
+hexo.extend.helper.register('lazy_article_images', function (html) {
+    if (!/<img\b/i.test(html)) return html;
+    const fragment = parseFragment(html);
+
+    function visit(node) {
+        if (node.tagName === 'img') {
+            if (!node.attrs.some(attr => attr.name === 'loading' || (attr.name === 'fetchpriority' && attr.value === 'high'))) {
+                node.attrs.push({ name: 'loading', value: 'lazy' });
+            }
+            if (!node.attrs.some(attr => attr.name === 'decoding')) {
+                node.attrs.push({ name: 'decoding', value: 'async' });
+            }
+        }
+        for (const child of node.childNodes || []) visit(child);
+    }
+
+    visit(fragment);
+    return serialize(fragment);
+});
 
 hexo.extend.helper.register('get_tags', function (item) {
     const tags = [];

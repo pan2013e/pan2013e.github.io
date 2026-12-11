@@ -57,5 +57,8 @@
   "noscript": "JavaScript 已禁用。照片浏览和显示设置需要 JavaScript。",
   "reading_time": "阅读全文需要约 %d 分钟",
   "tldr": "简述",
-  "details": "详情"
+  "details": "详情",
+  "copyright": "© %s 年 %s 版权所有。",
+  "copied": "已复制",
+  "copy_failed": "复制失败"
 }

@@ -284,6 +284,14 @@
     margin: 0;
 }
 
+.clipboard-status {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
 :root .publist-search-panel details > summary[aria-haspopup="true"] {
     display: inline-flex;
     gap: 0.45rem;

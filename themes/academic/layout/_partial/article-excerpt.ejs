@@ -8,6 +8,6 @@
 <li class="row-item">
     <div class="row-head">
         <span class="news-text"><% if (href) { %><a href="<%- href %>"><%- item.title %></a><% } else { %><%- item.title %><% } %></span>
-        <time class="row-aside" datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, 'MMM YYYY') %></time>
+        <time class="row-aside" datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= localized_date(item.date, 'MMM YYYY') %></time>
     </div>
 </li>

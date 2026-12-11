@@ -1,6 +1,5 @@
 <%
     const untranslated = page.contentLanguage === 'en' && page.lang === 'zh-CN';
-    const isChinese = page.lang === 'zh-CN';
     // Neighbouring blog posts only — prev/next across all posts would mix in
     // papers and news.
     const blogPosts = site.posts.sort('date', -1).filter(p => p.layout === 'blog').toArray();
@@ -16,10 +15,10 @@
         <% if (Array.isArray(page.authors)) { %><p class="paper-authors"><%= page.authors.join(', ') %></p><% } %>
         <p class="meta-line">
             <% const yearOnly = page.date_precision === 'year'; %>
-            <time datetime="<%= date(page.date, yearOnly ? 'YYYY' : 'YYYY-MM-DD') %>"><%= date(page.date, yearOnly ? 'YYYY' : isChinese ? 'YYYY 年 M 月 D 日' : 'D MMMM YYYY') %></time>
+            <time datetime="<%= date(page.date, yearOnly ? 'YYYY' : 'YYYY-MM-DD') %>"><%= localized_date(page.date, yearOnly ? 'YYYY' : 'D MMMM YYYY') %></time>
             <% if (!page.external_url) { %><span><%= __('reading_time', reading_minutes(page.content)) %></span><% } %>
             <% if (!page.external_url && page.updated && date(page.updated, 'YYYY-MM-DD') !== date(page.date, 'YYYY-MM-DD')) { %>
-            <span><%= __('updated') %> <time datetime="<%= date(page.updated, 'YYYY-MM-DD') %>"><%= date(page.updated, 'D MMM YYYY') %></time></span>
+            <span><%= __('updated') %> <time datetime="<%= date(page.updated, 'YYYY-MM-DD') %>"><%= localized_date(page.updated, 'D MMM YYYY') %></time></span>
             <% } %>
         </p>
         <% if (tags.length) { %>
