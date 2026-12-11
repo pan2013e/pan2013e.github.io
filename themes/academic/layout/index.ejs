@@ -79,6 +79,7 @@
                 </ul>
             </nav>
         </div>
+        <% if (avatarPool.length > 0) { %>
         <div class="hero-photo avatar-slot">
             <div class="avatar-img" id="avatar-rotator" role="img"
                  aria-label="Portrait of <%= config.name %>" data-root="<%- config.root %>">
@@ -88,7 +89,7 @@
                 <div class="avatar-spinner" aria-hidden="true"></div>
                 <div class="avatar-caption"></div>
                 <% if (avatarPool.length > 1) { %>
-                <div class="avatar-hint" aria-hidden="true">click to browse</div>
+                <div class="avatar-hint" aria-hidden="true">Browse photos</div>
                 <% } %>
             </div>
             <% if (headshot && headshot.src) { %>
@@ -100,6 +101,7 @@
             </noscript>
             <% } %>
         </div>
+        <% } %>
     </header>
 
     <% if (avatarPool.length > 0) { %>
