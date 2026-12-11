@@ -45,11 +45,6 @@
     margin-inline: auto;
 }
 
-.blog-content > .rendered > p:first-child {
-    font-size: 1.2em;
-    line-height: 1.55;
-}
-
 .blog-content :is(h2, h3):target {
     color: var(--accent);
 }

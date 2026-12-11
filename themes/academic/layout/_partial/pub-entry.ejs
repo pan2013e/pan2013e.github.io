@@ -25,4 +25,10 @@
         <%- partial('_partial/resource-links', { links: links }) %>
     </p>
     <% } %>
+    <% if (item.tldr) { %>
+    <details class="paper-tldr">
+        <summary>TL;DR</summary>
+        <p class="row-sub"><%= item.tldr %></p>
+    </details>
+    <% } %>
 </li>

@@ -6,6 +6,11 @@ tags:
 type: conference
 venue: ICSE'25
 selected: true
+tldr: >-
+  REval tests whether code models can reason about intermediate program
+  behavior and answer related questions consistently. The models evaluated
+  averaged 44.4% accuracy on runtime behavior reasoning and scored poorly
+  on consistency.
 authors: "Junkai Chen*, <b>Zhiyuan Pan</b>*, Xing Hu, Zhenhao Li, Ge Li, Xin Xia<br><small>* Equal Contribution</small>"
 date: 2025-04-27 00:00:00
 pdf: "/assets/icse25.pdf"
