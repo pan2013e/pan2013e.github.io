@@ -9,8 +9,13 @@
 
 .avatar-slot {
     position: relative;
-    width: var(--avatar-width);
-    --avatar-width: 9.5rem;
+    box-sizing: border-box;
+    width: clamp(10rem, 20vw, 17rem);
+    padding: 0.45rem;
+    border: 1px solid var(--hero-edge);
+    border-radius: 1.15rem;
+    background: var(--surface);
+    box-shadow: 0 14px 32px -12px var(--shadow);
 }
 
 /* A fixed 4:5 box. The picture is a cover-cropped background, so a landscape
@@ -21,12 +26,11 @@
     width: 100%;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: 0.7rem;
     background-color: var(--rule);
     background-size: cover;
     background-position: center 30%;
     background-repeat: no-repeat;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 4px 16px var(--shadow);
 
     /* Discourage casual saving and dragging of the photos. A deterrent, not
        protection: the files are still ordinary URLs. */
@@ -46,6 +50,11 @@
 
 .avatar-img.is-interactive {
     cursor: pointer;
+}
+
+.avatar-img:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .avatar-img .avatar-caption {
@@ -112,16 +121,20 @@
     position: absolute;
     top: 0.4rem;
     right: 0.4rem;
-    padding: 0.1rem 0.4rem;
-    border-radius: 2px;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
     font-size: 0.68rem;
     line-height: 1.4;
     letter-spacing: 0.02em;
     color: rgba(255, 255, 255, 0.92);
-    background: rgba(0, 0, 0, 0.4);
-    opacity: 0;
+    background: rgba(0, 0, 0, 0.65);
     transition: opacity 0.15s ease;
     pointer-events: none;
+    opacity: 0;
+}
+
+.avatar-img.is-interactive .avatar-hint {
+    opacity: 0.8;
 }
 
 .avatar-img.is-interactive:hover .avatar-hint,
@@ -135,15 +148,10 @@
     }
 }
 
-@media only screen and (min-width: 1100px) {
-    .avatar-slot {
-        --avatar-width: 10.5rem;
-    }
-}
-
 @media only screen and (max-width: 600px) {
     .avatar-slot {
-        --avatar-width: 6.5rem;
+        width: 7rem;
+        padding: 0.3rem;
     }
 
     .avatar-img .avatar-hint {
