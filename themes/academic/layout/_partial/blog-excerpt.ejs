@@ -10,6 +10,5 @@
         <% } %>
     </div>
     <% const blurb = content.description || (content.excerpt ? strip_html(content.excerpt).trim() : ''); %>
-    <% if (blurb && (translated || page.lang !== 'zh-CN')) { %><p class="row-sub"><%= truncate(blurb, { length: 180 }) %></p><% } %>
-    <% if (!translated && page.lang === 'zh-CN') { %><p class="row-sub translation-note"><%= __('translation_unavailable') %></p><% } %>
+    <% if (blurb) { %><p class="row-sub"<% if (!translated && page.lang === 'zh-CN') { %> lang="en"<% } %>><%= truncate(blurb, { length: 180 }) %></p><% } %>
 </li>

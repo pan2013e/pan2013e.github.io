@@ -8,6 +8,8 @@
             <%= __('noscript') %>
         </p>
     </noscript>
+    <script>window.portfolioPageController = new AbortController();</script>
     <%- body %>
+    <%- theme_js('js/locale-navigation.js') %>
 </body>
 </html>

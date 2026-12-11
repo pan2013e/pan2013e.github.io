@@ -55,5 +55,7 @@
   "technologies": "Technologies",
   "translation_unavailable": "Simplified Chinese version unavailable.",
   "noscript": "Photo browsing and display settings require JavaScript.",
-  "reading_time": "%d min read"
+  "reading_time": "%d min read",
+  "tldr": "TL;DR",
+  "details": "Details"
 }

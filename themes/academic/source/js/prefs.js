@@ -32,19 +32,14 @@
         }
     }
 
-    document.querySelectorAll('[data-locale-choice]').forEach(function (link) {
-        link.addEventListener('click', function (event) {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-            write('site-language', link.getAttribute('data-locale-choice'));
-        });
-    });
+    var signal = window.portfolioPageController.signal;
 
     var menus = document.querySelectorAll('.nav-popover');
     document.addEventListener('click', function (event) {
         menus.forEach(function (menu) {
             if (!menu.contains(event.target)) menu.open = false;
         });
-    });
+    }, {signal: signal});
     document.addEventListener('keydown', function (event) {
         if (event.key !== 'Escape') return;
         menus.forEach(function (menu) {
@@ -52,7 +47,7 @@
             menu.open = false;
             menu.querySelector('summary').focus();
         });
-    });
+    }, {signal: signal});
 
     function mark(buttons, activeValue, attr) {
         for (var i = 0; i < buttons.length; i++) {
@@ -116,7 +111,7 @@
         if (systemDark && systemDark.addEventListener) {
             systemDark.addEventListener('change', function () {
                 if (currentChoice === 'auto') applyTheme('auto');
-            });
+            }, {signal: signal});
         }
 
         wireRoving(themeButtons[0].parentNode);

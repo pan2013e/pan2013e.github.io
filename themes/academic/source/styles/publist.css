@@ -197,6 +197,7 @@
 }
 
 :root .pub-list .year-mark-wrapper::before,
+:root .pub-list .year-mark::before,
 :root .pub-list section.year ul li::before {
     display: none;
 }

@@ -35,7 +35,7 @@
     --code-meta: #1f7199;
 
     --page-width: clamp(84rem, 70vw, 96rem);
-    --measure: 44rem;
+    --measure: 48rem;
     --gutter: clamp(1rem, 4.5vw, 4.5rem);
     --nav-offset: 4.15rem;
     --control-height: 1.925rem;
@@ -1254,7 +1254,8 @@ a.entry-title:hover,
 }
 
 .nav-popover-panel > :is(a, button) {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1.05rem auto;
     align-items: center;
     gap: 0.42rem;
     box-sizing: border-box;
@@ -1270,16 +1271,25 @@ a.entry-title:hover,
 }
 
 .nav-popover-panel > :is(a, button):hover,
-.nav-popover-panel > [aria-current],
+.nav-popover-panel > [aria-current="true"],
 .nav-popover-panel > [aria-checked="true"] {
     color: var(--accent-strong);
     background: var(--tint);
     text-decoration: none;
 }
 
+.menu-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    line-height: 1;
+}
+
 :lang(zh-CN) {
     --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-    --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", serif;
+    --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif SC", "Songti SC", SimSun, "Noto Sans SC", serif;
 }
 
 .locale-menu a[lang="zh-CN"] {
