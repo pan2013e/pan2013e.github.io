@@ -1,13 +1,11 @@
 <!doctype html>
-<html lang="<%= config.language %>" dir="ltr">
+<html lang="<%= page.locale || config.language %>" dir="ltr">
 <%- partial('_partial/head') %>
-<body data-smart-window-default="<%= (theme.smart_window && theme.smart_window.default_enabled === false) ? 'false' : 'true' %>">
+<body id="top" data-smart-window-default="<%= (theme.smart_window && theme.smart_window.default_enabled === false) ? 'false' : 'true' %>">
     <%- partial('_partial/nojs') %>
     <noscript>
         <p class="nojs-note">
-            JavaScript is disabled, so you are seeing a simplified version of this page.
-            All the content is here; the photo browser and the display settings
-            need scripting.
+            <%= page.locale ? 'JavaScript 已禁用。照片浏览和显示设置需要 JavaScript。' : 'Photo browsing and display settings require JavaScript.' %>
         </p>
     </noscript>
     <%- body %>

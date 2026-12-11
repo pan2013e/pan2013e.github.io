@@ -1,6 +1,6 @@
-<div class="page">
+<div class="page blog-post">
     <%- partial('_partial/site-header', { section: '/publications' }) %>
-    <header class="page-header paper-header">
+    <header class="page-header paper-header blog-header">
         <% if (page.venue) { %><p class="kicker"><%- page.venue %></p><% } %>
         <h1><%= page.title %></h1>
         <p class="paper-authors"><%- page.authors %></p>
@@ -11,8 +11,6 @@
         </p>
         <% } %>
     </header>
-    <article class="rendered">
-        <%- page.content %>
-    </article>
+    <%- partial('_partial/reading-content', { content: page.content }) %>
     <%- partial('_partial/footer') %>
 </div>

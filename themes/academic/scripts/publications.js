@@ -25,8 +25,29 @@ function* publicationEntries(node) {
     for (const child of node.childNodes || []) yield* publicationEntries(child);
 }
 
+function preparePublicationList(node, translate) {
+    if (hasClass(node, 'year-mark')) {
+        const year = attribute(node, 'data-year')?.value;
+        if (year) {
+            node.tagName = node.nodeName = 'h2';
+            node.attrs.push({ name: 'id', value: 'year-' + year });
+            defaultTreeAdapter.insertText(node, year);
+        }
+    }
+    if (hasClass(node, 'publist-search-panel')) translateFilter(node, translate);
+    for (const child of node.childNodes || []) preparePublicationList(child, translate);
+}
+
+function translateFilter(node, translate) {
+    const title = attribute(node, 'title');
+    if (title) title.value = translate(title.value);
+    if (node.nodeName === '#text') node.value = node.value.replace(/\S(?:.*\S)?/, translate);
+    for (const child of node.childNodes || []) translateFilter(child, translate);
+}
+
 hexo.extend.helper.register('publication_index', function (html) {
     const document = parseFragment(html);
+    preparePublicationList(document, this.t);
     const normalizePath = (url) => url.replace(/(?:\/index\.html|\/+)$/, '');
     const papers = new Map(this.site.posts.filter(post => post.layout === 'paper').toArray()
         .map(post => [normalizePath('/' + post.path), post]));
@@ -48,15 +69,15 @@ hexo.extend.helper.register('publication_index', function (html) {
             control.attrs.push({ name: 'type', value: 'button' });
             attribute(control, 'class').value += ' resource-link resource-utility';
             control.childNodes = [];
-            defaultTreeAdapter.insertText(control, isBibTeX ? 'BibTeX' : 'Abstract');
+            defaultTreeAdapter.insertText(control, isBibTeX ? 'BibTeX' : this.t('Abstract'));
         }
         if (!paper) continue;
 
         actions.childNodes = actions.childNodes.filter(node => attribute(node, 'href')?.value !== href.value);
-        href.value = this.url_for(paper.path);
+        href.value = this.localized_url(paper.path);
         anchor.attrs = anchor.attrs.filter(attr => attr.name !== 'target');
         const resources = parseFragment(this.partial('_partial/resource-links', {
-            links: [{ name: 'Paper', url: paper.path }].concat(paperResources(paper))
+            links: [{ name: 'Paper', url: this.localized_url(paper.path) }].concat(paperResources(paper))
         }));
         for (const node of resources.childNodes) node.parentNode = actions;
         actions.childNodes.unshift(...resources.childNodes);

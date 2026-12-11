@@ -210,7 +210,7 @@
     border: 0;
 }
 
-:root .pub-list .year-mark::before {
+:root .pub-list .year-mark {
     margin: 0;
     font-family: var(--font-display);
     font-size: clamp(1.8rem, 3vw, 2.55rem);
@@ -266,7 +266,8 @@
 }
 
 :root .publist-search-panel {
-    top: var(--nav-offset);
+    position: relative;
+    top: auto;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;

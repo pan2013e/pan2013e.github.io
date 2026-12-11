@@ -16,7 +16,7 @@
     the CV sections, so the eye can run down one column of years. %>
 <li class="row-item">
     <div class="row-head">
-        <a class="entry-title" href="<%- config.root %><%- item.path %>"><%= item.title %></a>
+        <a class="entry-title" href="<%= localized_url(item.path) %>"><%= item.title %></a>
         <span class="row-aside" title="<%= item.venue %>"><%= venueShort %></span>
     </div>
     <% if (authors) { %><p class="row-sub entry-authors"><%- authors %></p><% } %>
@@ -28,7 +28,7 @@
     <% if (item.tldr) { %>
     <details class="paper-tldr">
         <summary>TL;DR</summary>
-        <p class="row-sub"><%= item.tldr %></p>
+        <p class="row-sub"><%= t(item.tldr) %></p>
     </details>
     <% } %>
 </li>

@@ -14,8 +14,8 @@
     // The index's front-matter title is a placeholder ("Home Page"). A bare
     // name is a weak <title> for search results, so the home page gets a
     // descriptive one; every other page keeps "Name | Page".
-    const shortTitle = isIndex ? config.title : (page.title || config.title);
-    const pageTitle = isIndex ? `${config.title}'s Home Page` : `${config.title} | ${page.title}`;
+    const shortTitle = isIndex ? config.title : t(page.title || config.title);
+    const pageTitle = `${config.title} | ${isIndex ? t("Home") : shortTitle}`;
     const pageUrl = full_url_for(page.path || '/');
 
     // Google Scholar indexes personal paper pages via these tags. authors is
@@ -54,7 +54,7 @@
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
         headline: page.title,
-        author: { '@type': 'Person', name: config.author, url: full_url_for('/') },
+        author: Array.isArray(page.authors) ? page.authors.map(name => ({ '@type': 'Person', name })) : { '@type': 'Person', name: config.author, url: full_url_for('/') },
         datePublished: page.date ? date(page.date, 'YYYY-MM-DD') : undefined,
         dateModified: page.updated ? date(page.updated, 'YYYY-MM-DD') : undefined,
         url: pageUrl
@@ -77,6 +77,23 @@
     <meta name="description" content="<%= pageDesc %>">
     <meta name="author" content="<%= config.author %>">
     <%- autoCanonical(config, page) %>
+    <% if (has_chinese_version(page)) { %>
+    <% const original = page.originalPath || page.path; %>
+    <link rel="alternate" hreflang="en" href="<%= full_url_for(localized_url(original, 'en')) %>">
+    <link rel="alternate" hreflang="zh-CN" href="<%= full_url_for(localized_url(original, 'zh-CN')) %>">
+    <% if (!page.locale) { %>
+    <script>
+    (function () {
+        var preference;
+        try { preference = localStorage.getItem('site-language'); } catch (e) {}
+        if (preference === 'zh-CN' || (!preference && /^zh(?:-|$)/i.test(navigator.language))) {
+            var target = document.querySelector('link[hreflang="zh-CN"]');
+            if (target) location.replace(new URL(target.href).pathname + location.search + location.hash);
+        }
+    })();
+    </script>
+    <% } %>
+    <% } %>
 
     <!-- Resolves the theme before first paint, so navigating with dark mode on
          never flashes white. "auto" is resolved to a concrete value here rather
