@@ -28,6 +28,7 @@
     "hexo-renderer-ejs": "^2.0.0",
     "hexo-renderer-kramed": "^0.1.2",
     "hexo-server": "^1.0.0",
+    "parse5": "^7.3.0",
     "postcss-import": "^16.1.1",
     "tailwindcss": "^3.4.17"
   },

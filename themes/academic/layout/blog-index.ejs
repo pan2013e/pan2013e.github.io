@@ -9,12 +9,14 @@
     // Year headings only earn their place once posts span several years.
     const showYears = years.length > 1;
 %>
-<div class="page">
+<div class="page blog-index">
     <%- partial('_partial/site-header') %>
     <header class="page-header">
         <h1><%= page.title %></h1>
         <% if (page.description) { %><p class="page-lede"><%- page.description %></p><% } %>
-        <p class="meta-line"><a href="<%- config.root %>rss2.xml" data-no-window target="_blank" rel="noopener">Subscribe via RSS</a></p>
+        <p class="resource-links paper-links">
+            <a class="resource-link" href="<%- config.root %>rss2.xml" data-no-window data-no-icon target="_blank" rel="noopener">Subscribe via RSS</a>
+        </p>
     </header>
     <% if (years.length === 0) { %><p class="muted">No posts yet.</p><% } %>
     <% years.forEach(function (group) { %>

@@ -6,10 +6,11 @@
     const newer = idx > 0 ? blogPosts[idx - 1] : null;
     const older = idx >= 0 && idx < blogPosts.length - 1 ? blogPosts[idx + 1] : null;
     const tags = (page.tags ? page.tags.toArray() : []).map(t => t.name).filter(n => n !== 'blog');
+    const contents = toc(page.content, { min_depth: 2, max_depth: 3, list_number: false });
 %>
-<div class="page">
+<div class="page blog-post">
     <%- partial('_partial/site-header', { section: '/blog' }) %>
-    <header class="page-header">
+    <header class="page-header blog-header">
         <h1><%= page.title %></h1>
         <p class="meta-line">
             <time datetime="<%= date(page.date, 'YYYY-MM-DD') %>"><%= date(page.date, 'D MMMM YYYY') %></time>
@@ -17,12 +18,26 @@
             <% if (page.updated && date(page.updated, 'YYYY-MM-DD') !== date(page.date, 'YYYY-MM-DD')) { %>
             <span>Updated <time datetime="<%= date(page.updated, 'YYYY-MM-DD') %>"><%= date(page.updated, 'D MMM YYYY') %></time></span>
             <% } %>
-            <% if (tags.length) { %><span class="post-tags"><%= tags.join(', ') %></span><% } %>
         </p>
+        <% if (tags.length) { %>
+        <ul class="tag-list post-tags" aria-label="Topics">
+            <% tags.forEach(function (tag) { %><li><%= tag %></li><% }); %>
+        </ul>
+        <% } %>
     </header>
-    <article class="rendered">
-        <%- page.content %>
-    </article>
+    <div class="blog-content">
+        <% if (contents) { %>
+        <nav class="blog-toc" aria-label="Table of contents">
+            <details open>
+                <summary>On this page</summary>
+                <%- contents %>
+            </details>
+        </nav>
+        <% } %>
+        <article class="rendered">
+            <%- page.content %>
+        </article>
+    </div>
     <% if (newer || older) { %>
     <nav class="post-pager" aria-label="More posts">
         <% if (older) { %><a class="pager-older" href="<%- config.root %><%- older.path %>"><span class="pager-label">Previous</span><%= older.title %></a><% } else { %><span></span><% } %>

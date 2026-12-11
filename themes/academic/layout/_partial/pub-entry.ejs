@@ -3,17 +3,13 @@
     // "<br><small>* Equal Contribution</small>" note; the compact list keeps
     // the asterisks and drops the note.
     const authors = String(item.authors || '').replace(/<br\s*\/?>[\s\S]*$/i, '').trim();
-    const links = [];
-    if (item.pdf) links.push({ name: 'PDF', url: item.pdf });
-    if (item.code) links.push({ name: 'Code', url: item.code });
-    (item.extra_links || []).forEach(l => { if (l.name !== 'arXiv' || !item.pdf) links.push(l); });
+    const links = paper_resources(item).filter(link => link.name !== 'arXiv' || !item.pdf);
 
     // Venue reads "ICSE ’25": the series name from the venue key (ICSE'25,
     // TOSEM, arXiv:2603.23448) and the year from the post date, so
     // conferences, journals and preprints all format the same way.
     const series = String(item.venue || '').split(/[:']/)[0].trim();
     const venueShort = series ? `${series} ’${date(item.date, 'YY')}` : date(item.date, 'YYYY');
-    const isExternal = (u) => /^https?:/.test(u) || /\.pdf$/i.test(u);
 %>
 <%# Three lines, one left edge: title, authors, then a meta line with the venue
     and every link. The venue keeps the right-hand column that dates use in
@@ -25,8 +21,8 @@
     </div>
     <% if (authors) { %><p class="row-sub entry-authors"><%- authors %></p><% } %>
     <% if (links.length) { %>
-    <p class="meta-line">
-        <% links.forEach(function (l) { %><a href="<%- url_for(l.url) %>" data-no-icon<% if (isExternal(l.url)) { %> target="_blank" rel="noopener"<% } %>><%= l.name %></a><% }); %>
+    <p class="resource-links">
+        <%- partial('_partial/resource-links', { links: links }) %>
     </p>
     <% } %>
 </li>
