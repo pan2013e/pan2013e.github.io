@@ -1,7 +1,7 @@
 <div class="page<%= page.wide ? ' wide' : '' %>">
     <%- partial('_partial/site-header') %>
     <header class="page-header">
-        <h1><%= page.title %></h1>
+        <h1><%= t(page.title) %></h1>
         <% /* Only dated entries carry a timestamp. Standalone pages such as
               Publications live outside _posts, where Hexo falls back to the
               file's creation time — that printed a "last updated" date that
@@ -13,8 +13,10 @@
         </p>
         <% } %>
     </header>
-    <article class="rendered">
-        <%- page.title === 'Publications' ? publication_index(page.content) : page.content %>
-    </article>
+    <% if (page.title === 'Publications') { %>
+    <%- partial('_partial/reading-content', { content: publication_index(page.content), wide: true }) %>
+    <% } else { %>
+    <article class="rendered"><%- page.content %></article>
+    <% } %>
     <%- partial('_partial/footer') %>
 </div>

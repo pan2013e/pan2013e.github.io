@@ -32,6 +32,28 @@
         }
     }
 
+    document.querySelectorAll('[data-locale-choice]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            write('site-language', link.getAttribute('data-locale-choice'));
+        });
+    });
+
+    var menus = document.querySelectorAll('.nav-popover');
+    document.addEventListener('click', function (event) {
+        menus.forEach(function (menu) {
+            if (!menu.contains(event.target)) menu.open = false;
+        });
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        menus.forEach(function (menu) {
+            if (!menu.open || !menu.contains(document.activeElement)) return;
+            menu.open = false;
+            menu.querySelector('summary').focus();
+        });
+    });
+
     function mark(buttons, activeValue, attr) {
         for (var i = 0; i < buttons.length; i++) {
             var on = buttons[i].getAttribute(attr) === activeValue;
@@ -71,6 +93,8 @@
             var resolved = resolve(choice);
             root.setAttribute('data-theme', resolved);
             mark(themeButtons, choice, 'data-theme-choice');
+            var icon = document.querySelector('.theme-icon');
+            if (icon) icon.textContent = {auto: '◐', light: '☀', dark: '☾'}[choice];
             // Open floating windows hold their own document; smart-window.js
             // listens for this to keep them in step.
             window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: resolved } }));

@@ -51,6 +51,13 @@ profile:
   # open_to: 'Open to research internships and full-time roles from 2027 &mdash; <a href="/assets/CV.pdf">CV</a>'
   open_to: ''
 
+profile_zh:
+  name: 潘致远
+  headline: 浙江大学人工智能学院博士生
+  bio: >-
+    我研究<strong>大语言模型编程智能体</strong>，关注如何严谨评估其能力，以及如何借助程序分析和软件安全技术，
+    让它们在真实代码库中更可靠地工作。我也开发面向程序员的工具，例如用于与编程智能体协作的 Meta-Harness。
+
 # --- Site navigation --------------------------------------------------------
 # Top bar on every page: site sections only. Off-site profiles and the CV live
 # in `social:` and appear once, under the name on the home page. `match` is the path prefix that marks an item active.
