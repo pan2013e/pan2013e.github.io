@@ -1,19 +1,11 @@
-/* Portrait rotator.
- *
- * Responsibilities are deliberately small: fetch an image and swap the
- * background. All geometry lives in avatar.css — the photo is a fixed 4:5 box
- * that crops whatever it shows, so changing pictures cannot reflow the page.
- *
- * An earlier version measured the neighbouring text and wrote explicit pixel
- * width/height onto the element on every load. That is what made the layout
- * jump on each click, and what made the portrait balloon at some viewport
- * widths.
- */
+/* The headshot is in the page HTML. Swap in loaded gallery photos so the
+ * current photo stays visible during the next request. */
 (function () {
     var avatarEl = document.getElementById('avatar-rotator');
     if (!avatarEl) return;
 
     var captionEl = avatarEl.querySelector('.avatar-caption');
+    var photoEl = avatarEl.querySelector('.avatar-photo');
     var options = avatarEl.querySelectorAll('.avatar-option[data-src]');
     if (!options || options.length === 0) return;
 
@@ -32,10 +24,9 @@
     // is circular — clicking past the last travel photo wraps back round to
     // the headshot, so it stays reachable without being listed twice.
     //
-    // `current` is set when a load is *requested*, not when it completes:
-    // tracking it in the onload handler meant a click during the first image's
-    // load still saw -1 and re-showed the headshot instead of advancing.
+    // Track the requested position so rapid clicks advance through the gallery.
     var current = 0;
+    var request = 0;
 
     function wrap(idx) {
         return ((idx % options.length) + options.length) % options.length;
@@ -61,6 +52,7 @@
 
     function show(index, direction) {
         var attempts = 0;
+        var activeRequest = ++request;
         current = wrap(index);
         startLoading();
 
@@ -76,14 +68,20 @@
             var img = new Image();
 
             img.onload = function () {
+                if (activeRequest !== request) return;
                 stopLoading();
-                avatarEl.style.backgroundImage = 'url("' + src + '")';
+                img.className = photoEl.className;
+                img.alt = '';
+                img.draggable = false;
+                photoEl.replaceWith(img);
+                photoEl = img;
                 if (captionEl) captionEl.textContent = caption;
                 avatarEl.setAttribute('aria-label', caption ? 'Photo: ' + caption : 'Portrait');
                 current = wrap(idx);
             };
 
             img.onerror = function () {
+                if (activeRequest !== request) return;
                 // Skip a missing file rather than stalling the cycle on it.
                 current = wrap(idx + direction);
                 attempt(idx + direction);
@@ -95,7 +93,14 @@
         attempt(index);
     }
 
-    show(0, 1);
+    if (photoEl.hasAttribute('src')) {
+        photoEl.addEventListener('error', function () {
+            if (request === 0) show(1, 1);
+        }, {once: true});
+        if (photoEl.complete && !photoEl.naturalWidth) show(1, 1);
+    } else {
+        show(0, 1);
+    }
 
     // Suppress the context menu and drag-to-save gestures on the portrait.
     // CSS covers selection and the iOS long-press sheet; these cover the two

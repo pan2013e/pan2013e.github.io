@@ -1,17 +1,9 @@
-<%
-    // Without JavaScript the page still has all its content — every layout is
-    // rendered server-side and is already a single column. What JavaScript
-    // adds is the rotating portrait, the email reveal and the preference
-    // controls; this stylesheet swaps those for static equivalents.
-    const rotator = theme.avatar_rotator || {};
-    const headshot = rotator.headshot || null;
-%>
 <noscript>
     <style>
         /* JavaScript-only affordances. */
         .site-prefs,
         .avatar-hint,
-        .avatar-caption {
+        .avatar-slot:not(:has(.avatar-photo[src])) {
             display: none;
         }
 
@@ -35,22 +27,6 @@
 
         .email-box::after {
             display: none;
-        }
-
-        /* The portrait is a CSS background applied by script; use a plain
-           image instead. */
-        .avatar-img {
-            display: none;
-        }
-
-        .nojs-portrait {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 4 / 5;
-            object-fit: cover;
-            object-position: center 30%;
-            border-radius: 0.7rem;
         }
 
         .nojs-note {

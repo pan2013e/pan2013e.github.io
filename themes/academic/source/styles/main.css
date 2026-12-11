@@ -9,8 +9,7 @@
     --accent: #22614e;
     --accent-strong: #154536;
     --tint: #e2ede5;
-    --hero-edge: #c7dbcd;
-    --hero-line: rgba(34, 97, 78, 0.12);
+    --hero-edge: #d2dfd4;
 
     /* Kept for the smart-window chrome, which styles itself against the page. */
     --medium: var(--accent);
@@ -72,18 +71,17 @@
    Tailwind's dark: variants can both key off. */
 
 :root[data-theme="dark"] {
-    --dark: #edf0e8;
-    --muted: #aebfb5;
-    --rule: #33473e;
-    --background: #141e1a;
-    --surface: #1b2822;
+    --dark: #edf0f4;
+    --muted: #afb8c5;
+    --rule: #363d47;
+    --background: #191b1f;
+    --surface: #202329;
     --shadow: rgba(0, 0, 0, 0.38);
-    --hover: #26392f;
-    --accent: #9ad0b8;
-    --accent-strong: #bde8d3;
-    --tint: #263d32;
-    --hero-edge: #314f41;
-    --hero-line: rgba(154, 208, 184, 0.12);
+    --hover: #2b313a;
+    --accent: #aec3eb;
+    --accent-strong: #d3e0f6;
+    --tint: #29323f;
+    --hero-edge: #3a4350;
 
     --code-bg: #1b1f24;
     --code-fg: #d6dae0;
@@ -304,15 +302,12 @@ pre * {
 .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1.25rem, 4vw, 4rem);
+    gap: clamp(1.1rem, 3vw, 3rem);
     align-items: center;
-    padding: clamp(1.25rem, 4vw, 4rem);
+    padding: clamp(1.1rem, 3vw, 2.65rem);
     border: 1px solid var(--hero-edge);
-    border-radius: clamp(1rem, 2vw, 1.75rem);
-    background:
-        linear-gradient(100deg, var(--surface) 36%, transparent 77%),
-        repeating-radial-gradient(ellipse 15rem 11rem at 82% 46%, transparent 0 2rem, var(--hero-line) 2rem calc(2rem + 1px), transparent calc(2rem + 1px) 2.5rem),
-        var(--tint);
+    border-radius: 1rem;
+    background: linear-gradient(105deg, var(--surface) 55%, var(--tint));
 }
 
 @media (width > 600px) {
@@ -322,21 +317,21 @@ pre * {
 }
 
 .hero h1 {
-    font-size: clamp(3rem, 6.6vw, 6.5rem);
-    margin-bottom: 0.55rem;
+    font-size: clamp(2.35rem, 4.1vw, 4.15rem);
+    margin-bottom: 0.4rem;
 }
 
 .site-headline {
-    margin: 0 0 1.25rem;
+    margin: 0 0 1rem;
     font-size: clamp(0.85rem, 1.3vw, 1.05rem);
-    font-weight: 600;
-    color: var(--accent);
+    font-weight: 500;
+    color: var(--muted);
 }
 
 .site-bio {
-    max-width: 60ch;
+    max-width: 66ch;
     margin: 0;
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
     line-height: 1.65;
 }
 
@@ -1057,10 +1052,7 @@ a.entry-title:hover,
 
     .hero {
         row-gap: 1rem;
-        background:
-            linear-gradient(to top, var(--surface) 55%, transparent),
-            repeating-radial-gradient(ellipse 9rem 7rem at 35% 15%, transparent 0 1.4rem, var(--hero-line) 1.4rem calc(1.4rem + 1px), transparent calc(1.4rem + 1px) 1.75rem),
-            var(--tint);
+        background: linear-gradient(165deg, var(--tint), var(--surface) 42%);
     }
 
     .hero-photo {
