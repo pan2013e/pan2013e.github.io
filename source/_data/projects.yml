@@ -1,9 +1,8 @@
-# Personal and open-source projects shown on /projects and (when `featured: true`) on the home page.
+# Personal and open-source projects featured on the home page when `featured: true`.
 #
 # Fields
 #   name       display name                                     (required)
 #   summary    one or two sentences; HTML allowed               (required)
-#   category   groups entries on /projects; order of first appearance wins
 #   year       a single year or a range such as "2024–"
 #   stack      short list of languages / tech, shown as tags
 #   featured   true to show on the home page
@@ -18,7 +17,6 @@
 # publication (PDF / Code) instead.
 
 - name: Meta-Harness
-  category: Developer tools
   year: 2026
   featured: true
   stack: [Rust, TypeScript, Docker]
@@ -36,9 +34,7 @@
       url: https://github.com/pan2013e/meta-harness/releases
 
 - name: Burst Frame Deduplicator
-  category: Developer tools
   year: 2026
-  featured: true
   stack: [Rust, SwiftUI, GTK, WASM, ONNX]
   summary: >-
     Culls burst photos into posture-aware similarity stacks and recommends
@@ -50,7 +46,6 @@
       url: https://github.com/pan2013e/burst-frame-deduplicator
 
 - name: vLLM logits processors
-  category: Developer tools
   year: 2025
   stack: [Python, vLLM]
   summary: >-
@@ -61,7 +56,6 @@
       url: https://github.com/pan2013e/vllm-logits-processors
 
 - name: ZJU Beamer template
-  category: Templates
   year: 2020–
   featured: true
   stack: [LaTeX]
@@ -73,7 +67,6 @@
       url: https://github.com/pan2013e/ZJU-beamer-template
 
 - name: SE response letter
-  category: Templates
   year: 2025
   stack: [LaTeX]
   summary: >-
@@ -84,9 +77,7 @@
       url: https://github.com/pan2013e/SE-Response-Letter
 
 - name: rv6
-  category: Systems
   year: 2023
-  featured: true
   stack: [Rust, RISC-V]
   summary: >-
     A RISC-V operating system kernel written in Rust, running on QEMU.
@@ -95,7 +86,6 @@
       url: https://github.com/pan2013e/rv6
 
 - name: MiniSQL
-  category: Systems
   year: 2021
   stack: [C++]
   summary: >-

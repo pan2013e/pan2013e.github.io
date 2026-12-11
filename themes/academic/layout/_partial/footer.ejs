@@ -1,17 +1,8 @@
 <footer class="site-footer">
-    <div class="site-prefs" id="site-prefs">
-        <div class="pref-row">
-            <span class="pref-label" id="pref-theme-label">Theme</span>
-            <div class="pref-options" role="radiogroup" aria-labelledby="pref-theme-label">
-                <button type="button" role="radio" aria-checked="false" data-theme-choice="auto">Auto</button>
-                <button type="button" role="radio" aria-checked="false" data-theme-choice="light">Light</button>
-                <button type="button" role="radio" aria-checked="false" data-theme-choice="dark">Dark</button>
-            </div>
-        </div>
-
         <% /* Floating windows only exist on the home page, so the control that
               governs them only appears there. */ %>
-        <% if (page.layout === 'index' && theme.smart_window && theme.smart_window.enabled) { %>
+    <% if (page.layout === 'index' && theme.smart_window && theme.smart_window.enabled) { %>
+    <div class="site-prefs">
         <div class="pref-row">
             <span class="pref-label" id="pref-links-label">Site links open</span>
             <div class="pref-options" role="radiogroup" aria-labelledby="pref-links-label">
@@ -19,8 +10,8 @@
                 <button type="button" role="radio" aria-checked="false" data-window-choice="window">In a floating window</button>
             </div>
         </div>
-        <% } %>
     </div>
+    <% } %>
 
     <p class="footer-legal">
         &copy; <%= date(Date.now(), 'YYYY') %> <%= config.author %>.

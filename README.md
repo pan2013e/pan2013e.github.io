@@ -35,8 +35,7 @@ npm run check
 ## Adding a project
 
 Append an entry to `source/_data/projects.yml` (fields are documented at the
-top of the file). `featured: true` puts it on the home page; `category` groups
-it on `/projects`.
+top of the file). Set `featured: true` to show it on the home page.
 
 ## Writing a blog post
 
@@ -54,7 +53,7 @@ published.
 ## Home page
 
 Profile text, top navigation, section order (`home_sections`), experience,
-education, skills and awards all live in `themes/academic/_config.yml`.
+education and awards all live in `themes/academic/_config.yml`.
 
 ## Theme layout
 

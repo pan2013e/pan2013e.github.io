@@ -1,4 +1,4 @@
-/* Footer preference controls.
+/* Site preference controls.
  *
  * Two independent segmented controls share this file because they share a
  * pattern: a radiogroup whose buttons carry the value, with the choice kept in
@@ -14,8 +14,6 @@
     var THEME_KEY = 'theme';
     var WINDOW_KEY = 'smart-window-enabled';
     var root = document.documentElement;
-    var prefs = document.getElementById('site-prefs');
-    if (!prefs) return;
 
     function read(key) {
         try {
@@ -58,7 +56,7 @@
 
     // --- theme ------------------------------------------------------------
 
-    var themeButtons = prefs.querySelectorAll('[data-theme-choice]');
+    var themeButtons = document.querySelectorAll('[data-theme-choice]');
     if (themeButtons.length) {
         var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -102,7 +100,7 @@
 
     // --- floating windows -------------------------------------------------
 
-    var windowButtons = prefs.querySelectorAll('[data-window-choice]');
+    var windowButtons = document.querySelectorAll('[data-window-choice]');
     if (windowButtons.length) {
         var defaultOn = document.body.getAttribute('data-smart-window-default') !== 'false';
         var storedWindows = read(WINDOW_KEY);
@@ -122,5 +120,7 @@
         wireRoving(windowButtons[0].parentNode);
     }
 
-    prefs.classList.add('is-ready');
+    document.querySelectorAll('.site-prefs').forEach(function (prefs) {
+        prefs.classList.add('is-ready');
+    });
 })();
