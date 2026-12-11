@@ -20,10 +20,11 @@
             <span aria-hidden="true">&middot;</span>
             <span>Updated <time datetime="<%= date(page.updated, 'YYYY-MM-DD') %>"><%= date(page.updated, 'D MMM YYYY') %></time></span>
             <% } %>
+            <% if (tags.length) { %>
+            <span aria-hidden="true">&middot;</span>
+            <span class="post-tags"><%= tags.join(', ') %></span>
+            <% } %>
         </p>
-        <% if (tags.length) { %>
-        <ul class="tag-list" aria-label="Tags"><% tags.forEach(function (t) { %><li><%= t %></li><% }); %></ul>
-        <% } %>
     </header>
     <div class="rendered">
         <%- page.content %>

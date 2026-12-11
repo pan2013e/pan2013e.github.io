@@ -1,4 +1,4 @@
-# Projects shown on /projects and (when `featured: true`) on the home page.
+# Personal and open-source projects shown on /projects and (when `featured: true`) on the home page.
 #
 # Fields
 #   name       display name                                     (required)
@@ -7,10 +7,15 @@
 #   year       a single year or a range such as "2024–"
 #   stack      short list of languages / tech, shown as tags
 #   featured   true to show on the home page
-#   page       optional site path to a longer write-up (a `layout: project` post)
+#   page       optional site path to a longer write-up (a blog post or project page)
+#   page_label link text for `page` (default "Write-up")
 #   links      list of { name, url }; the first is the primary link
 #
 # Summaries below were drafted from each repository's README — review wording.
+
+#
+# Paper artifacts are deliberately not listed here: they are linked from each
+# publication (PDF / Code) instead.
 
 - name: Meta-Harness
   category: Developer tools
@@ -22,6 +27,8 @@
     collaborate in one group chat. An orchestrator splits a task across agents,
     each editing in its own Git worktree; ships as a desktop app and a
     self-hostable Docker image.
+  page: /posts/meta-harness
+  page_label: Blog post
   links:
     - name: GitHub
       url: https://github.com/pan2013e/meta-harness
@@ -42,64 +49,6 @@
     - name: GitHub
       url: https://github.com/pan2013e/burst-frame-deduplicator
 
-- name: CatCoder
-  category: Research artifacts
-  year: 2025
-  featured: true
-  stack: [Python, Rust, TypeScript]
-  summary: >-
-    Repository-level code generation for statically typed languages: static
-    analysers recover type context that is merged with retrieved code into the
-    prompt. Includes a VS Code extension for Rust workspaces. TOSEM 2025.
-  page: /posts/tosem25
-  links:
-    - name: GitHub
-      url: https://github.com/pan2013e/catcoder
-    - name: VS Code extension
-      url: https://github.com/pan2013e/catcoder-vscode
-
-- name: ExplainBench
-  category: Research artifacts
-  year: 2026
-  featured: true
-  stack: [Python]
-  summary: >-
-    A benchmark for evaluating the code explanations that software-engineering
-    agents produce, with tooling for execution tracing and property-based test
-    generation. ASE 2026.
-  page: /posts/ase26
-  links:
-    - name: GitHub
-      url: https://github.com/pan2013e/explainbench
-
-- name: REval
-  category: Research artifacts
-  year: 2025
-  stack: [Python]
-  summary: >-
-    A framework and public leaderboard for evaluating whether code LLMs can
-    reason about a program's runtime behaviour, and whether that reasoning is
-    consistent. ICSE 2025.
-  page: /posts/icse25
-  links:
-    - name: GitHub
-      url: https://github.com/pan2013e/DREval
-    - name: Leaderboard
-      url: https://r-eval.github.io
-
-- name: PPT4J
-  category: Research artifacts
-  year: 2024
-  stack: [Java]
-  summary: >-
-    Tests whether a security patch is present in a Java binary, using
-    semantic features extracted from the patch; 98.5% F1 on 110
-    vulnerabilities. ICSE 2024.
-  page: /posts/icse24
-  links:
-    - name: GitHub
-      url: https://github.com/pan2013e/ppt4j
-
 - name: vLLM logits processors
   category: Developer tools
   year: 2025
@@ -114,6 +63,7 @@
 - name: ZJU Beamer template
   category: Templates
   year: 2020–
+  featured: true
   stack: [LaTeX]
   summary: >-
     The Beamer slide template for Zhejiang University, also published on
@@ -136,6 +86,7 @@
 - name: rv6
   category: Systems
   year: 2023
+  featured: true
   stack: [Rust, RISC-V]
   summary: >-
     A RISC-V operating system kernel written in Rust, running on QEMU.

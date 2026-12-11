@@ -5,16 +5,21 @@ social:
     # verbatim: index.ejs rewrites it to "name at host dot tld" and base64s
     # that, so neither a regex harvester nor one that decodes finds a mailbox.
     - name: E-mail
+      icon: mail
       email: zy_pan@zju.edu.cn
-    - name: Github
+    - name: GitHub
+      icon: github
       url: https://github.com/pan2013e
     - name: Google Scholar
+      icon: scholar
       url: https://scholar.google.com/citations?user=oCyJ8lMAAAAJ
     - name: CV
+      icon: cv
       url: /assets/CV.pdf
     # Same-origin but a different repo, and deliberately kept out of search:
     # see the /photography disallow in the root _config.yml robotstxt block.
     - name: Albums
+      icon: albums
       url: /photography
       nofollow: true
 analytics:
@@ -37,7 +42,8 @@ profile:
     repositories &mdash; drawing on program analysis and software security.
     Beyond papers, I build developer tools end to end, from a multi-agent
     coding workspace in Rust to a cross-platform photo-culling app.
-  # Short topic chips under the bio. Keep to 3–5.
+  # Research topics. Not shown on the page (the headline carries them); used
+  # as schema.org `knowsAbout` for search engines.
   focus:
     - Coding agents
     - LLM evaluation
@@ -49,7 +55,8 @@ profile:
   open_to: ''
 
 # --- Site navigation --------------------------------------------------------
-# Top bar on every page. `match` is the path prefix that marks an item active.
+# Top bar on every page: site sections only. Off-site profiles and the CV live
+# in `social:` and appear once, under the name on the home page. `match` is the path prefix that marks an item active.
 # `hide_if_empty: blog` hides the item until at least one blog post exists.
 nav:
   - name: Publications
@@ -62,9 +69,6 @@ nav:
     url: /blog
     match: /blog
     hide_if_empty: blog
-  - name: CV
-    url: /assets/CV.pdf
-    file: true
 
 # --- Home-page sections -----------------------------------------------------
 # Order of the sections under the header. Remove a key to hide that section.
@@ -97,6 +101,7 @@ info:
       # DRAFT — one line each, lead with what you built and its effect.
       highlights:
         - 'Built <a href="/posts/ase26">ExplainBench</a>, a benchmark for evaluating the code explanations produced by software-engineering agents (ASE&rsquo;26).'
+        - 'Co-developed <a href="/posts/arxiv26">c-CRAB</a>, a code review benchmark built from real pull requests, which scores review agents (PR-Agent, Devin, Claude Code, Codex) with tests derived from human reviews; together they solve only about 40% of tasks.'
   education:
     - institution: Zhejiang University
       sub_institution: State Key Laboratory of Blockchain and Data Security

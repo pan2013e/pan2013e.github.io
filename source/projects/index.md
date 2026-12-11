@@ -2,5 +2,5 @@
 title: Projects
 layout: projects
 permalink: /projects/
-description: Research artifacts, developer tools and systems I have built. Most are open source.
+description: Developer tools, templates and systems I have built and maintain. Code for my papers is linked from each publication.
 ---

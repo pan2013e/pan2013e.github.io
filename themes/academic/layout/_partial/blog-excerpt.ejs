@@ -3,7 +3,7 @@
 <li class="dated-item">
     <time class="dated-date" datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, dateFormat || 'MMM D') %></time>
     <div class="dated-body">
-        <a href="<%- config.root %><%- item.path %>"><%= item.title %></a>
+        <a class="entry-title" href="<%- config.root %><%- item.path %>"><%= item.title %></a>
         <% const blurb = item.description || (item.excerpt ? strip_html(item.excerpt).trim() : ''); %>
         <% if (blurb) { %><span class="entry-meta"><%= truncate(blurb, { length: 160 }) %></span><% } %>
     </div>
