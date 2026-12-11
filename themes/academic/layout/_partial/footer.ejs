@@ -14,7 +14,7 @@
     <% } %>
 
     <p class="footer-legal">
-        &copy; <%= date(Date.now(), 'YYYY') %> <%= config.author %>.
+        <%= __('copyright', date(Date.now(), 'YYYY'), localized_data('profile')?.name || config.author) %>
         <%# The feed is a document the browser hands to a reader, not a page of
             this site: data-no-window keeps it out of the floating-window
             handler, and target="_blank" makes it behave — and be marked — like

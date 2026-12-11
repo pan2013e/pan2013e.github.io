@@ -9,8 +9,9 @@
     </nav>
     <% } %>
     <article class="rendered"<% if (page.contentLanguage === 'en') { %> lang="en"<% } %>>
-        <%- content %>
+        <%- lazy_article_images(content) %>
     </article>
 </div>
+<% if (typeof wide !== 'undefined' && wide) { %><div class="clipboard-status" role="status"></div><% } %>
 <a class="back-to-top" href="#top" aria-label="<%= __('back_to_top') %>"><span aria-hidden="true">↑</span><%= __('back_to_top') %></a>
 <%- theme_js('js/reading.js') %>

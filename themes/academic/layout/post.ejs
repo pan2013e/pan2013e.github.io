@@ -9,7 +9,7 @@
         <% const isDatedEntry = page.source && page.source.replace(/\\/g, '/').indexOf('_posts/') === 0; %>
         <% if (isDatedEntry && page.date) { %>
         <p class="meta-line">
-            <time datetime="<%= date(page.updated || page.date, 'YYYY-MM-DD') %>">Last updated <%= date(page.updated || page.date, 'D MMMM YYYY') %></time>
+            <time datetime="<%= date(page.updated || page.date, 'YYYY-MM-DD') %>"><%= __('updated') %> <%= localized_date(page.updated || page.date, 'D MMMM YYYY') %></time>
         </p>
         <% } %>
     </header>

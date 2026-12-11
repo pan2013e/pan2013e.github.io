@@ -30,7 +30,7 @@
             <summary aria-label="<%= __('language') %>"><%- partial('_partial/globe-icon') %><%= isChinese ? '简中' : 'EN' %></summary>
             <div class="nav-popover-panel">
                 <% const originalPath = original_path(page.path); %>
-                <a href="<%= localized_url(originalPath, 'en') %>" lang="en" hreflang="en" data-locale-choice="en" data-no-window<% if (!isChinese) { %> aria-current="true"<% } %>><%- partial('_partial/globe-icon') %><span>English</span></a>
+                <a href="<%= localized_url(originalPath, 'en') %>" lang="en" hreflang="en" data-locale-choice="en" data-no-window<% if (!isChinese) { %> aria-current="true"<% } %>><svg class="menu-icon" aria-hidden="true" viewBox="0 0 20 20"><path fill="#243867" d="M0 3h20v14H0z"/><path stroke="#fff" stroke-width="2.6" d="m0 3 20 14m0-14L0 17"/><path stroke="#c83a49" stroke-width="1" d="m0 3 20 14m0-14L0 17"/><path stroke="#fff" stroke-width="4.5" d="M10 3v14M0 10h20"/><path stroke="#c83a49" stroke-width="2.4" d="M10 3v14M0 10h20"/></svg><span>English</span></a>
                 <a href="<%= localized_url(has_chinese_version(page) ? originalPath : '/', 'zh-CN') %>" lang="zh-CN" hreflang="zh-CN" data-locale-choice="zh-CN" data-no-window<% if (isChinese) { %> aria-current="true"<% } %>><svg class="menu-icon" aria-hidden="true" viewBox="0 0 20 20"><rect y="3" width="20" height="14" rx="2" fill="#cf3540"/><path fill="#ffd46a" d="m5.5 5 .6 1.8H8L6.5 8l.6 1.8-1.6-1.1-1.6 1.1.6-1.8L3 6.8h1.9z"/><path fill="#ffd46a" d="M9 5h1v1H9zm2 2h1v1h-1zm0 3h1v1h-1zM9 12h1v1H9z"/></svg><span>简体中文</span></a>
             </div>
         </details>

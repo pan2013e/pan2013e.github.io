@@ -68,6 +68,14 @@ hexo.extend.helper.register('publication_index', function (html) {
             control.tagName = control.nodeName = 'button';
             control.attrs.push({ name: 'type', value: 'button' });
             attribute(control, 'class').value += ' resource-link resource-utility';
+            if (isBibTeX) {
+                attribute(control, 'class').value = 'resource-link resource-utility';
+                control.attrs.push(
+                    { name: 'data-copy-bibtex', value: '' },
+                    { name: 'data-copy-success', value: this.__('copied') },
+                    { name: 'data-copy-failure', value: this.__('copy_failed') }
+                );
+            }
             control.childNodes = [];
             defaultTreeAdapter.insertText(control, isBibTeX ? 'BibTeX' : this.control_label('Abstract'));
         }

@@ -27,10 +27,11 @@
         : [];
     const pdfLink = isPaper && page.pdf ? full_url_for(page.pdf) : null;
 
-    const styles = ['styles/normalize.css', 'styles/fonts.css', 'styles/main.css'];
+    const styles = ['styles/site.css'];
     const windowsOn = !!(theme.smart_window && theme.smart_window.enabled);
     if (isIndex) styles.push(...(windowsOn ? ['styles/tailwind.css', 'styles/smart-window.css'] : []), 'styles/avatar.css');
-    else styles.push('styles/post.css', 'styles/hljs.css');
+    else styles.push('styles/post.css');
+    if (/<pre(?:\s|>)/i.test(page.content || '')) styles.push('styles/hljs.css');
     if (page.title === 'Publications') styles.push('styles/publist.css');
 
     // Structured data. A Person on the home page ties the site to the social
@@ -150,12 +151,23 @@
     <% } %>
 
     <% if (theme.analytics && theme.analytics.gtag) { %>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=<%- theme.analytics.gtag %>"></script>
     <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', '<%- theme.analytics.gtag %>');
+    window.addEventListener('load', function () {
+        if (navigator.connection && navigator.connection.saveData) return;
+        var loadAnalytics = function () {
+            var id = <%- JSON.stringify(theme.analytics.gtag) %>;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', id);
+            var script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+            document.head.append(script);
+        };
+        if (window.requestIdleCallback) window.requestIdleCallback(loadAnalytics, {timeout: 2000});
+        else setTimeout(loadAnalytics, 1000);
+    }, {once: true});
     </script>
     <% } %>
 </head>

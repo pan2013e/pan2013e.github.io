@@ -3,11 +3,8 @@
 <li class="row-item">
     <div class="row-head">
         <a class="entry-title" href="<%= item.external_url || localized_url(item.path) %>"<% if (item.external_url) { %> target="_blank" rel="noopener"<% } %>><%= content.title %></a>
-        <% if (item.date_precision === 'year') { %>
-        <time class="row-aside" datetime="<%= date(item.date, 'YYYY') %>"><%= date(item.date, 'YYYY') %></time>
-        <% } else { %>
-        <time class="row-aside" datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, dateFormat || 'MMM D') %></time>
-        <% } %>
+        <% const yearOnly = item.date_precision === 'year'; %>
+        <time class="row-aside" datetime="<%= date(item.date, yearOnly ? 'YYYY' : 'YYYY-MM-DD') %>"><%= localized_date(item.date, yearOnly ? 'YYYY' : (dateFormat || 'MMM D')) %></time>
     </div>
     <% const blurb = content.description || (content.excerpt ? strip_html(content.excerpt).trim() : ''); %>
     <% if (blurb) { %><p class="row-sub"<% if (!translated && page.lang === 'zh-CN') { %> lang="en"<% } %>><%= truncate(blurb, { length: 180 }) %></p><% } %>

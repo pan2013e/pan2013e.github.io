@@ -68,3 +68,9 @@ hexo.extend.helper.register('localized_url', function (path, language = this.pag
 hexo.extend.helper.register('localized_html', function (html) {
     return html.replace(/href="(\/posts\/[^"]+)"/g, (_, path) => 'href="' + this.localized_url(path) + '"');
 });
+
+hexo.extend.helper.register('localized_date', function (value, format) {
+    if (this.page.lang !== 'zh-CN') return this.date(value, format);
+    const chinese = format === 'YYYY' ? 'YYYY 年' : format === 'MMM YYYY' ? 'YYYY 年 M 月' : 'YYYY 年 M 月 D 日';
+    return this.date(value, chinese);
+});
