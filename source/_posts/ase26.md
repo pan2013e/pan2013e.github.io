@@ -6,6 +6,11 @@ tags:
 type: conference
 venue: ASE'26
 selected: true
+tldr: >-
+  ExplainBench measures how accurately coding agents explain both an intended
+  change and what their patch actually does. Patch success and explanation
+  quality rank agents differently, and an audit agent that runs extra tests
+  improved explanations for every agent evaluated.
 authors: "<b>Zhiyuan Pan</b>, Sungmin Kang, Imam Nur Bani Yusuf, Abhik Roychoudhury"
 date: 2026-10-12 00:00:00
 pdf: "https://arxiv.org/pdf/2607.26451"
