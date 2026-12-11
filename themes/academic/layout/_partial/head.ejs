@@ -32,13 +32,6 @@
     else styles.push('styles/post.css', 'styles/hljs.css');
     if (page.title === 'Publications') styles.push('styles/publist.css');
 
-    // The portrait is the largest element on the home page and is requested by
-    // avatar.js, so the browser cannot discover it while parsing. Preloading it
-    // starts the fetch with the stylesheets instead of after the script runs.
-    const rotator = theme.avatar_rotator || {};
-    const headshotSrc = isIndex && rotator.enabled !== false && rotator.headshot
-        ? rotator.headshot.src : null;
-
     // Structured data. A Person on the home page ties the site to the social
     // and Scholar profiles; a ScholarlyArticle on each paper page complements
     // the citation_* tags, which only Google Scholar reads.
@@ -127,10 +120,6 @@
     <% if (pdfLink) { %>
     <meta name="citation_pdf_url" content="<%- pdfLink %>">
     <% } %>
-    <% } %>
-
-    <% if (headshotSrc) { %>
-    <link rel="preload" as="image" href="<%- url_for(headshotSrc) %>" fetchpriority="high">
     <% } %>
 
     <% styles.forEach(function (href) { %>

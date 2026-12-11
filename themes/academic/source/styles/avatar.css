@@ -10,27 +10,22 @@
 .avatar-slot {
     position: relative;
     box-sizing: border-box;
-    width: clamp(10rem, 20vw, 17rem);
-    padding: 0.45rem;
+    width: clamp(9rem, 16vw, 12.75rem);
+    padding: 0.35rem;
     border: 1px solid var(--hero-edge);
-    border-radius: 1.15rem;
+    border-radius: 0.8rem;
     background: var(--surface);
-    box-shadow: 0 14px 32px -12px var(--shadow);
+    box-shadow: 0 8px 20px -12px var(--shadow);
 }
 
-/* A fixed 4:5 box. The picture is a cover-cropped background, so a landscape
-   travel photo is cropped to the same frame instead of changing the box —
-   switching photos can never move the text beside it. */
+/* Keep the frame at a fixed 4:5 ratio while photos change. */
 .avatar-img {
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: 0.7rem;
+    border-radius: 0.5rem;
     background-color: var(--rule);
-    background-size: cover;
-    background-position: center 30%;
-    background-repeat: no-repeat;
 
     /* Discourage casual saving and dragging of the photos. A deterrent, not
        protection: the files are still ordinary URLs. */
@@ -40,12 +35,18 @@
     -webkit-touch-callout: none;
 }
 
-.nojs-portrait {
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-user-drag: none;
-    -webkit-touch-callout: none;
+.avatar-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
     pointer-events: none;
+}
+
+.avatar-photo:not([src]) {
+    visibility: hidden;
 }
 
 .avatar-img.is-interactive {
@@ -131,10 +132,6 @@
     transition: opacity 0.15s ease;
     pointer-events: none;
     opacity: 0;
-}
-
-.avatar-img.is-interactive .avatar-hint {
-    opacity: 0.8;
 }
 
 .avatar-img.is-interactive:hover .avatar-hint,
