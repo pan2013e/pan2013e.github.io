@@ -8,23 +8,23 @@
     if (item.code) links.push({ name: 'Code', url: item.code });
     (item.extra_links || []).forEach(l => { if (l.name !== 'arXiv' || !item.pdf) links.push(l); });
 
-    // Venue column reads "ICSE ’25": the series name from the venue key
-    // (ICSE'25, TOSEM, arXiv:2603.23448) and the year from the post date, so
+    // Venue reads "ICSE ’25": the series name from the venue key (ICSE'25,
+    // TOSEM, arXiv:2603.23448) and the year from the post date, so
     // conferences, journals and preprints all format the same way.
     const series = String(item.venue || '').split(/[:']/)[0].trim();
     const venueShort = series ? `${series} ’${date(item.date, 'YY')}` : date(item.date, 'YYYY');
 %>
-<li class="dated-item pub-item">
-    <span class="dated-date pub-venue" title="<%= item.venue %>"><%= venueShort %></span>
-    <div class="dated-body">
+<%# Same row as a CV entry: title left, venue flush right where the dates sit,
+    so every section on the page shares one left edge. %>
+<li class="row-item">
+    <div class="row-head">
         <a class="entry-title" href="<%- config.root %><%- item.path %>"><%= item.title %></a>
-        <% if (authors) { %><span class="entry-authors"><%- authors %></span><% } %>
-        <% if (links.length) { %>
-        <span class="entry-links">
-            <% links.forEach(function (l) { %>
-            <a href="<%- url_for(l.url) %>" data-no-window data-no-icon<% if (/^https?:/.test(l.url) || /\.pdf$/i.test(l.url)) { %> target="_blank" rel="noopener"<% } %>><%= l.name %></a>
-            <% }); %>
-        </span>
-        <% } %>
+        <span class="row-aside" title="<%= item.venue %>"><%= venueShort %></span>
     </div>
+    <p class="row-sub">
+        <% if (authors) { %><span class="entry-authors"><%- authors %></span><% } %>
+        <% links.forEach(function (l) { %>
+        <a class="inline-link" href="<%- url_for(l.url) %>" data-no-icon<% if (/^https?:/.test(l.url) || /\.pdf$/i.test(l.url)) { %> target="_blank" rel="noopener"<% } %>><%= l.name %></a>
+        <% }); %>
+    </p>
 </li>

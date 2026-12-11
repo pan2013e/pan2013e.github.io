@@ -17,11 +17,14 @@
     <% if (years.length === 0) { %>
     <div class="right"><p class="muted">No posts yet.</p></div>
     <% } %>
+    <%# Year labels only earn their margin once posts span several years;
+        with one year they are a third column for a single heading. %>
+    <% const showYears = years.length > 1; %>
     <% years.forEach(function (group) { %>
-    <h2 class="left year-label"><%= group.year %></h2>
+    <% if (showYears) { %><h2 class="left year-label"><%= group.year %></h2><% } %>
     <section class="right" aria-label="Posts from <%= group.year %>">
-        <ul class="dated-list">
-            <% group.items.forEach(function (item) { %><%- partial('_partial/blog-excerpt', { item: item, dateFormat: 'MMM D' }) %><% }); %>
+        <ul class="row-list">
+            <% group.items.forEach(function (item) { %><%- partial('_partial/blog-excerpt', { item: item, dateFormat: showYears ? 'MMM D' : 'MMM D, YYYY' }) %><% }); %>
         </ul>
     </section>
     <% }); %>

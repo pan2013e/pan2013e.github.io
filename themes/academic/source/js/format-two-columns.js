@@ -38,6 +38,11 @@ if (container && page) {
     segments.push(segment);
 
     for (const nodesInSegment of segments) {
+        // The markdown usually starts with a newline before the first heading.
+        // That whitespace-only run used to become an empty margin/body pair,
+        // which added a blank grid row (~3rem) under the page title.
+        if (nodesInSegment.every(n => n.nodeType === Node.TEXT_NODE && !n.textContent.trim())) continue;
+
         const left = document.createElement('div');
         const right = document.createElement('div');
         const sideFootnotes = document.createElement('div');

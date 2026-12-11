@@ -11,7 +11,7 @@
 
         <% /* Floating windows only exist on the home page, so the control that
               governs them only appears there. */ %>
-        <% if (page.layout === 'index') { %>
+        <% if (page.layout === 'index' && theme.smart_window && theme.smart_window.enabled) { %>
         <div class="pref-row">
             <span class="pref-label" id="pref-links-label">Site links open</span>
             <div class="pref-options" role="radiogroup" aria-labelledby="pref-links-label">

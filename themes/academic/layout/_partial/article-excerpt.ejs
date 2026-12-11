@@ -5,9 +5,9 @@
     const hasBody = strip_html(item.content || '').trim().length > 0;
     const href = item.link ? url_for(item.link) : (hasBody ? config.root + item.path : null);
 %>
-<li class="dated-item">
-    <time class="dated-date" datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, 'MMM YYYY') %></time>
-    <div class="dated-body">
-        <% if (href) { %><a href="<%- href %>"><%- item.title %></a><% } else { %><%- item.title %><% } %>
+<li class="row-item">
+    <div class="row-head">
+        <span class="news-text"><% if (href) { %><a href="<%- href %>"><%- item.title %></a><% } else { %><%- item.title %><% } %></span>
+        <time class="row-aside" datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, 'MMM YYYY') %></time>
     </div>
 </li>

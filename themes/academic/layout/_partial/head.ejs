@@ -27,7 +27,8 @@
     const pdfLink = isPaper && page.pdf ? full_url_for(page.pdf) : null;
 
     const styles = ['styles/normalize.css', 'styles/fonts.css', 'styles/main.css'];
-    if (isIndex) styles.push('styles/tailwind.css', 'styles/smart-window.css', 'styles/avatar.css');
+    const windowsOn = !!(theme.smart_window && theme.smart_window.enabled);
+    if (isIndex) styles.push(...(windowsOn ? ['styles/tailwind.css', 'styles/smart-window.css'] : []), 'styles/avatar.css');
     else styles.push('styles/post.css', 'styles/hljs.css');
     if (page.title === 'Publications') styles.push('styles/publist.css');
 
