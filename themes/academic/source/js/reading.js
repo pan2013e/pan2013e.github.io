@@ -5,7 +5,7 @@
     backToTop.classList.add('is-floating');
     const updateBackToTop = () => { backToTop.hidden = window.scrollY < 360; };
     updateBackToTop();
-    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    window.addEventListener('scroll', updateBackToTop, { passive: true, signal: window.portfolioPageController.signal });
     backToTop.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();

@@ -77,7 +77,7 @@ hexo.extend.helper.register('publication_index', function (html) {
         href.value = this.localized_url(paper.path);
         anchor.attrs = anchor.attrs.filter(attr => attr.name !== 'target');
         const resources = parseFragment(this.partial('_partial/resource-links', {
-            links: [{ name: 'Paper', url: this.localized_url(paper.path) }].concat(paperResources(paper))
+            links: [{ name: 'Details', url: this.localized_url(paper.path) }].concat(paperResources(paper))
         }));
         for (const node of resources.childNodes) node.parentNode = actions;
         actions.childNodes.unshift(...resources.childNodes);

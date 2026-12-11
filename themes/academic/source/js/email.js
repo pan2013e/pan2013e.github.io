@@ -50,7 +50,7 @@
     // Tapping elsewhere dismisses the box on touch devices.
     document.addEventListener('click', function (e) {
         if (!item.contains(e.target)) setOpen(false);
-    });
+    }, {signal: window.portfolioPageController.signal});
 
     button.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') setOpen(false);
