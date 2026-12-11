@@ -4,9 +4,9 @@ bio: >-
   我研究<strong>大语言模型编程智能体</strong>，关注如何严谨评估其能力，以及如何借助程序分析和软件安全技术，
   让它们在真实代码库中更可靠地工作。我也开发面向程序员的工具，例如用于与编程智能体协作的 Meta-Harness。
 experience:
-  - institution: 新加坡国立大学
-    sub_institution: 可信与安全软件（TSS）研究组
-    role: 研究助理
+  - institution: 新加坡国立大学（National University of Singapore, NUS）
+    sub_institution: 可信与安全软件（Trustworthy and Secure Software, TSS）研究组
+    role: 研究助理（Research Associate）
     location: 新加坡
     duration: 2025 年 9 月至 2026 年 9 月
     misc:
