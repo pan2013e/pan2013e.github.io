@@ -1,0 +1,27 @@
+<%
+    const all = site.data.projects || [];
+    // Categories in order of first appearance in projects.yml.
+    const groups = [];
+    all.forEach(function (p) {
+        const c = p.category || 'Other';
+        let g = groups.find(x => x.name === c);
+        if (!g) { g = { name: c, items: [] }; groups.push(g); }
+        g.items.push(p);
+    });
+%>
+<div class="page wide-projects">
+    <%- partial('_partial/site-header') %>
+    <header class="post header right">
+        <h1><%= page.title %></h1>
+        <% if (page.description) { %><p class="page-lede"><%- page.description %></p><% } %>
+    </header>
+    <% groups.forEach(function (group) { %>
+    <h2 class="left"><%= group.name %></h2>
+    <section class="right" aria-label="<%= group.name %>">
+        <div class="project-grid">
+            <% group.items.forEach(function (item) { %><%- partial('_partial/project-entry', { item: item }) %><% }); %>
+        </div>
+    </section>
+    <% }); %>
+    <%- partial('_partial/footer') %>
+</div>

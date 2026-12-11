@@ -22,26 +22,102 @@ analytics:
 # Cache-busting for CSS/JS is derived from the file contents (see
 # themes/academic/scripts/utils.js) — nothing to bump by hand. Set
 # assets_version here only to pin it while debugging.
+# --- Profile ---------------------------------------------------------------
+# The home-page header. `headline` is the one-line positioning statement shown
+# under the name; `bio` is HTML. The meta description (search snippets) stays
+# in the root _config.yml as `description`.
+profile:
+  # DRAFT — review wording.
+  headline: Ph.D. student at Zhejiang University &middot; LLM coding agents &amp; software engineering
+  bio: >-
+    I am a Ph.D. student at the College of Artificial Intelligence, Zhejiang
+    University, co-supervised by Prof. Xiaohu Yang and Prof. Xing Hu, and
+    advised by Prof. Xin Xia. I work on <strong>LLM coding agents</strong>:
+    how to evaluate them rigorously, and how to make them dependable on real
+    repositories &mdash; drawing on program analysis and software security.
+    Beyond papers, I build developer tools end to end, from a multi-agent
+    coding workspace in Rust to a cross-platform photo-culling app.
+  # Short topic chips under the bio. Keep to 3–5.
+  focus:
+    - Coding agents
+    - LLM evaluation
+    - Program analysis
+    - Software security
+  # Optional availability note, shown as a highlighted line under the bio.
+  # Leave empty to hide. HTML allowed. Example:
+  # open_to: 'Open to research internships and full-time roles from 2027 &mdash; <a href="/assets/CV.pdf">CV</a>'
+  open_to: ''
+
+# --- Site navigation --------------------------------------------------------
+# Top bar on every page. `match` is the path prefix that marks an item active.
+# `hide_if_empty: blog` hides the item until at least one blog post exists.
+nav:
+  - name: Publications
+    url: /publications
+    match: /publications
+  - name: Projects
+    url: /projects
+    match: /projects
+  - name: Blog
+    url: /blog
+    match: /blog
+    hide_if_empty: blog
+  - name: CV
+    url: /assets/CV.pdf
+    file: true
+
+# --- Home-page sections -----------------------------------------------------
+# Order of the sections under the header. Remove a key to hide that section.
+# Sections with nothing to show are skipped automatically.
+# For a more academic front page, move `publications` above `experience`.
+home_sections:
+  - news
+  - experience
+  - publications
+  - projects
+  - writing
+  - education
+  - skills
+  - awards
+
+# How many featured projects / recent blog posts the home page shows.
+home_limits:
+  projects: 4
+  writing: 3
+
 info:
   experience:
     - institution: National University of Singapore
       sub_institution: Trustworthy and Secure Software (TSS) Group
       role: Research Associate
-      duration: September 2025 - September 2026
+      location: Singapore
+      duration: Sep 2025 – Sep 2026
       misc:
         - 'Advisor: <a href="https://abhikrc.com">Abhik Roychoudhury</a>'
+      # DRAFT — one line each, lead with what you built and its effect.
+      highlights:
+        - 'Built <a href="/posts/ase26">ExplainBench</a>, a benchmark for evaluating the code explanations produced by software-engineering agents (ASE&rsquo;26).'
   education:
     - institution: Zhejiang University
-      sub_institution: The State Key Laboratory of Blockchain and Data Security
-      degree: Ph.D. Student in Artificial Intelligence
-      duration: September 2023 - Present
+      sub_institution: State Key Laboratory of Blockchain and Data Security
+      degree: Ph.D. in Artificial Intelligence
+      duration: Sep 2023 – Present
       misc:
-        - 'Supervisor: <a href="https://person.zju.edu.cn/en/xiaohu">Xiaohu Yang</a>, <a href="https://xing-hu.github.io">Xing Hu</a>'
-        - 'Advisor: <a href="https://xin-xia.github.io">Xin Xia</a>'
+        - 'Supervisors: <a href="https://person.zju.edu.cn/en/xiaohu">Xiaohu Yang</a>, <a href="https://xing-hu.github.io">Xing Hu</a> &middot; Advisor: <a href="https://xin-xia.github.io">Xin Xia</a>'
     - institution: Zhejiang University
       sub_institution: Chu Kochen Honors College
-      degree: B. Eng. in Computer Science and Technology
-      duration: September 2019 - June 2023
+      degree: B.Eng. in Computer Science and Technology
+      duration: Sep 2019 – Jun 2023
+  # DRAFT — derived from your public repositories; trim or reorder freely.
+  skills:
+    - label: Languages
+      items: Python, Rust, Java, C/C++, TypeScript
+    - label: ML &amp; LLMs
+      items: LLM evaluation and benchmarking, agent harnesses, vLLM, Hugging Face
+    - label: Program analysis
+      items: Static analysis, bytecode analysis, type-directed retrieval, execution tracing
+    - label: Engineering
+      items: Desktop and CLI tooling, Docker, CI/CD, Git worktrees, WebAssembly
   awards:
     - name: National Scholarship
       year: 2024

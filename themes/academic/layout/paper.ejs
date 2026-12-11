@@ -1,10 +1,20 @@
 <div class="page">
-    <%- partial('_partial/post-nav') %>
+    <%- partial('_partial/site-header', { section: '/publications' }) %>
+    <%- partial('_partial/post-nav', { back: { url: '/publications', label: 'Publications' } }) %>
     <header class="post header right">
         <h1><%= page.title %></h1>
         <p class="paper-authors"><%- page.authors %></p>
         <% if (page.venue) { %>
         <p class="paper-venue"><%- page.venue %></p>
+        <% } %>
+        <% const plinks = [];
+           if (page.pdf) plinks.push({ name: 'PDF', url: page.pdf });
+           if (page.code) plinks.push({ name: 'Code', url: page.code });
+           (page.extra_links || []).forEach(l => plinks.push(l)); %>
+        <% if (plinks.length) { %>
+        <p class="entry-links paper-links">
+            <% plinks.forEach(function (l) { %><a href="<%- url_for(l.url) %>" data-no-icon target="_blank" rel="noopener"><%= l.name %></a><% }); %>
+        </p>
         <% } %>
     </header>
     <div class="rendered">

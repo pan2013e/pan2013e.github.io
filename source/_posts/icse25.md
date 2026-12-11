@@ -9,6 +9,10 @@ selected: true
 authors: "Junkai Chen*, <b>Zhiyuan Pan</b>*, Xing Hu, Zhenhao Li, Ge Li, Xin Xia<br><small>* Equal Contribution</small>"
 date: 2025-04-27 00:00:00
 pdf: "/assets/icse25.pdf"
+code: "https://github.com/pan2013e/dreval"
+extra_links:
+  - name: Leaderboard
+    url: "https://r-eval.github.io"
 ---
 
 ## Abstract

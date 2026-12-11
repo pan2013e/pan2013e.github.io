@@ -14,8 +14,15 @@
     // after paint, which flashed empty headings on load.
     const updateLayouts = theme.update_items || [];
     const news = posts.filter(p => updateLayouts.includes(p.layout)).limit(5);
-    const projects = posts.filter(p => p.layout === 'project');
-    const blogs = posts.filter(p => p.layout === 'blog');
+    const limits = Object.assign({ projects: 4, writing: 3 }, theme.home_limits || {});
+    const allProjects = site.data.projects || [];
+    const featured = allProjects.filter(p => p.featured).slice(0, limits.projects);
+    const blogs = posts.filter(p => p.layout === 'blog').limit(limits.writing);
+    const blogTotal = posts.filter(p => p.layout === 'blog').length;
+    const profile = theme.profile || {};
+    const info = theme.info || {};
+    const order = theme.home_sections ||
+        ['news', 'experience', 'publications', 'projects', 'writing', 'education', 'skills', 'awards'];
 
     const selected = { conference: [], journal: [], preprint: [] };
     posts.forEach(function (p) {
@@ -32,6 +39,7 @@
     ].filter(g => g.items.length > 0);
 %>
 <div class="page index">
+    <%- partial('_partial/site-header') %>
     <%# The slot is a fixed-height grid item; the portrait inside it is taken
         out of flow and anchored to the slot's right edge. Photos therefore
         differ in width without ever resizing the grid track — which is what
@@ -61,6 +69,7 @@
 
     <header class="header right">
         <h1><%= config.name %></h1>
+        <% if (profile.headline) { %><p class="site-headline"><%- profile.headline %></p><% } %>
         <nav class="site-nav" aria-label="Profile links">
             <ul>
                 <% theme.social.forEach(function (item) { %>
@@ -99,7 +108,13 @@
                 <% }); %>
             </ul>
         </nav>
-        <p class="site-bio"><%- config.description %></p>
+        <p class="site-bio"><%- profile.bio || config.description %></p>
+        <% if (profile.open_to) { %><p class="site-open-to"><%- profile.open_to %></p><% } %>
+        <% if (profile.focus && profile.focus.length) { %>
+        <ul class="tag-list focus-list" aria-label="Research focus">
+            <% profile.focus.forEach(function (f) { %><li><%= f %></li><% }); %>
+        </ul>
+        <% } %>
     </header>
 
     <% if (avatarPool.length > 0) { %>
@@ -110,119 +125,114 @@
     <%- theme_js('js/email.js') %>
     <% } %>
 
-    <% if (news.length > 0) { %>
+    <% order.forEach(function (key) { %>
+
+    <% if (key === 'news' && news.length > 0) { %>
     <h2 class="updates left">News</h2>
     <section class="updates right" aria-label="News">
-        <ul class="entry-list">
-            <% news.each(function (item) { %>
-            <li><%- partial('_partial/article-excerpt', { item: item }) %></li>
-            <% }); %>
+        <ul class="dated-list">
+            <% news.each(function (item) { %><%- partial('_partial/article-excerpt', { item: item }) %><% }); %>
         </ul>
     </section>
     <% } %>
 
-    <h2 class="education left">Education</h2>
-    <section class="education right" aria-label="Education">
-        <ul class="info-enum">
-            <% theme.info.education.forEach(function (item, idx) { %>
-            <li item-tag="[E<%= theme.info.education.length - idx %>]">
-                <strong><%- item.degree %></strong>, <em><%- item.institution %></em>
-                <span class="entry-meta">
-                    <%- item.duration %><% if (item.sub_institution) { %> &middot; <%- item.sub_institution %><% } %>
-                </span>
-                <% if (item.misc) { %>
-                <ul>
-                    <% item.misc.forEach(function (content) { %>
-                    <li><%- content %></li>
-                    <% }); %>
-                </ul>
-                <% } %>
-            </li>
-            <% }); %>
-        </ul>
-    </section>
-
-    <% const experience = theme.info.experience || []; %>
-    <% if (experience.length > 0) { %>
+    <% if (key === 'experience' && (info.experience || []).length > 0) { %>
     <h2 class="experience left">Experience</h2>
     <section class="experience right" aria-label="Experience">
-        <ul class="info-enum">
-            <% experience.forEach(function (item, idx) { %>
-            <li item-tag="[W<%= experience.length - idx %>]">
-                <strong><%- item.role %></strong>, <em><%- item.institution %></em>
-                <span class="entry-meta">
-                    <%- item.duration %><% if (item.sub_institution) { %> &middot; <%- item.sub_institution %><% } %>
-                </span>
-                <% if (item.misc) { %>
-                <ul>
-                    <% item.misc.forEach(function (content) { %>
-                    <li><%- content %></li>
-                    <% }); %>
-                </ul>
-                <% } %>
-            </li>
+        <ul class="cv-list">
+            <% info.experience.forEach(function (item) { %>
+            <%- partial('_partial/cv-entry', { item: item, title: item.role, org: item.institution }) %>
             <% }); %>
         </ul>
     </section>
     <% } %>
 
-    <h2 class="awards left">Awards</h2>
-    <section class="awards right" aria-label="Awards">
-        <ul class="info-enum">
-            <% const awards = theme.info.awards.slice().sort((a, b) => b.year - a.year); %>
-            <% awards.forEach(function (item, idx) { %>
-            <li item-tag="[A<%= awards.length - idx %>]">
-                <strong><%- item.name %></strong> (<%= item.year %>)
-                <span class="entry-meta"><%- item.committee %></span>
-            </li>
+    <% if (key === 'education' && (info.education || []).length > 0) { %>
+    <h2 class="education left">Education</h2>
+    <section class="education right" aria-label="Education">
+        <ul class="cv-list">
+            <% info.education.forEach(function (item) { %>
+            <%- partial('_partial/cv-entry', { item: item, title: item.degree, org: item.institution }) %>
             <% }); %>
         </ul>
     </section>
+    <% } %>
 
-    <% if (pubGroups.length > 0) { %>
+    <% if (key === 'publications' && pubGroups.length > 0) { %>
     <%# The link is a sibling of the heading, not part of it: "Full list" is
         navigation, and burying it inside the <h2> put it in the heading text
         for screen readers and search engines alike. %>
     <div class="publication left">
         <h2>Selected Publications</h2>
-        <a class="section-sub" href="<%- config.root %>publications">Full list</a>
+        <a class="section-sub" href="<%- config.root %>publications" data-no-window>All publications</a>
     </div>
     <section class="publication right" aria-label="Selected publications">
-        <ul class="info-enum">
+        <ul class="info-enum pub-list">
             <% pubGroups.forEach(function (group, gi) { %>
-            <% if (gi > 0) { %><hr><% } %>
             <% group.items.forEach(function (item, idx) { %>
-            <li item-tag="[<%= group.key %><%= group.items.length - idx %>]">
-                <a href="<%- config.root %><%- item.path %>"><strong><%= item.title %></strong></a>
-                <span class="entry-meta"><%- item.venue %></span>
+            <%- partial('_partial/pub-entry', { item: item, tag: group.key + (group.items.length - idx) }) %>
+            <% }); %>
+            <% }); %>
+        </ul>
+    </section>
+    <% } %>
+
+    <% if (key === 'projects' && featured.length > 0) { %>
+    <div class="projects left">
+        <h2>Projects</h2>
+        <% if (allProjects.length > featured.length) { %>
+        <a class="section-sub" href="<%- config.root %>projects" data-no-window>All <%= allProjects.length %> projects</a>
+        <% } %>
+    </div>
+    <section class="projects right" aria-label="Featured projects">
+        <div class="project-grid">
+            <% featured.forEach(function (item) { %><%- partial('_partial/project-entry', { item: item }) %><% }); %>
+        </div>
+    </section>
+    <% } %>
+
+    <% if (key === 'writing' && blogs.length > 0) { %>
+    <div class="blogs left">
+        <h2>Writing</h2>
+        <% if (blogTotal > blogs.length) { %>
+        <a class="section-sub" href="<%- config.root %>blog" data-no-window>All posts</a>
+        <% } %>
+    </div>
+    <section class="blogs right" aria-label="Recent blog posts">
+        <ul class="dated-list">
+            <% blogs.each(function (item) { %><%- partial('_partial/blog-excerpt', { item: item, dateFormat: 'MMM YYYY' }) %><% }); %>
+        </ul>
+    </section>
+    <% } %>
+
+    <% if (key === 'skills' && (info.skills || []).length > 0) { %>
+    <h2 class="skills left">Skills</h2>
+    <section class="skills right" aria-label="Skills">
+        <dl class="def-list">
+            <% info.skills.forEach(function (row) { %>
+            <dt><%- row.label %></dt><dd><%- row.items %></dd>
+            <% }); %>
+        </dl>
+    </section>
+    <% } %>
+
+    <% if (key === 'awards' && (info.awards || []).length > 0) { %>
+    <h2 class="awards left">Honors</h2>
+    <section class="awards right" aria-label="Honors and awards">
+        <ul class="cv-list">
+            <% info.awards.slice().sort((a, b) => b.year - a.year).forEach(function (item) { %>
+            <li class="cv-item">
+                <div class="cv-head">
+                    <span class="cv-title"><strong><%- item.name %></strong>, <span class="muted"><%- item.committee %></span></span>
+                    <span class="cv-date"><%= item.year %></span>
+                </div>
             </li>
             <% }); %>
-            <% }); %>
         </ul>
     </section>
     <% } %>
 
-    <% if (projects.length > 0) { %>
-    <h2 class="projects left">Projects</h2>
-    <section class="projects right" aria-label="Projects">
-        <ul class="entry-list">
-            <% projects.each(function (item) { %>
-            <li><%- partial('_partial/project-excerpt', { item: item }) %></li>
-            <% }); %>
-        </ul>
-    </section>
-    <% } %>
-
-    <% if (blogs.length > 0) { %>
-    <h2 class="blogs left">Blog posts</h2>
-    <section class="blogs right" aria-label="Blog posts">
-        <ul class="entry-list">
-            <% blogs.each(function (item) { %>
-            <li><%- partial('_partial/blog-excerpt', { item: item }) %></li>
-            <% }); %>
-        </ul>
-    </section>
-    <% } %>
+    <% }); %>
 
     <%- partial('_partial/footer') %>
     <%- partial('_partial/smart-window') %>

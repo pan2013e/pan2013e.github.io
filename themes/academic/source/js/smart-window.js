@@ -132,6 +132,11 @@ class SmartWindow {
                     iframeDoc.querySelectorAll('.post.header.left, .site-prefs').forEach(el => {
                         el.style.visibility = 'hidden';
                     });
+                    // The window has its own title bar; the site nav would be
+                    // a second header inside it.
+                    iframeDoc.querySelectorAll('.site-header').forEach(el => {
+                        el.style.display = 'none';
+                    });
 
                     iframeDoc.addEventListener('click', (e) => {
                         const link = e.target.closest && e.target.closest('a');

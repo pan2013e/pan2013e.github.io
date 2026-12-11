@@ -8,6 +8,9 @@ venue: arXiv:2506.17369
 authors: "<b>Zhiyuan Pan</b>, Xing Hu, Xin Xia, Xiaohu Yang"
 date: 2025-06-24 23:05:22
 pdf: "https://arxiv.org/pdf/2506.17369"
+extra_links:
+  - name: arXiv
+    url: "https://arxiv.org/abs/2506.17369"
 ---
 
 ## Abstract

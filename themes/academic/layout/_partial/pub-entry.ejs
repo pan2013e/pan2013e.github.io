@@ -1,0 +1,20 @@
+<%
+    // Authors are authored as HTML for the paper page, which may append a
+    // "<br><small>* Equal Contribution</small>" note; the compact list keeps
+    // the asterisks and drops the note.
+    const authors = String(item.authors || '').replace(/<br\s*\/?>[\s\S]*$/i, '').trim();
+    const links = [];
+    if (item.pdf) links.push({ name: 'PDF', url: item.pdf });
+    if (item.code) links.push({ name: 'Code', url: item.code });
+    (item.extra_links || []).forEach(l => links.push(l));
+%>
+<li item-tag="[<%= tag %>]">
+    <a class="entry-title" href="<%- config.root %><%- item.path %>"><%= item.title %></a>
+    <% if (authors) { %><span class="entry-authors"><%- authors %></span><% } %>
+    <span class="entry-links">
+        <span class="venue-badge"><%- item.venue %></span>
+        <% links.forEach(function (l) { %>
+        <a href="<%- url_for(l.url) %>" data-no-window data-no-icon<% if (/^https?:/.test(l.url) || /\.pdf$/i.test(l.url)) { %> target="_blank" rel="noopener"<% } %>><%= l.name %></a>
+        <% }); %>
+    </span>
+</li>

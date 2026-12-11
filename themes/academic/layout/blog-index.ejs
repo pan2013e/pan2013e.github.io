@@ -1,0 +1,29 @@
+<%
+    const blogPosts = site.posts.sort('date', -1).filter(p => p.layout === 'blog').toArray();
+    const years = [];
+    blogPosts.forEach(function (p) {
+        const y = date(p.date, 'YYYY');
+        if (!years.length || years[years.length - 1].year !== y) years.push({ year: y, items: [] });
+        years[years.length - 1].items.push(p);
+    });
+%>
+<div class="page">
+    <%- partial('_partial/site-header') %>
+    <header class="post header right">
+        <h1><%= page.title %></h1>
+        <% if (page.description) { %><p class="page-lede"><%- page.description %></p><% } %>
+        <p class="post-meta"><a href="<%- config.root %>rss2.xml" data-no-window target="_blank" rel="noopener">Subscribe via RSS</a></p>
+    </header>
+    <% if (years.length === 0) { %>
+    <div class="right"><p class="muted">No posts yet.</p></div>
+    <% } %>
+    <% years.forEach(function (group) { %>
+    <h2 class="left year-label"><%= group.year %></h2>
+    <section class="right" aria-label="Posts from <%= group.year %>">
+        <ul class="dated-list">
+            <% group.items.forEach(function (item) { %><%- partial('_partial/blog-excerpt', { item: item, dateFormat: 'MMM D' }) %><% }); %>
+        </ul>
+    </section>
+    <% }); %>
+    <%- partial('_partial/footer') %>
+</div>

@@ -32,6 +32,30 @@ If the venue is new, also declare it under `venues:` in `source/publications.md`
 npm run check
 ```
 
+## Adding a project
+
+Append an entry to `source/_data/projects.yml` (fields are documented at the
+top of the file). `featured: true` puts it on the home page; `category` groups
+it on `/projects`.
+
+## Writing a blog post
+
+```bash
+npx hexo new blog "Post title"      # creates source/_posts/post-title.md
+npx hexo server --draft             # preview, including source/_drafts/
+```
+
+Text above `<!-- more -->` is the excerpt; `description` is the one-line blurb
+used in listings. `##` headings move into the left margin. The Blog link in the
+top bar stays hidden until the first post is published.
+`source/_drafts/blog-format-guide.md` is a formatting reference and is never
+published.
+
+## Home page
+
+Profile text, top navigation, section order (`home_sections`), experience,
+education, skills and awards all live in `themes/academic/_config.yml`.
+
 ## Theme layout
 
 | Path | Purpose |
@@ -39,7 +63,8 @@ npm run check
 | `themes/academic/layout/` | EJS templates |
 | `themes/academic/source/styles/` | CSS — edited directly, no build step |
 | `themes/academic/source/js/` | Browser JS — edited directly, no build step |
-| `themes/academic/_config.yml` | CV data: education, awards, links, avatar |
+| `themes/academic/_config.yml` | Profile, nav, section order, CV data, links, avatar |
+| `source/_data/projects.yml` | Projects list |
 | `tools/check-publications.js` | Post ↔ BibTeX consistency check |
 
 Stylesheets are served unminified; they total a few KB and gzip handles the

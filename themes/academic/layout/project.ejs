@@ -1,5 +1,6 @@
 <div class="page<%= page.wide ? ' wide' : '' %>">
-    <%- partial('_partial/post-nav') %>
+    <%- partial('_partial/site-header', { section: '/projects' }) %>
+    <%- partial('_partial/post-nav', { back: { url: '/projects', label: 'Projects' } }) %>
     <header class="post header right">
         <h1><%= page.title %></h1>
         <% if (page.link) { %>

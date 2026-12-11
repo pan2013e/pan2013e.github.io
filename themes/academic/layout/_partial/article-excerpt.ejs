@@ -1,1 +1,13 @@
-<span class="entry-kicker"><%= item.layout %></span><a href="<%- config.root %><%- item.path %>"><%= item.title %></a>
+<%# News row. A news item is usually a single line, so the title is the news:
+    it links to `link:` from front matter when given, to its own page when the
+    post has a body, and is plain text otherwise. %>
+<%
+    const hasBody = strip_html(item.content || '').trim().length > 0;
+    const href = item.link ? url_for(item.link) : (hasBody ? config.root + item.path : null);
+%>
+<li class="dated-item">
+    <time class="dated-date" datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, 'MMM YYYY') %></time>
+    <div class="dated-body">
+        <% if (href) { %><a href="<%- href %>"><%- item.title %></a><% } else { %><%- item.title %><% } %>
+    </div>
+</li>

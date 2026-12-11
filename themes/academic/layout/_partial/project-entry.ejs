@@ -1,0 +1,30 @@
+<%
+    const links = item.links || [];
+    // The title goes to the write-up when there is one, else the primary link.
+    const titleHref = item.page || (links[0] && links[0].url) || null;
+    const isExternal = (u) => /^https?:/.test(u || '');
+%>
+<article class="project-card">
+    <header class="project-head">
+        <h3 class="project-name">
+            <% if (titleHref) { %>
+            <a href="<%- url_for(titleHref) %>" data-no-icon<% if (isExternal(titleHref)) { %> target="_blank" rel="noopener"<% } %>><%= item.name %></a>
+            <% } else { %><%= item.name %><% } %>
+        </h3>
+        <% if (item.year) { %><span class="project-year"><%= item.year %></span><% } %>
+    </header>
+    <p class="project-summary"><%- item.summary %></p>
+    <footer class="project-foot">
+        <% if (item.stack && item.stack.length) { %>
+        <ul class="tag-list" aria-label="Technologies">
+            <% item.stack.forEach(function (t) { %><li><%= t %></li><% }); %>
+        </ul>
+        <% } %>
+        <span class="entry-links">
+            <% links.forEach(function (l) { %>
+            <a href="<%- url_for(l.url) %>" data-no-icon<% if (isExternal(l.url)) { %> target="_blank" rel="noopener"<% } %>><%= l.name %></a>
+            <% }); %>
+            <% if (item.page) { %><a href="<%- url_for(item.page) %>">Paper</a><% } %>
+        </span>
+    </footer>
+</article>

@@ -1,7 +1,16 @@
 ---
 title: {{ title }}
 date: {{ date }}
-layout: {{ layout }}
+layout: blog
+description: ""   # one line; shown in listings and search snippets
 tags:
-  - {{ layout }}
+  - blog
 ---
+
+Opening paragraph. Everything above the line below is the excerpt.
+
+<!-- more -->
+
+## First section
+
+`##` headings move into the left margin on wide screens.

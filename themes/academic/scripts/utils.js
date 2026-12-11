@@ -71,3 +71,35 @@ hexo.extend.helper.register('theme_js', function (paths) {
         .map((p) => `<script defer src="${root}${p}${version}"></script>`)
         .join('\n');
 });
+
+/*
+ * Estimated reading time in whole minutes, from the rendered HTML. Code blocks
+ * count at the same rate as prose, which slightly overestimates code-heavy
+ * posts; close enough for a "5 min read" label.
+ */
+hexo.extend.helper.register('reading_minutes', function (html) {
+    const text = String(html || '')
+        .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ');
+    // CJK characters are counted individually; everything else by word.
+    const cjk = (text.match(/[㐀-鿿]/g) || []).length;
+    const words = text.replace(/[㐀-鿿]/g, ' ').split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(words / 230 + cjk / 400));
+});
+
+/* Published posts with the given layout, newest first. */
+hexo.extend.helper.register('posts_by_layout', function (layout) {
+    return this.site.posts.sort('date', -1).filter(p => p.layout === layout);
+});
+
+/*
+ * Whether a nav item is the current section. Matching is by path prefix on
+ * the page's own path, so /posts/<paper> pages light up "Publications" only
+ * via an explicit `section` in their layout (see post-nav.ejs).
+ */
+hexo.extend.helper.register('nav_is_active', function (item, page, section) {
+    if (section && item.match) return item.match === section;
+    if (!item.match) return false;
+    const path = '/' + String(page.path || '').replace(/index\.html$/, '').replace(/^\//, '');
+    return path === item.match || path.startsWith(item.match + '/');
+});

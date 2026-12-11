@@ -9,6 +9,8 @@ venue: ""         # must match publist_confkey in source/_data/pubs.bib
 selected: false   # true to list on the home page
 authors: ""       # HTML allowed; wrap your own name in <b>...</b>
 pdf: ""           # used for the Google Scholar citation_pdf_url tag
+code: ""          # source repository; shown as a "Code" link
+# extra_links:     # optional, e.g. [{ name: Leaderboard, url: https://... }]
 ---
 
 <!--

@@ -5,9 +5,10 @@
 
     const isIndex = page.layout === 'index';
     const isPaper = page.layout === 'paper';
+    const isBlog = page.layout === 'blog';
 
     // Papers describe themselves; everything else falls back to the site bio.
-    const pageDesc = (page.description || (isPaper && page.excerpt) || config.description || '')
+    const pageDesc = (page.description || ((isPaper || isBlog) && page.excerpt) || config.description || '')
         .replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
 
     // The index's front-matter title is a placeholder ("Home Page"). A bare
@@ -50,9 +51,19 @@
         url: full_url_for('/'),
         description: pageDesc,
         sameAs: socials,
-        jobTitle: 'PhD Student',
+        jobTitle: 'Ph.D. Student',
+        knowsAbout: (theme.profile && theme.profile.focus) || undefined,
         affiliation: (theme.info && theme.info.education || [])
             .map(e => ({ '@type': 'Organization', name: e.institution }))
+            .filter((o, i, arr) => arr.findIndex(x => x.name === o.name) === i)
+    } : isBlog ? {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: page.title,
+        author: { '@type': 'Person', name: config.author, url: full_url_for('/') },
+        datePublished: page.date ? date(page.date, 'YYYY-MM-DD') : undefined,
+        dateModified: page.updated ? date(page.updated, 'YYYY-MM-DD') : undefined,
+        url: pageUrl
     } : isPaper ? {
         '@context': 'https://schema.org',
         '@type': 'ScholarlyArticle',
@@ -92,7 +103,7 @@
     <link rel="icon" href="<%- asset('favicon.svg') %>" type="image/svg+xml">
     <link rel="alternate" type="application/rss+xml" title="<%= config.title %>" href="<%- config.root %>rss2.xml">
 
-    <meta property="og:type" content="<%= isPaper ? 'article' : 'profile' %>">
+    <meta property="og:type" content="<%= (isPaper || isBlog) ? 'article' : (isIndex ? 'profile' : 'website') %>">
     <meta property="og:site_name" content="<%= config.title %>">
     <meta property="og:title" content="<%= shortTitle %>">
     <meta property="og:description" content="<%= pageDesc %>">

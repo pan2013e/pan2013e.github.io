@@ -1,3 +1,8 @@
+<%
+    // Margin back-link. Defaults to Home; layouts pass the section a page
+    // belongs to so the reader returns to the list they came from.
+    const backLink = (typeof back !== 'undefined' && back) || { url: '/', label: 'Home' };
+%>
 <nav class="post header left" aria-label="Breadcrumb">
-    <a href="<%- config.root %>">&larr; Home</a>
+    <a href="<%- url_for(backLink.url) %>">&larr; <%= backLink.label %></a>
 </nav>

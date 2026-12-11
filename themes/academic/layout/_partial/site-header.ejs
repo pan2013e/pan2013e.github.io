@@ -1,0 +1,25 @@
+<%
+    // `section` lets a page light up a nav item it does not live under — a
+    // paper at /posts/icse24 belongs to Publications, a blog post to Blog.
+    const navSection = typeof section !== 'undefined' ? section : null;
+    const blogCount = site.posts.filter(p => p.layout === 'blog').length;
+    const items = (theme.nav || []).filter(function (item) {
+        return !(item.hide_if_empty === 'blog' && blogCount === 0);
+    });
+    const isHome = page.layout === 'index';
+%>
+<%# Every link here navigates the whole tab: data-no-window keeps the home
+    page's floating-window handler from intercepting site navigation. %>
+<header class="site-header">
+    <a class="site-brand" href="<%- config.root %>" data-no-window<% if (isHome) { %> aria-current="page"<% } %>><%= config.name %></a>
+    <nav class="site-menu" aria-label="Site">
+        <ul>
+            <% items.forEach(function (item) { %>
+            <% const active = nav_is_active(item, page, navSection); %>
+            <li><a href="<%- url_for(item.url) %>" data-no-window data-no-icon
+                   <% if (item.file) { %>target="_blank" rel="noopener"<% } %>
+                   <% if (active) { %>aria-current="page"<% } %>><%= item.name %></a></li>
+            <% }); %>
+        </ul>
+    </nav>
+</header>

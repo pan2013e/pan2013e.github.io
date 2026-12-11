@@ -1,2 +1,10 @@
-<a href="<%- config.root %><%- item.path %>"><%= item.title %></a>
-<% if (item.excerpt) { %><span class="entry-meta"><%- item.excerpt %></span><% } %>
+<%# Dated row for blog listings: date in a fixed column, then title and the
+    optional one-line description. %>
+<li class="dated-item">
+    <time class="dated-date" datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, dateFormat || 'MMM D') %></time>
+    <div class="dated-body">
+        <a href="<%- config.root %><%- item.path %>"><%= item.title %></a>
+        <% const blurb = item.description || (item.excerpt ? strip_html(item.excerpt).trim() : ''); %>
+        <% if (blurb) { %><span class="entry-meta"><%= truncate(blurb, { length: 160 }) %></span><% } %>
+    </div>
+</li>
