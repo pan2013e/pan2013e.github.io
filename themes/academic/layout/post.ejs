@@ -21,4 +21,5 @@
     </div>
     <%- partial('_partial/footer') %>
     <%- theme_js('js/format-two-columns.js') %>
+    <% if (page.title === 'Publications') { %><%- theme_js('js/publist-tidy.js') %><% } %>
 </div>

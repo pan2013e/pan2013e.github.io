@@ -33,15 +33,13 @@ analytics:
 # in the root _config.yml as `description`.
 profile:
   # DRAFT — review wording.
-  headline: Ph.D. student at Zhejiang University &middot; LLM coding agents &amp; software engineering
+  headline: Ph.D. student &middot; College of Artificial Intelligence, Zhejiang University
   bio: >-
-    I am a Ph.D. student at the College of Artificial Intelligence, Zhejiang
-    University, co-supervised by Prof. Xiaohu Yang and Prof. Xing Hu, and
-    advised by Prof. Xin Xia. I work on <strong>LLM coding agents</strong>:
-    how to evaluate them rigorously, and how to make them dependable on real
-    repositories &mdash; drawing on program analysis and software security.
-    Beyond papers, I build developer tools end to end, from a multi-agent
-    coding workspace in Rust to a cross-platform photo-culling app.
+    I work on <strong>LLM coding agents</strong>: how to evaluate them
+    rigorously, and how to make them dependable on real repositories, drawing
+    on program analysis and software security. I also build developer tools
+    end to end, from a multi-agent coding workspace in Rust to a
+    cross-platform photo-culling app.
   # Research topics. Not shown on the page (the headline carries them); used
   # as schema.org `knowsAbout` for search engines.
   focus:
@@ -101,7 +99,7 @@ info:
       # DRAFT — one line each, lead with what you built and its effect.
       highlights:
         - 'Built <a href="/posts/ase26">ExplainBench</a>, a benchmark for evaluating the code explanations produced by software-engineering agents (ASE&rsquo;26).'
-        - 'Co-developed <a href="/posts/arxiv26">c-CRAB</a>, a code review benchmark built from real pull requests, which scores review agents (PR-Agent, Devin, Claude Code, Codex) with tests derived from human reviews; together they solve only about 40% of tasks.'
+        - 'Co-developed <a href="/posts/arxiv26">c-CRAB</a>, a code review benchmark built from real pull requests; today&rsquo;s review agents together solve only about 40% of it.'
   education:
     - institution: Zhejiang University
       sub_institution: State Key Laboratory of Blockchain and Data Security
@@ -130,9 +128,12 @@ info:
     - name: Outstanding Graduate
       year: 2023
       committee: Zhejiang University
-# Floating windows for internal links. Visitors can flip this per-browser with
-# the toggle in the page footer; this is only the first-visit default.
+# Floating windows for internal links on the home page. Off: same-site links
+# navigate normally, and neither the window script nor its footer toggle is
+# shipped. With `enabled: true`, `default_enabled` is the first-visit default
+# and visitors can flip it per-browser from the footer.
 smart_window:
+  enabled: false
   default_enabled: true
 
 avatar_rotator:

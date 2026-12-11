@@ -116,7 +116,7 @@
     <% if (key === 'news' && news.length > 0) { %>
     <h2 class="updates left">News</h2>
     <section class="updates right" aria-label="News">
-        <ul class="dated-list">
+        <ul class="row-list">
             <% news.each(function (item) { %><%- partial('_partial/article-excerpt', { item: item }) %><% }); %>
         </ul>
     </section>
@@ -153,7 +153,7 @@
         <a class="section-sub" href="<%- config.root %>publications" data-no-window>All publications</a>
     </div>
     <section class="publication right" aria-label="Selected publications">
-        <ul class="dated-list pub-list">
+        <ul class="row-list">
             <% selected.forEach(function (item) { %><%- partial('_partial/pub-entry', { item: item }) %><% }); %>
         </ul>
     </section>
@@ -181,7 +181,7 @@
         <% } %>
     </div>
     <section class="blogs right" aria-label="Recent blog posts">
-        <ul class="dated-list">
+        <ul class="row-list">
             <% blogs.each(function (item) { %><%- partial('_partial/blog-excerpt', { item: item, dateFormat: 'MMM YYYY' }) %><% }); %>
         </ul>
     </section>
@@ -217,5 +217,5 @@
     <% }); %>
 
     <%- partial('_partial/footer') %>
-    <%- partial('_partial/smart-window') %>
+    <% if (theme.smart_window && theme.smart_window.enabled) { %><%- partial('_partial/smart-window') %><% } %>
 </div>

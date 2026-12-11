@@ -1,10 +1,9 @@
-<%# Dated row for blog listings: date in a fixed column, then title and the
-    optional one-line description. %>
-<li class="dated-item">
-    <time class="dated-date" datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, dateFormat || 'MMM D') %></time>
-    <div class="dated-body">
+<%# Blog row: title left, date flush right, optional one-line blurb below. %>
+<li class="row-item">
+    <div class="row-head">
         <a class="entry-title" href="<%- config.root %><%- item.path %>"><%= item.title %></a>
-        <% const blurb = item.description || (item.excerpt ? strip_html(item.excerpt).trim() : ''); %>
-        <% if (blurb) { %><span class="entry-meta"><%= truncate(blurb, { length: 160 }) %></span><% } %>
+        <time class="row-aside" datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, dateFormat || 'MMM D') %></time>
     </div>
+    <% const blurb = item.description || (item.excerpt ? strip_html(item.excerpt).trim() : ''); %>
+    <% if (blurb) { %><p class="row-sub"><%= truncate(blurb, { length: 180 }) %></p><% } %>
 </li>
