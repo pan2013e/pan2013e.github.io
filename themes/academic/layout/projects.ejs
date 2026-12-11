@@ -18,7 +18,7 @@
     <% groups.forEach(function (group) { %>
     <h2 class="left"><%= group.name %></h2>
     <section class="right" aria-label="<%= group.name %>">
-        <div class="project-grid">
+        <div class="project-list">
             <% group.items.forEach(function (item) { %><%- partial('_partial/project-entry', { item: item }) %><% }); %>
         </div>
     </section>

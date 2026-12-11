@@ -24,19 +24,10 @@
     const order = theme.home_sections ||
         ['news', 'experience', 'publications', 'projects', 'writing', 'education', 'skills', 'awards'];
 
-    const selected = { conference: [], journal: [], preprint: [] };
-    posts.forEach(function (p) {
-        if (p.layout === 'paper' && p.selected === true && selected[p.type]) {
-            selected[p.type].push(p);
-        }
-    });
-    // Keep each group newest-first, with the highest number on the latest paper.
+    // One newest-first list: on a short selection the reader wants recency,
+    // not a conference / journal / preprint split.
+    const selected = posts.filter(p => p.layout === 'paper' && p.selected === true).toArray();
 
-    const pubGroups = [
-        { key: 'C', items: selected.conference },
-        { key: 'J', items: selected.journal },
-        { key: 'P', items: selected.preprint }
-    ].filter(g => g.items.length > 0);
 %>
 <div class="page index">
     <%- partial('_partial/site-header') %>
@@ -70,7 +61,9 @@
     <header class="header right">
         <h1><%= config.name %></h1>
         <% if (profile.headline) { %><p class="site-headline"><%- profile.headline %></p><% } %>
-        <nav class="site-nav" aria-label="Profile links">
+        <p class="site-bio"><%- profile.bio || config.description %></p>
+        <% if (profile.open_to) { %><p class="site-open-to"><%- profile.open_to %></p><% } %>
+        <nav class="profile-links" aria-label="Profile links">
             <ul>
                 <% theme.social.forEach(function (item) { %>
                 <% if (item.email) { %>
@@ -85,7 +78,7 @@
                     const spelled = item.email.replace(/@/g, ' at ').replace(/\./g, ' dot ');
                     const packed = Buffer.from(spelled, 'utf8').toString('base64');
                 %>
-                <li class="email-item" data-nosnippet>
+                <li class="email-item" data-icon="<%= item.icon || '' %>" data-nosnippet>
                     <button type="button" class="email-reveal" aria-expanded="false"
                             aria-describedby="email-address" data-e="<%= packed %>"><%= item.name %></button>
                     <%# The <noscript> deliberately does NOT carry the address.
@@ -103,18 +96,11 @@
                     touches off-site links, and /photography is same-origin
                     (a separate repo on the same domain), so it needs saying
                     here. Pairs with the robots.txt disallow. %>
-                <li><a href="<%- item.url %>"<% if (item.nofollow) { %> rel="nofollow noopener"<% } %>><%= item.name %></a></li>
+                <li data-icon="<%= item.icon || '' %>"><a href="<%- item.url %>" data-no-icon<% if (/^https?:/.test(item.url)) { %> target="_blank" rel="noopener"<% } else if (item.nofollow) { %> rel="nofollow noopener"<% } %>><%= item.name %></a></li>
                 <% } %>
                 <% }); %>
             </ul>
         </nav>
-        <p class="site-bio"><%- profile.bio || config.description %></p>
-        <% if (profile.open_to) { %><p class="site-open-to"><%- profile.open_to %></p><% } %>
-        <% if (profile.focus && profile.focus.length) { %>
-        <ul class="tag-list focus-list" aria-label="Research focus">
-            <% profile.focus.forEach(function (f) { %><li><%= f %></li><% }); %>
-        </ul>
-        <% } %>
     </header>
 
     <% if (avatarPool.length > 0) { %>
@@ -158,7 +144,7 @@
     </section>
     <% } %>
 
-    <% if (key === 'publications' && pubGroups.length > 0) { %>
+    <% if (key === 'publications' && selected.length > 0) { %>
     <%# The link is a sibling of the heading, not part of it: "Full list" is
         navigation, and burying it inside the <h2> put it in the heading text
         for screen readers and search engines alike. %>
@@ -167,12 +153,8 @@
         <a class="section-sub" href="<%- config.root %>publications" data-no-window>All publications</a>
     </div>
     <section class="publication right" aria-label="Selected publications">
-        <ul class="info-enum pub-list">
-            <% pubGroups.forEach(function (group, gi) { %>
-            <% group.items.forEach(function (item, idx) { %>
-            <%- partial('_partial/pub-entry', { item: item, tag: group.key + (group.items.length - idx) }) %>
-            <% }); %>
-            <% }); %>
+        <ul class="dated-list pub-list">
+            <% selected.forEach(function (item) { %><%- partial('_partial/pub-entry', { item: item }) %><% }); %>
         </ul>
     </section>
     <% } %>
@@ -185,7 +167,7 @@
         <% } %>
     </div>
     <section class="projects right" aria-label="Featured projects">
-        <div class="project-grid">
+        <div class="project-list">
             <% featured.forEach(function (item) { %><%- partial('_partial/project-entry', { item: item }) %><% }); %>
         </div>
     </section>
