@@ -1,7 +1,7 @@
 <div class="page<%= page.wide ? ' wide' : '' %>">
     <%- partial('_partial/site-header') %>
     <header class="page-header">
-        <h1><%= t(page.title) %></h1>
+        <h1><%= page.title === 'Publications' ? __('publications') : page.title %></h1>
         <% /* Only dated entries carry a timestamp. Standalone pages such as
               Publications live outside _posts, where Hexo falls back to the
               file's creation time — that printed a "last updated" date that

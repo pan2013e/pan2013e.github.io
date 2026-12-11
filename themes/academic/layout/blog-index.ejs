@@ -1,4 +1,5 @@
 <%
+    const isChinese = page.lang === 'zh-CN';
     const blogPosts = site.posts.sort('date', -1).filter(p => p.layout === 'blog').toArray();
     const years = [];
     blogPosts.forEach(function (p) {
@@ -12,15 +13,15 @@
 <div class="page blog-index">
     <%- partial('_partial/site-header') %>
     <header class="page-header">
-        <h1><%= t(page.title) %></h1>
+        <h1><%= __('blogs') %></h1>
         <% if (page.description) { %><p class="page-lede"><%- page.description %></p><% } %>
         <p class="resource-links paper-links">
-            <a class="resource-link" href="<%- config.root %>rss2.xml" data-no-window data-no-icon target="_blank" rel="noopener"><%= t('Subscribe via RSS') %></a>
+            <a class="resource-link" href="<%- config.root %>rss2.xml" data-no-window data-no-icon target="_blank" rel="noopener"><%= __('subscribe_via_rss') %></a>
         </p>
     </header>
-    <% if (years.length === 0) { %><p class="muted"><%= t('No posts yet.') %></p><% } %>
+    <% if (years.length === 0) { %><p class="muted"><%= __('no_posts_yet') %></p><% } %>
     <% years.forEach(function (group) { %>
-    <section class="section" aria-label="<%= page.locale ? group.year + ' 年的文章' : 'Posts from ' + group.year %>">
+    <section class="section" aria-label="<%= isChinese ? group.year + ' 年的文章' : 'Posts from ' + group.year %>">
         <% if (showYears) { %><div class="section-head"><h2><%= group.year %></h2></div><% } %>
         <ul class="row-list">
             <% group.items.forEach(function (item) { %><%- partial('_partial/blog-excerpt', { item: item, dateFormat: showYears ? 'MMM D' : 'MMM D, YYYY' }) %><% }); %>

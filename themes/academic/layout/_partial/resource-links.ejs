@@ -1,4 +1,4 @@
 <% links.forEach(function (link) { %>
 <% const opensTab = /^(https?:)?\/\//i.test(link.url) || /\.pdf(?:[?#]|$)/i.test(link.url); %>
-<a class="resource-link<%= link.name === 'PDF' ? ' resource-primary' : '' %>" href="<%= url_for(link.url) %>" data-no-icon<% if (opensTab) { %> target="_blank" rel="noopener"<% } %>><%= t(link.name) %></a>
+<a class="resource-link<%= link.name === 'PDF' ? ' resource-primary' : '' %>" href="<%= url_for(link.url) %>" data-no-icon<% if (opensTab) { %> target="_blank" rel="noopener"<% } %>><%= control_label(link.name) %></a>
 <% }); %>

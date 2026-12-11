@@ -1,4 +1,5 @@
 <%
+    const isChinese = page.lang === 'zh-CN';
     const rotator = theme.avatar_rotator || {};
     const rotatorOn = rotator.enabled !== false;
     // The headshot loads first; the travel photos are only reachable by click.
@@ -15,11 +16,11 @@
     const updateLayouts = theme.update_items || [];
     const news = posts.filter(p => updateLayouts.includes(p.layout)).limit(5);
     const limits = Object.assign({ writing: 3 }, theme.home_limits || {});
-    const featured = (site.data.projects || []).filter(p => p.featured);
+    const featured = (localized_data('projects') || []).filter(p => p.featured);
     const blogs = posts.filter(p => p.layout === 'blog').limit(limits.writing);
     const blogTotal = posts.filter(p => p.layout === 'blog').length;
-    const profile = page.locale ? theme.profile_zh : theme.profile || {};
-    const info = theme.info || {};
+    const profile = localized_data('profile');
+    const info = profile;
     const order = theme.home_sections ||
         ['news', 'education', 'experience', 'publications', 'projects', 'writing', 'awards'];
 
@@ -36,7 +37,7 @@
             <% if (profile.headline) { %><p class="site-headline"><%- profile.headline %></p><% } %>
             <p class="site-bio"><%- profile.bio || config.description %></p>
             <% if (profile.open_to) { %><p class="site-open-to"><%- profile.open_to %></p><% } %>
-            <nav class="profile-links" aria-label="<%= t('Profile links') %>">
+            <nav class="profile-links" aria-label="<%= __('profile_links') %>">
                 <ul>
                     <% theme.social.forEach(function (item) { %>
                     <% if (item.email) { %>
@@ -53,14 +54,14 @@
                     %>
                     <li class="email-item" data-icon="<%= item.icon || '' %>" data-nosnippet>
                         <button type="button" class="email-reveal" aria-expanded="false"
-                                aria-describedby="email-address" data-e="<%= packed %>"><%= t(item.name) %></button>
+                                aria-describedby="email-address" data-e="<%= packed %>"><%= control_label(item.name) %></button>
                         <%# The <noscript> deliberately does NOT carry the address.
                             A server cannot tell a scripting-less human from a
                             scripting-less harvester, and most harvesters are the
                             latter — putting the spelled-out form here would hand it
                             to every one of them, undoing the encoding above. %>
                         <span class="email-box" id="email-address" role="tooltip">
-                            <noscript><%= t('enable JavaScript, or see CV') %></noscript>
+                            <noscript><%= __('enable_javascript_or_see_cv') %></noscript>
                         </span>
                     </li>
                     <% } else { %>
@@ -69,7 +70,7 @@
                         touches off-site links, and /photography is same-origin
                         (a separate repo on the same domain), so it needs saying
                         here. Pairs with the robots.txt disallow. %>
-                    <li data-icon="<%= item.icon || '' %>"><a href="<%= item.icon === 'cv' && page.locale ? url_for('/assets/CV_CN.pdf') : item.url %>" data-no-icon<% if (item.icon === 'cv' || /^https?:/.test(item.url)) { %> target="_blank" rel="noopener"<% } else if (item.nofollow) { %> rel="nofollow noopener"<% } %>><%= t(item.name) %></a></li>
+                    <li data-icon="<%= item.icon || '' %>"><a href="<%= item.icon === 'cv' && isChinese ? url_for('/assets/CV_CN.pdf') : item.url %>" data-no-icon<% if (item.icon === 'cv' || /^https?:/.test(item.url)) { %> target="_blank" rel="noopener"<% } else if (item.nofollow) { %> rel="nofollow noopener"<% } %>><%= control_label(item.name) %></a></li>
                     <% } %>
                     <% }); %>
                 </ul>
@@ -86,7 +87,7 @@
                 <div class="avatar-spinner" aria-hidden="true"></div>
                 <div class="avatar-caption"><%= headshot && headshot.src ? headshot.caption || '' : '' %></div>
                 <% if (avatarPool.length > 1) { %>
-                <div class="avatar-hint" aria-hidden="true"><%= t('Browse photos') %></div>
+                <div class="avatar-hint" aria-hidden="true"><%= __('browse_photos') %></div>
                 <% } %>
             </div>
         </div>
@@ -105,7 +106,7 @@
 
     <% if (key === 'news' && news.length > 0) { %>
     <section class="section updates" aria-labelledby="h-news">
-        <div class="section-head"><h2 id="h-news"><%= t('News') %></h2></div>
+        <div class="section-head"><h2 id="h-news"><%= __('news') %></h2></div>
         <ul class="row-list">
             <% news.each(function (item) { %><%- partial('_partial/article-excerpt', { item: item }) %><% }); %>
         </ul>
@@ -114,7 +115,7 @@
 
     <% if (key === 'experience' && (info.experience || []).length > 0) { %>
     <section class="section experience" aria-labelledby="h-experience">
-        <div class="section-head"><h2 id="h-experience"><%= t('Experience') %></h2></div>
+        <div class="section-head"><h2 id="h-experience"><%= __('experience') %></h2></div>
         <ul class="cv-list">
             <% info.experience.forEach(function (item) { %>
             <%- partial('_partial/cv-entry', { item: item, title: item.role, org: item.institution }) %>
@@ -125,7 +126,7 @@
 
     <% if (key === 'education' && (info.education || []).length > 0) { %>
     <section class="section education" aria-labelledby="h-education">
-        <div class="section-head"><h2 id="h-education"><%= t('Education') %></h2></div>
+        <div class="section-head"><h2 id="h-education"><%= __('education') %></h2></div>
         <ul class="cv-list">
             <% info.education.forEach(function (item) { %>
             <%- partial('_partial/cv-entry', { item: item, title: item.degree, org: item.institution }) %>
@@ -140,8 +141,8 @@
         screen readers and search engines. %>
     <section class="section publication" aria-labelledby="h-publications">
         <div class="section-head">
-            <h2 id="h-publications"><%= t('Selected Publications') %></h2>
-            <a class="section-more" href="<%= localized_url("/publications/") %>" data-no-window><%= t('All publications') %></a>
+            <h2 id="h-publications"><%= __('selected_publications') %></h2>
+            <a class="section-more" href="<%= localized_url("/publications/") %>" data-no-window><%= __('all_publications') %></a>
         </div>
         <ul class="row-list">
             <% selected.forEach(function (item) { %><%- partial('_partial/pub-entry', { item: item }) %><% }); %>
@@ -152,7 +153,7 @@
     <% if (key === 'projects' && featured.length > 0) { %>
     <section class="section projects" aria-labelledby="h-projects">
         <div class="section-head">
-            <h2 id="h-projects"><%= t('Projects') %></h2>
+            <h2 id="h-projects"><%= __('projects') %></h2>
         </div>
         <ul class="row-list project-list">
             <% featured.forEach(function (item) { %><%- partial('_partial/project-entry', { item: item }) %><% }); %>
@@ -163,9 +164,9 @@
     <% if (key === 'writing' && blogs.length > 0) { %>
     <section class="section blogs" aria-labelledby="h-writing">
         <div class="section-head">
-            <h2 id="h-writing"><%= t('Blogs') %></h2>
+            <h2 id="h-writing"><%= __('blogs') %></h2>
             <% if (blogTotal > blogs.length) { %>
-            <a class="section-more" href="<%= localized_url("/blog/") %>" data-no-window><%= t('All posts') %></a>
+            <a class="section-more" href="<%= localized_url("/blog/") %>" data-no-window><%= __('all_posts') %></a>
             <% } %>
         </div>
         <ul class="row-list">
@@ -176,12 +177,12 @@
 
     <% if (key === 'awards' && (info.awards || []).length > 0) { %>
     <section class="section awards" aria-labelledby="h-awards">
-        <div class="section-head"><h2 id="h-awards"><%= t('Honors') %></h2></div>
+        <div class="section-head"><h2 id="h-awards"><%= __('honors') %></h2></div>
         <ul class="cv-list">
             <% info.awards.slice().sort((a, b) => b.year - a.year).forEach(function (item) { %>
             <li class="cv-item">
                 <div class="cv-head">
-                    <span class="cv-title"><strong><%= t(item.name) %></strong>, <span class="muted"><%= t(item.committee) %></span></span>
+                    <span class="cv-title"><strong><%= item.name %></strong>, <span class="muted"><%= item.committee %></span></span>
                     <span class="cv-date"><%= item.year %></span>
                 </div>
             </li>

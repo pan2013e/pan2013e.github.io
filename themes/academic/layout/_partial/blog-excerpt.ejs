@@ -1,14 +1,15 @@
+<% const translated = chinese_blog_copy(item); const content = translated || item; %>
 <%# Blog row: title left, date flush right, optional one-line blurb below. %>
 <li class="row-item">
     <div class="row-head">
-        <a class="entry-title" href="<%= item.external_url || localized_url(item.path) %>"<% if (item.external_url) { %> target="_blank" rel="noopener"<% } %>><%= item.title %></a>
+        <a class="entry-title" href="<%= item.external_url || localized_url(item.path) %>"<% if (item.external_url) { %> target="_blank" rel="noopener"<% } %>><%= content.title %></a>
         <% if (item.date_precision === 'year') { %>
         <time class="row-aside" datetime="<%= date(item.date, 'YYYY') %>"><%= date(item.date, 'YYYY') %></time>
         <% } else { %>
         <time class="row-aside" datetime="<%= date(item.date, 'YYYY-MM-DD') %>"><%= date(item.date, dateFormat || 'MMM D') %></time>
         <% } %>
     </div>
-    <% const blurb = item.description || (item.excerpt ? strip_html(item.excerpt).trim() : ''); %>
-    <% if (blurb && !page.locale) { %><p class="row-sub"><%= truncate(blurb, { length: 180 }) %></p><% } %>
-    <% if (page.locale) { %><p class="row-sub translation-note">简体中文版暂无 · English only</p><% } %>
+    <% const blurb = content.description || (content.excerpt ? strip_html(content.excerpt).trim() : ''); %>
+    <% if (blurb && (translated || page.lang !== 'zh-CN')) { %><p class="row-sub"><%= truncate(blurb, { length: 180 }) %></p><% } %>
+    <% if (!translated && page.lang === 'zh-CN') { %><p class="row-sub translation-note"><%= __('translation_unavailable') %></p><% } %>
 </li>

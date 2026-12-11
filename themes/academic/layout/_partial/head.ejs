@@ -1,4 +1,5 @@
 <%
+    const isChinese = page.lang === 'zh-CN';
     // Fingerprint of the theme's CSS/JS; see scripts/utils.js.
     const v = `?v=${asset_version()}`;
     const asset = (p) => `${config.root}${p}${v}`;
@@ -14,8 +15,8 @@
     // The index's front-matter title is a placeholder ("Home Page"). A bare
     // name is a weak <title> for search results, so the home page gets a
     // descriptive one; every other page keeps "Name | Page".
-    const shortTitle = isIndex ? config.title : t(page.title || config.title);
-    const pageTitle = `${config.title} | ${isIndex ? t("Home") : shortTitle}`;
+    const shortTitle = isIndex ? config.title : page.title === 'Publications' ? __('publications') : page.title === 'Blogs' ? __('blogs') : (page.title || config.title);
+    const pageTitle = `${config.title} | ${isIndex ? __("home") : shortTitle}`;
     const pageUrl = full_url_for(page.path || '/');
 
     // Google Scholar indexes personal paper pages via these tags. authors is
@@ -35,6 +36,7 @@
     // Structured data. A Person on the home page ties the site to the social
     // and Scholar profiles; a ScholarlyArticle on each paper page complements
     // the citation_* tags, which only Google Scholar reads.
+    const profile = localized_data('profile');
     const socials = (theme.social || []).map(s => s.url)
         .filter(u => /^https?:/.test(u));
 
@@ -46,8 +48,8 @@
         description: pageDesc,
         sameAs: socials,
         jobTitle: 'Ph.D. Student',
-        knowsAbout: (theme.profile && theme.profile.focus) || undefined,
-        affiliation: (theme.info && theme.info.education || [])
+        knowsAbout: profile.focus,
+        affiliation: (profile.education || [])
             .map(e => ({ '@type': 'Organization', name: e.institution }))
             .filter((o, i, arr) => arr.findIndex(x => x.name === o.name) === i)
     } : isBlog ? {
@@ -78,10 +80,10 @@
     <meta name="author" content="<%= config.author %>">
     <%- autoCanonical(config, page) %>
     <% if (has_chinese_version(page)) { %>
-    <% const original = page.originalPath || page.path; %>
+    <% const original = original_path(page.path); %>
     <link rel="alternate" hreflang="en" href="<%= full_url_for(localized_url(original, 'en')) %>">
     <link rel="alternate" hreflang="zh-CN" href="<%= full_url_for(localized_url(original, 'zh-CN')) %>">
-    <% if (!page.locale) { %>
+    <% if (!isChinese) { %>
     <script>
     (function () {
         var preference;
