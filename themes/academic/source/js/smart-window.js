@@ -129,7 +129,7 @@ class SmartWindow {
                     if (pageEl) pageEl.style.paddingTop = '2rem';
 
                     // Chrome that only makes sense in a full tab.
-                    iframeDoc.querySelectorAll('.post.header.left, .site-prefs').forEach(el => {
+                    iframeDoc.querySelectorAll('.site-prefs').forEach(el => {
                         el.style.visibility = 'hidden';
                     });
                     // The window has its own title bar; the site nav would be

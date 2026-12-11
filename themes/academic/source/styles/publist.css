@@ -3,10 +3,15 @@
    on these exact selectors. At equal specificity the later sheet wins, so the
    filter bar and year markers stayed white on a dark page. The extra :root
    raises specificity just enough to take them back. */
+/* The list is scanned, not read: interface face, not the article serif. */
+.page.wide .rendered {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
 :root .publist-search-panel {
-    /* Pulls the filter bar up under the page title; tracks the 1.75rem gap
-       below .post.header.right in post.css (was -4rem with a 3rem gap). */
-    margin-top: -2.75rem;
+    margin-top: 0;
     background: var(--background);
 }
 
@@ -370,3 +375,131 @@
     font-size: 0.9rem;
 }
 
+
+/* --- Single column ----------------------------------------------------------
+   The plugin lays each year out as a flex row with the year in a left margin.
+   Restack it like the home page: the year is a section heading with a hairline,
+   entries sit below it at the page's one left edge. */
+:root .pub-list {
+    margin: 1.75rem 0 0;
+}
+
+:root .pub-list section.year {
+    display: block;
+    margin: 0 0 2.25rem;
+    padding: 0;
+}
+
+:root .pub-list section.year + section.year {
+    border-top: none;
+}
+
+:root .pub-list .year-mark-wrapper {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0 0 1.1rem;
+    padding: 0 0 0.5rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+:root .pub-list .year-mark {
+    position: static;
+    display: inline;
+    margin: 0;
+    padding: 0;
+    transform: none;
+}
+
+:root .pub-list .year-mark::before {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    color: var(--dark);
+}
+
+:root .pub-list section.year ul {
+    margin: 0;
+    padding: 0;
+}
+
+:root .pub-list section.year ul li {
+    margin: 0;
+    padding: 0;
+}
+
+:root .pub-list section.year ul li + li {
+    margin-top: 1.15rem;
+}
+
+:root .pub-list .pub-block {
+    margin: 0;
+    padding: 0;
+}
+
+/* Filter bar: "Filters (6/6)" on one line, flush with the page edge, and no
+   rule of its own — the first year heading supplies one. */
+:root .publist-search-panel {
+    border-bottom: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+:root .publist-search-panel .publist-filters-header {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin-left: 0;
+    font-size: 0.85rem;
+}
+
+:root .publist-search-panel .publist-filters-header h4 {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+:root .publist-filters-header footer {
+    color: var(--muted);
+}
+
+:root .publist-search-panel {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+:root .publist-search-panel .publist-filters-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin: 0;
+}
+
+/* Plain inline text: as a flex row, a wrapped author picked up the per-name
+   left margin and started its line indented. */
+:root .pub-list .pub-authors {
+    display: block;
+}
+
+:root .pub-list .pub-authors .pub-author {
+    margin-left: 0;
+}
+
+:root .publist-search-panel .publist-filters-row > details:first-child {
+    margin-left: 0;
+}
+
+/* On a phone the two dropdowns do not fit beside the label: give them their
+   own line instead of letting them stack in a narrow column. */
+@media only screen and (max-width: 600px) {
+    :root .publist-search-panel .publist-filters-row {
+        flex-basis: 100%;
+        flex-wrap: nowrap;
+    }
+}

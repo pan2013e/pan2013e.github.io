@@ -6,23 +6,20 @@
         if (!years.length || years[years.length - 1].year !== y) years.push({ year: y, items: [] });
         years[years.length - 1].items.push(p);
     });
+    // Year headings only earn their place once posts span several years.
+    const showYears = years.length > 1;
 %>
 <div class="page">
     <%- partial('_partial/site-header') %>
-    <header class="post header right">
+    <header class="page-header">
         <h1><%= page.title %></h1>
         <% if (page.description) { %><p class="page-lede"><%- page.description %></p><% } %>
-        <p class="post-meta"><a href="<%- config.root %>rss2.xml" data-no-window target="_blank" rel="noopener">Subscribe via RSS</a></p>
+        <p class="meta-line"><a href="<%- config.root %>rss2.xml" data-no-window target="_blank" rel="noopener">Subscribe via RSS</a></p>
     </header>
-    <% if (years.length === 0) { %>
-    <div class="right"><p class="muted">No posts yet.</p></div>
-    <% } %>
-    <%# Year labels only earn their margin once posts span several years;
-        with one year they are a third column for a single heading. %>
-    <% const showYears = years.length > 1; %>
+    <% if (years.length === 0) { %><p class="muted">No posts yet.</p><% } %>
     <% years.forEach(function (group) { %>
-    <% if (showYears) { %><h2 class="left year-label"><%= group.year %></h2><% } %>
-    <section class="right" aria-label="Posts from <%= group.year %>">
+    <section class="section" aria-label="Posts from <%= group.year %>">
+        <% if (showYears) { %><div class="section-head"><h2><%= group.year %></h2></div><% } %>
         <ul class="row-list">
             <% group.items.forEach(function (item) { %><%- partial('_partial/blog-excerpt', { item: item, dateFormat: showYears ? 'MMM D' : 'MMM D, YYYY' }) %><% }); %>
         </ul>

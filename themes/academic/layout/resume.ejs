@@ -1,12 +1,10 @@
-<div class="page<%= page.wide ? ' wide' : '' %>">
+<div class="page">
     <%- partial('_partial/site-header') %>
-    <%- partial('_partial/post-nav') %>
-    <header class="post header right">
+    <header class="page-header">
         <h1><%= page.title %></h1>
     </header>
-    <div class="rendered">
+    <article class="rendered">
         <%- page.content %>
-    </div>
+    </article>
     <%- partial('_partial/footer') %>
-    <%- theme_js('js/format-two-columns.js') %>
 </div>

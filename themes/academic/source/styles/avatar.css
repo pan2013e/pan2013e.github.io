@@ -1,14 +1,7 @@
 /* Portrait shown in the page header.
  *
- * Layout contract: the *slot* owns the geometry, the *photo* does not. The
- * slot is a normal grid item with a fixed height and the width of its column;
- * the photo is absolutely positioned inside it, anchored to the slot's right
- * edge so it lines up with the margin headings below.
- *
- * That separation is the point. Previously the script measured each image and
- * wrote explicit pixel width/height onto the element, so every click resized
- * the grid track and reflowed the entire page — the flash. Now a wider photo
- * simply reaches further left into the margin and nothing else moves.
+ * The slot is a fixed-width box beside the name; the photo fills it at a
+ * fixed 4:5 ratio, so nothing reflows when the picture changes.
  *
  * The photo starts on the headshot; clicking cycles the travel photos listed
  * under avatar_rotator.images in _config.yml, wrapping back to the headshot.
@@ -16,40 +9,31 @@
 
 .avatar-slot {
     position: relative;
-    width: 100%;
-    height: var(--avatar-height);
-
-    /* Height drives the size; width follows from the image's aspect ratio.
-       Capped so a panorama cannot reach past the left edge of the window. */
-    --avatar-height: 12rem;
-    --avatar-max-width: min(20rem, 34vw);
+    width: var(--avatar-width);
+    --avatar-width: 9.5rem;
 }
 
+/* A fixed 4:5 box. The picture is a cover-cropped background, so a landscape
+   travel photo is cropped to the same frame instead of changing the box —
+   switching photos can never move the text beside it. */
 .avatar-img {
-    position: absolute;
-    top: 0;
-    right: 0;
-    height: 100%;
-    /* --avatar-ar is set by avatar.js from the loaded image's real dimensions;
-       the fallback is a portrait crop so the box is sensibly shaped before the
-       first photo arrives. */
-    aspect-ratio: var(--avatar-ar, 4 / 5);
-    max-width: var(--avatar-max-width);
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: 3px;
+    border-radius: 6px;
     background-color: var(--rule);
     background-size: cover;
-    background-position: center;
+    background-position: center 30%;
     background-repeat: no-repeat;
-    box-shadow: 0 1px 3px var(--shadow), 0 6px 18px var(--shadow);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 4px 16px var(--shadow);
 
-    /* Discourage casual saving and dragging of the photos. Note this is a
-       deterrent, not protection: the files are still ordinary URLs. Also stops
-       a click-drag from selecting the caption text while cycling photos. */
+    /* Discourage casual saving and dragging of the photos. A deterrent, not
+       protection: the files are still ordinary URLs. */
     user-select: none;
     -webkit-user-select: none;
     -webkit-user-drag: none;
-    -webkit-touch-callout: none;  /* iOS long-press "Save Image" sheet */
+    -webkit-touch-callout: none;
 }
 
 .nojs-portrait {
@@ -151,33 +135,23 @@
     }
 }
 
-/* Single-column layout: the slot spans the full width, so centre the photo
-   rather than pinning it to an edge — there is no margin column for it to
-   align with here. */
-@media only screen and (max-width: 919px) {
-    .avatar-slot {
-        --avatar-height: 13rem;
-        --avatar-max-width: 100%;
-    }
-
-    .avatar-img {
-        right: auto;
-        left: 50%;
-        transform: translateX(-50%);
-    }
-}
-
-/* Wider viewports get a taller portrait, but it stays bounded — the previous
-   script scaled it against the height of the text beside it, which produced a
-   very large photo at some widths. */
 @media only screen and (min-width: 1100px) {
     .avatar-slot {
-        --avatar-height: 13rem;
+        --avatar-width: 10.5rem;
     }
 }
 
-@media only screen and (min-width: 1500px) {
+@media only screen and (max-width: 600px) {
     .avatar-slot {
-        --avatar-height: 14rem;
+        --avatar-width: 6.5rem;
+    }
+
+    .avatar-img .avatar-hint {
+        display: none;
+    }
+
+    .avatar-img .avatar-caption {
+        padding: 0.25rem 0.35rem;
+        font-size: 0.6rem;
     }
 }

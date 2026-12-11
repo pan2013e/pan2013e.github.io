@@ -37,10 +37,10 @@
     --code-builtin: #0a6a4a;
     --code-meta: #1f7199;
 
-    /* Reading measure, applied to the body column. Deliberately capped: past
-       ~75 characters a line the eye loses its place returning to the left
-       edge, so wide viewports get wider margins rather than longer lines. */
-    --measure: 36rem;
+    /* One centred column for every page. 42rem keeps article prose near 75
+       characters a line; wide viewports get wider margins, not longer lines. */
+    --measure: 42rem;
+    --gutter: 1.25rem;
 
     /* Box-and-arrow "opens in a new tab" glyph, matching the floating window's
        own control. Used as a mask, so the fill colour here is irrelevant. */
@@ -57,6 +57,9 @@
     /* Plain right-pointing arrow for "read more" style links. */
     --icon-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.5 2.5 14 8l-5.5 5.5-1.06-1.06L10.88 8.75H2v-1.5h8.88L7.44 3.56z'/%3E%3C/svg%3E");
 
+    /* Serif for display (names, page titles) and long-form article prose;
+       sans for everything that is scanned rather than read: lists, dates,
+       navigation, metadata. */
     --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
     --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -95,144 +98,129 @@
     color-scheme: dark;
 }
 
-/* Reserving the scrollbar gutter keeps the layout from jumping sideways when
-   filtering the publication list changes the page height.
-
-   `both-edges` reserves the same width on the left as the scrollbar takes on
-   the right; with plain `stable` the content block sits about 15px off centre.
-   Browsers that do not know the keyword fall back to `stable`, keeping the
-   no-jump behaviour. */
+/* Reserving the scrollbar gutter on both edges keeps the centred column from
+   jumping sideways when filtering the publication list changes page height. */
 html {
     scrollbar-gutter: stable both-edges;
 }
 
-/* Theme switching is deliberately instant. Transitioning the page background
-   cross-fades every surface at once, which reads as a smear rather than a
-   polish — and leaves the page in a half-toned state if frames stall. */
+/* Theme switching is deliberately instant: transitioning the page background
+   cross-fades every surface at once, which reads as a smear. */
 
 html, body {
-    font-family: var(--font-serif);
-    line-height: 1.55;
-    font-size: 17px;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
     color: var(--dark);
     background: var(--background);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* On a large display the binding constraint is line length, not width: the
+   type grows and the rem-based column grows with it, so characters per line
+   stay put. */
+@media only screen and (min-width: 1500px) {
+    html, body { font-size: 17px; }
+}
+
+@media only screen and (min-width: 1900px) {
+    html, body { font-size: 18px; }
 }
 
 a {
-    text-decoration: none;
     color: var(--accent);
+    text-decoration: none;
 }
 
 a:hover {
     color: var(--accent-strong);
     text-decoration: underline;
-    text-underline-offset: 0.15em;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-    border-radius: 1px;
+    border-radius: 2px;
 }
 
-/* Links that leave the site get a small mark, so a new tab is never a
-   surprise. hexo's external_link config already adds target="_blank" to
-   off-site links, so the attribute is the signal — no extra markup needed.
-
-   The glyph is the same box-and-arrow used by the floating window's "open in
-   new tab" control, drawn as a mask rather than a background image so it takes
-   its colour from the text and stays consistent in both themes. A text arrow
-   (↗) was tried first and sat badly on the baseline at small sizes.
-
-   Excluded: mailto (kept as a guard — the address is a hover box now, not a
-   link), anything inside the floating-window chrome, and anything opting out
-   with data-no-icon. */
+/* Off-site links get a small box-and-arrow mark so a new tab is never a
+   surprise. hexo's external_link config adds target="_blank", so the
+   attribute is the signal. Drawn as a mask so it takes the text colour. */
 a[target="_blank"]:not([href^="mailto:"]):not([data-no-icon])::after {
     content: "";
     display: inline-block;
-    width: 0.72em;
-    height: 0.72em;
-    margin-left: 0.24em;
+    width: 0.7em;
+    height: 0.7em;
+    margin-left: 0.22em;
     vertical-align: -0.01em;
     background-color: currentColor;
-    opacity: 0.55;
-    -webkit-mask-image: var(--icon-external);
-    mask-image: var(--icon-external);
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
+    opacity: 0.5;
+    -webkit-mask: var(--icon-external) center / contain no-repeat;
+    mask: var(--icon-external) center / contain no-repeat;
 }
 
 a[target="_blank"]:hover::after {
     opacity: 1;
 }
 
-/* The window chrome has its own control, and the publication list's own links
-   are already labelled. */
 .smart-window-modal a::after,
 .pub-links a::after {
     content: none;
 }
 
 h1, h2, h3, h4, h5, h6 {
-    margin-top: 0rem;
+    margin-top: 0;
     font-weight: 600;
     letter-spacing: -0.005em;
 }
 
 h1 {
-    font-size: 1.9rem;
-    line-height: 1.25;
-    margin-bottom: 0.75rem;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    margin-bottom: 0.5rem;
 }
 
-h2 {
+h2, h3 {
     font-size: 1rem;
     line-height: 1.4;
-    margin-bottom: 0;
-}
-
-h3 {
-    font-size: 1rem;
-    line-height: 1.4;
-}
-
-hr {
-  border: none;
-  border-top: 1px solid var(--rule);
-  margin: 1em 0;
-  max-width: 50vw;
 }
 
 p {
-    margin-top: 0px;
+    margin-top: 0;
 }
 
 small, .muted {
     color: var(--muted);
 }
 
-img {
-    width: 100%;
+strong {
+    font-weight: 600;
 }
 
-table{
+hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 2rem 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Hexo's highlighter emits a two-cell table (gutter + code). */
+table {
     table-layout: fixed;
     width: 100%;
-}
-
-td {
-    width: 2rem;
-    word-wrap:break-word
-}
-td+td {
-width: auto;
+    border-collapse: collapse;
 }
 
 td.gutter {
@@ -240,194 +228,177 @@ td.gutter {
 }
 
 pre {
-    white-space: pre-wrap;       /* Since CSS 2.1 */
-    white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
-    white-space: -pre-wrap;      /* Opera 4-6 */
-    white-space: -o-pre-wrap;    /* Opera 7 */
-    word-wrap: break-word;       /* Internet Explorer 5.5+ */
+    white-space: pre-wrap;
+    word-wrap: break-word;
 }
 
 code, kbd, samp, pre {
     font-family: var(--font-mono);
-    font-size: 0.85em;
-}
-
-.code {
-    line-height: 1.45;
+    font-size: 0.86em;
 }
 
 pre * {
     display: inline;
 }
 
+/* --- Page frame ------------------------------------------------------------
+   Every page is one centred column. No margin column, no grid: headings sit
+   above their content, so the page reads top to bottom with one left edge. */
 
 .page {
-    display: grid;
-    grid-template-columns: 0.5rem auto 0.5rem;
-    grid-template-rows: auto auto auto auto auto;
-    column-gap: 1rem;
-    row-gap: 1rem;
-    padding-top: 3rem;
-}
-
-
-.left {
-    grid-column-start: 2;
-    grid-column-end: 2;
-    text-align: left;
-}
-
-.right {
-    grid-column-start: 2;
-    grid-column-end: 2;
-    margin-bottom: 1rem;
-    /* Cap the reading measure at ~68 characters. Without this the grid column
-       stretches to the viewport and body text runs past 90 characters a line. */
+    box-sizing: content-box;
     max-width: var(--measure);
+    margin: 0 auto;
+    padding: 0 var(--gutter) 2.5rem;
 }
 
-/* Pages that set `wide: true` in front matter opt out of the reading measure —
-   the publication list and any wide tables manage their own width. */
-.page.wide .right, .publication.right, .rendered {
-    max-width: none;
+@media only screen and (min-width: 600px) {
+    :root { --gutter: 2rem; }
 }
 
-.header {
-    align-self: end;
-    padding-right: 0rem;
+/* --- Top bar -------------------------------------------------------------- */
+
+.site-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    padding: 1.4rem 0 0.8rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9rem;
 }
 
-.header.left {
-    justify-self: center;
-    padding-right: 0rem;
-}
-
-/* Section labels in the left margin. These are real headings; the margin
-   position is presentational only. */
-h2.left, .left > h2 {
-    overflow-wrap: normal;
-    hyphens: none;
-    line-height: 1.25;
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
+.site-brand {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
     font-weight: 600;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--muted);
-    /* Single column: a plain left-aligned heading above its section. */
-    margin: 1.5rem 0 0.1rem 0;
+    color: var(--dark);
+    letter-spacing: -0.005em;
 }
 
-/* Small navigation link under a margin heading. Styled as a link rather than
-   as quiet label text: in muted grey with no underline it read as a caption,
-   and visitors had no cue that it goes anywhere. */
-.left .section-sub {
-    display: inline-block;
-    margin-top: 0.4rem;
-    font-family: var(--font-sans);
-    font-size: 0.74rem;
-    letter-spacing: 0.02em;
-    text-transform: none;
-    font-weight: 500;
+.site-brand:hover {
     color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.22em;
-    text-decoration-thickness: 1px;
-    white-space: nowrap;
+    text-decoration: none;
 }
 
-.left .section-sub::after {
+.site-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.4rem;
+}
+
+.site-menu a {
+    color: var(--muted);
+    padding: 0.2rem 0;
+}
+
+.site-menu a:hover {
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.site-menu a[aria-current="page"] {
+    color: var(--dark);
+    box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* --- Home: hero ------------------------------------------------------------
+   Text left, portrait right, top-aligned. The photo box is a fixed size; the
+   picture inside is cropped to fit (see avatar.css). */
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2.5rem;
+    align-items: start;
+}
+
+.hero h1 {
+    font-size: 2.25rem;
+    margin-bottom: 0.3rem;
+}
+
+.site-headline {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.site-bio {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.site-bio strong {
+    font-weight: 600;
+}
+
+.site-open-to {
+    margin: 0.9rem 0 0;
+    padding: 0.45rem 0.75rem;
+    border-left: 2px solid var(--accent);
+    background: var(--hover);
+    font-size: 0.93rem;
+}
+
+.profile-links ul {
+    list-style: none;
+    margin: 1.1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.35rem;
+    font-size: 0.88rem;
+}
+
+.profile-links li > a,
+.profile-links li > .email-reveal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    color: var(--dark);
+    padding: 0.15rem 0;
+}
+
+.profile-links li > a:hover,
+.profile-links li > .email-reveal:hover {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.profile-links li[data-icon] > :first-child::before {
     content: "";
-    display: inline-block;
-    width: 0.6em;
-    height: 0.6em;
-    margin-left: 0.35em;
-    background-color: currentColor;
-    -webkit-mask-image: var(--icon-arrow-right);
-    mask-image: var(--icon-arrow-right);
+    flex: none;
+    width: 1em;
+    height: 1em;
+    background-color: var(--muted);
     -webkit-mask-size: contain;
     mask-size: contain;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     -webkit-mask-position: center;
     mask-position: center;
-    transition: transform 0.15s ease;
 }
 
-.left .section-sub:hover {
-    color: var(--accent-strong);
-    text-decoration-thickness: 2px;
+.profile-links li > :hover::before {
+    background-color: currentColor;
 }
 
-.left .section-sub:hover::after {
-    transform: translateX(2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .left .section-sub::after {
-        transition: none;
-    }
-}
-
-.footnotes-side {
-    display: none;
-}
-.footnotes-bottom {
-    display: block;
-}
-
-.info-enum {
-    list-style-type: none;
-    padding-left: 0;
-    margin-top: 0;
-}
-
-.info-enum > li {
-    margin-bottom: 0.7rem;
-}
-
-.info-enum > li:last-child {
-    margin-bottom: 0;
-}
-
-.info-enum li[item-tag] {
-    list-style: none;
-    position: relative;
-    padding-left: 3rem;
-}
-
-.info-enum li[item-tag]::before {
-    content: attr(item-tag);
-    position: absolute;
-    left: 0;
-    top: 0.1em;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--muted);
-}
-
-/* Nested detail lines (advisors, sub-institutions). */
-.info-enum ul {
-    list-style: none;
-    padding-left: 0;
-    margin: 0.15rem 0 0 0;
-}
-
-.info-enum ul li {
-    color: var(--muted);
-    font-size: 0.92rem;
-}
-
-.entry-meta {
-    display: block;
-    color: var(--muted);
-    font-size: 0.92rem;
-}
+.profile-links li[data-icon="mail"] > :first-child::before { -webkit-mask-image: var(--icon-mail); mask-image: var(--icon-mail); }
+.profile-links li[data-icon="github"] > :first-child::before { -webkit-mask-image: var(--icon-github); mask-image: var(--icon-github); }
+.profile-links li[data-icon="scholar"] > :first-child::before { -webkit-mask-image: var(--icon-scholar); mask-image: var(--icon-scholar); }
+.profile-links li[data-icon="cv"] > :first-child::before { -webkit-mask-image: var(--icon-cv); mask-image: var(--icon-cv); }
+.profile-links li[data-icon="albums"] > :first-child::before { -webkit-mask-image: var(--icon-albums); mask-image: var(--icon-albums); }
 
 /* --- Email hover box ------------------------------------------------------
-   Not a mailto link: the address is spelled out and base64'd in the markup and
-   only revealed on hover, focus or tap. The dotted underline and help cursor
-   signal that this shows something rather than navigating somewhere. */
+   Not a mailto link: the address is spelled out and base64'd in the markup
+   and only revealed on hover, focus or tap. */
 
 .email-item {
     position: relative;
@@ -436,20 +407,10 @@ h2.left, .left > h2 {
 
 .email-reveal {
     font: inherit;
-    color: inherit;
     background: none;
     border: none;
     padding: 0;
     cursor: help;
-}
-
-.email-reveal:hover {
-    color: var(--accent);
-}
-
-.email-reveal:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
 }
 
 .email-box {
@@ -470,11 +431,9 @@ h2.left, .left > h2 {
     box-shadow: 0 4px 14px var(--shadow);
     opacity: 0;
     visibility: hidden;
-    /* Selectable once shown, so it can still be copied by hand. */
     user-select: text;
 }
 
-/* Caret pointing back at the label. */
 .email-box::after {
     content: "";
     position: absolute;
@@ -492,34 +451,459 @@ h2.left, .left > h2 {
     visibility: visible;
 }
 
-/* On a narrow screen the box would overflow the viewport when centred on a
-   label near the edge; pin it to the left instead. */
-@media only screen and (max-width: 600px) {
-    .email-box {
-        left: 0;
-        transform: none;
-    }
+/* --- Sections ---------------------------------------------------------------
+   Heading row: small-caps label left, "All …" link right, hairline below. */
 
-    .email-box::after {
-        left: 1.5rem;
-    }
+.section {
+    margin-top: 3rem;
 }
 
-.site-bio {
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.section-head h2 {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--dark);
+}
+
+.section-more {
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.section-more::after {
+    content: "";
+    display: inline-block;
+    width: 0.62em;
+    height: 0.62em;
+    margin-left: 0.35em;
+    background-color: currentColor;
+    -webkit-mask: var(--icon-arrow-right) center / contain no-repeat;
+    mask: var(--icon-arrow-right) center / contain no-repeat;
+    transition: transform 0.15s ease;
+}
+
+.section-more:hover::after {
+    transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section-more::after { transition: none; }
+}
+
+/* --- Rows: publications, projects, writing, news ---------------------------
+   Title left, date or venue flush right in tabular figures — the same right
+   column the CV dates use — then a detail line and an optional meta line. */
+
+.row-list,
+.cv-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.row-item + .row-item {
+    margin-top: 1.15rem;
+}
+
+.row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+}
+
+.row-aside,
+.cv-date {
+    flex: none;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.entry-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--dark);
+}
+
+.entry-title a {
+    color: inherit;
+}
+
+a.entry-title:hover,
+.entry-title a:hover {
+    color: var(--accent);
+}
+
+.row-sub {
+    margin: 0.2rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.entry-authors b {
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.project-summary {
+    color: var(--dark);
+}
+
+/* Meta line: facts in grey, links in the accent, separated by middots. The
+   separator is an inline-block pseudo-element so a link's hover underline
+   does not run through it. */
+.meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin: 0.3rem 0 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.meta-line > * + *::before {
+    content: "\00b7";
+    display: inline-block;
+    margin: 0 0.55em;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.meta-line a {
+    font-weight: 500;
+}
+
+.news-text a {
+    color: var(--dark);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.18em;
+}
+
+.news-text a:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+}
+
+/* --- CV rows --------------------------------------------------------------- */
+
+.cv-item + .cv-item {
+    margin-top: 1.15rem;
+}
+
+.cv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+}
+
+.cv-title em {
+    font-style: normal;
+    color: var(--muted);
+}
+
+.entry-meta {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.cv-misc {
+    list-style: none;
+    margin: 0.1rem 0 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.cv-highlights {
+    list-style: none;
+    margin: 0.4rem 0 0;
+    padding: 0 0 0 1em;
+    font-size: 0.93rem;
+    line-height: 1.55;
+}
+
+/* An en dash hung in a 1em indent instead of a bullet. */
+.cv-highlights li {
+    position: relative;
+}
+
+.cv-highlights li + li {
+    margin-top: 0.25rem;
+}
+
+.cv-highlights li::before {
+    content: "\2013";
+    position: absolute;
+    left: -1em;
+    color: var(--muted);
+}
+
+/* --- Skills ---------------------------------------------------------------- */
+
+.def-list {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.45rem 1.5rem;
     margin: 0;
 }
 
-.site-footer {
-    margin-top: 4rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
+.def-list dt {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.def-list dd {
+    margin: 0;
+    font-size: 0.93rem;
+}
+
+/* --- Inner pages ------------------------------------------------------------ */
+
+.page-header {
+    margin-bottom: 2.25rem;
+}
+
+.page-header h1 {
+    margin-bottom: 0.5rem;
+}
+
+.page-lede {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--muted);
+}
+
+.page-header .meta-line {
+    margin-top: 0.6rem;
+}
+
+.paper-header .kicker {
+    margin: 0 0 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.paper-authors {
+    margin: 0;
+    font-size: 0.98rem;
+    color: var(--muted);
+}
+
+.paper-authors b {
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.1rem 0 0;
+}
+
+.paper-links a {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.paper-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* --- Article prose ----------------------------------------------------------
+   Long-form text is set in the serif at a slightly larger size; headings,
+   captions and code stay in the interface faces. */
+
+.rendered {
+    font-family: var(--font-serif);
+    font-size: 1.075rem;
+    line-height: 1.7;
+}
+
+.rendered > :first-child {
+    margin-top: 0;
+}
+
+.rendered p,
+.rendered ul,
+.rendered ol,
+.rendered blockquote,
+.rendered figure,
+.rendered pre {
+    margin: 0 0 1.15em;
+}
+
+.rendered h2,
+.rendered h3,
+.rendered h4 {
     font-family: var(--font-sans);
+    line-height: 1.35;
+}
+
+.rendered h2 {
+    font-size: 1.25rem;
+    margin: 2.2em 0 0.7em;
+}
+
+.rendered h3 {
+    font-size: 1.05rem;
+    margin: 1.8em 0 0.5em;
+}
+
+.rendered ul,
+.rendered ol {
+    padding-left: 1.4em;
+}
+
+.rendered li + li {
+    margin-top: 0.35em;
+}
+
+.rendered li > ul,
+.rendered li > ol {
+    margin: 0.35em 0 0;
+}
+
+.rendered blockquote {
+    padding: 0.1em 0 0.1em 1.1em;
+    border-left: 3px solid var(--rule);
+    color: var(--muted);
+}
+
+.rendered img {
+    display: block;
+    margin: 1.5em auto;
+    border-radius: 4px;
+}
+
+.rendered code {
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    background: var(--code-bg);
+}
+
+.rendered pre code,
+.rendered figure.highlight code {
+    padding: 0;
+    background: none;
+}
+
+.rendered figure.highlight,
+.rendered > pre {
+    overflow-x: auto;
+    padding: 0.9rem 1.1rem;
+    border-radius: 6px;
+    background: var(--code-bg);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.rendered figure.highlight pre {
+    margin: 0;
+}
+
+.rendered > table {
+    table-layout: auto;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    margin: 0 0 1.25em;
+}
+
+.rendered th,
+.rendered td:not(.gutter):not(.code) {
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+}
+
+.rendered strong {
+    font-weight: 700;
+}
+
+/* Footnotes collect at the end of the article. */
+.rendered .footnotes {
+    margin-top: 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    color: var(--muted);
+}
+
+/* --- Blog furniture -------------------------------------------------------- */
+
+.post-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+}
+
+.post-pager a {
+    display: flex;
+    flex-direction: column;
+    max-width: 48%;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+.pager-newer {
+    margin-left: auto;
+    text-align: right;
+}
+
+.pager-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* --- Footer ---------------------------------------------------------------- */
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-top: 4.5rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
     font-size: 0.8rem;
     color: var(--muted);
-    /* Spans the margin and body columns rather than sitting in the body one,
-       so the rule above it runs the full width of the content block. */
-    max-width: none;
-    text-align: left;
 }
 
 .site-footer a {
@@ -532,26 +916,20 @@ h2.left, .left > h2 {
     color: var(--accent);
 }
 
-.site-footer p {
-    margin: 0 0 0.35rem 0;
+.footer-legal {
+    margin: 0;
 }
-
-/* --- Preference controls --------------------------------------------------
-   Explicit segmented controls rather than a sentence with a hidden verb. Each
-   row states what is being set, and every option is visible with the active
-   one marked — so the current state is readable without clicking anything. */
 
 .site-prefs {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem 2rem;
-    margin: 0 0 1.1rem 0;
 }
 
 .pref-row {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.5rem;
 }
 
 .pref-label {
@@ -567,9 +945,6 @@ h2.left, .left > h2 {
     gap: 0.15rem;
 }
 
-/* Plain text options; the active one is marked like the current nav item.
-   The filled navy segments drew more attention than anything else on the
-   page, for a setting most visitors never touch. */
 .pref-options button {
     font: inherit;
     font-size: 0.78rem;
@@ -591,704 +966,45 @@ h2.left, .left > h2 {
     box-shadow: inset 0 -1px 0 var(--dark);
 }
 
-.pref-options button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-}
-
 /* The controls do nothing until their script wires them up. */
 .site-prefs:not(.is-ready) {
     visibility: hidden;
 }
 
-/* On a touch screen the profile links were 20px tall — under the 24px minimum
-   target size, and easy to mis-tap when they sit on one line separated by
-   middots. Padding raises the hit area without changing how they read. */
+/* --- Phones ---------------------------------------------------------------- */
+
 @media only screen and (max-width: 600px) {
-    .entry-list a,
-    .info-enum a {
-        padding: 0.12rem 0;
-    }
-}
-
-/* "In a floating window" is a long label; on a phone the row is stacked so it
-   never has to fit beside its own heading. */
-@media only screen and (max-width: 600px) {
-    .site-prefs {
-        gap: 0.9rem;
-    }
-
-    .pref-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.3rem;
-    }
-
-    .pref-options button {
-        padding: 0.45rem 0.4rem;
-    }
-}
-
-/* --- No-JavaScript notice -------------------------------------------------
-   The page body is assembled at runtime (two-column re-parenting, portrait,
-   floating windows), so there is no meaningful static fallback. A <noscript>
-   block in layout.ejs hides .page and shows this instead. */
-
-.no-js-notice {
-    max-width: 32rem;
-    margin: 6rem auto;
-    padding: 0 1.5rem;
-    text-align: center;
-}
-
-.no-js-notice h1 {
-    font-size: 1.35rem;
-    margin-bottom: 0.75rem;
-}
-
-.no-js-notice p {
-    color: var(--muted);
-}
-
-.entry-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.entry-list > li {
-    margin-bottom: 0.6rem;
-}
-
-.entry-kicker {
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-right: 0.5em;
-}
-
-/* ---------------------------------------------------------------------------
-   Responsive grid.
-
-   Below 920px the page is one column: margin labels stack above their content.
-
-   From 920px up it is four tracks — [flex] [label] [body] [flex]. The two
-   outer tracks are `1fr`, so they absorb leftover width equally and the
-   content block stays optically centred instead of hugging the left edge.
-   The body track is capped at --measure; the label track is a fixed width
-   that steps up on larger screens. Wide viewports therefore add margin, not
-   line length.
-
-   The body track is a fixed minmax() rather than `auto` for a second reason:
-   an `auto` track is sized by its content, so filtering the publication list
-   changed the widest entry and shifted the whole layout sideways.
-   --------------------------------------------------------------------------- */
-
-.page {
-    grid-template-columns: 0 auto 0;
-}
-
-/* Single column, but wide enough that the text no longer fills it. The middle
-   track is capped at the reading measure and the outer tracks are 1fr, so the
-   content block is centred.
-
-   Without this the track ran the full width while .right stayed capped at
-   --measure, leaving the text hard against the left with a large dead strip on
-   the right — and the centred portrait sat off to one side of the text block's
-   own centre. Most visible just under the two-column threshold, and reachable
-   at any window size by zooming in. */
-@media only screen and (min-width: 600px) {
-    .page {
-        grid-template-columns:
-            minmax(1.5rem, 1fr)
-            minmax(0, var(--measure))
-            minmax(1.5rem, 1fr);
-    }
-
-    /* The publication list needs more room than a reading measure. */
-    .page.wide {
-        grid-template-columns:
-            minmax(1.5rem, 1fr)
-            minmax(0, 52rem)
-            minmax(1.5rem, 1fr);
-    }
-}
-
-@media only screen and (min-width: 920px) {
-    .page {
-        grid-template-columns:
-            minmax(1.5rem, 1fr)
-            fit-content(7.5rem)
-            minmax(0, var(--measure))
-            minmax(1.5rem, 1fr);
-        column-gap: 2.5rem;
-        padding-top: 6rem;
-    }
-
-    .left {
-        grid-column: 2;
-        max-width: none;
-        text-align: right;
-        padding-right: 0;
-    }
-
-    .right {
-        grid-column: 3;
-        max-width: none;
-        text-align: left;
-        margin-bottom: 1rem;
-    }
-
-    h2.left, .left > h2 {
-        max-width: 9rem;
-        margin: 0.35rem 0 0 auto;
-    }
-
-    /* Full-width across the label and body columns.
-
-       min-width:0 matters: a spanning grid item contributes its min-content to
-       the tracks it covers, so the footer's controls were widening the label
-       column by ~100px. That dead space sat to the left of the portrait and
-       made the page look left-heavy even though the outer tracks were equal. */
-    .site-footer {
-        grid-column: 2 / 4;
-        min-width: 0;
-    }
-
-    .header.left {
-        justify-self: right;
-        padding-right: 0;
-        margin-bottom: 2rem;
-    }
-
-    .header.right {
-        margin-bottom: 3rem;
-    }
-
-    /* Footnotes move from under the paragraph into the left margin. */
-    .footnotes-side {
-        display: block;
-    }
-
-    .footnotes-bottom {
-        display: none;
-    }
-}
-
-@media only screen and (min-width: 1100px) {
-    :root {
-        --measure: 40rem;
-    }
-
-    .page {
-        grid-template-columns:
-            minmax(2rem, 1fr)
-            fit-content(8.5rem)
-            minmax(0, var(--measure))
-            minmax(2rem, 1fr);
-    }
-}
-
-/* Only past this point is there enough room to lengthen the line and still
-   keep a real margin on both sides. 38rem is ~75 characters — the ceiling. */
-@media only screen and (min-width: 1500px) {
-    :root {
-        --measure: 42rem;
-    }
-
-    .page {
-        grid-template-columns:
-            minmax(2rem, 1fr)
-            fit-content(9rem)
-            minmax(0, var(--measure))
-            minmax(2rem, 1fr);
-    }
-}
-
-/* Pages flagged `wide: true` trade the reading measure for room — the
-   publication list carries a year rail and filter chrome that need it. */
-@media only screen and (min-width: 920px) {
-    .page.wide {
-        grid-template-columns:
-            minmax(1.5rem, 1fr)
-            11rem
-            minmax(0, 52rem)
-            minmax(1.5rem, 1fr);
-    }
-}
-
-@media only screen and (min-width: 1100px) {
-    .page.wide {
-        grid-template-columns:
-            minmax(2rem, 1fr)
-            13rem
-            minmax(0, 56rem)
-            minmax(2rem, 1fr);
-    }
-}
-
-/* One column width for everything.
-
-   The home page previously had a wider body track than the reading measure,
-   with .site-bio capped back down inside it. That left the bio's right edge
-   short of the publication and education entries beside it — a ragged right
-   boundary, and an asymmetric page: the unused strip on the right was wider
-   than the margin on the left even though the outer grid tracks are equal.
-
-   Now every block in the body column shares --measure, so the column is
-   exactly as wide as its content and the two 1fr tracks resolve equal. */
-
-/* On a large display the binding constraint is line length, not available
-   width, so the type scales up and --measure grows with it in rem — the
-   column gets physically wider while characters-per-line stays put. */
-@media only screen and (min-width: 1500px) {
-    html, body {
-        font-size: 19px;
-    }
-}
-
-@media only screen and (min-width: 1800px) {
-    html, body {
-        font-size: 21px;
-    }
-}
-
-/* ===========================================================================
-   Site navigation, CV rows, publication entries, project cards, dated lists.
-   =========================================================================== */
-
-/* --- Top bar ---------------------------------------------------------------
-   A single hairline-ruled row: name on the left, sections on the right. It
-   spans the label and body columns like the footer, so the page is framed by
-   two rules of the same width. */
-
-.site-header {
-    grid-column: 2;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.5rem;
-    padding-bottom: 0.65rem;
-    margin-bottom: 1.25rem;
-    border-bottom: 1px solid var(--rule);
-    font-family: var(--font-sans);
-    font-size: 0.86rem;
-}
-
-.site-brand {
-    color: var(--dark);
-    font-weight: 600;
-    letter-spacing: 0.01em;
-}
-
-.site-brand:hover {
-    color: var(--accent);
-    text-decoration: none;
-}
-
-.site-menu ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.3rem;
-}
-
-.site-menu a {
-    color: var(--muted);
-    padding: 0.2rem 0;
-}
-
-.site-menu a:hover {
-    color: var(--accent);
-    text-decoration: none;
-}
-
-/* Current section: darker text and a short accent underline, not a pill —
-   keeps the bar quiet. */
-.site-menu a[aria-current="page"] {
-    color: var(--dark);
-    box-shadow: inset 0 -2px 0 var(--accent);
-}
-
-/* --- Home header -----------------------------------------------------------*/
-
-.site-headline {
-    margin: -0.3rem 0 0.9rem 0;
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-    color: var(--dark);
-    opacity: 0.78;
-}
-
-.site-open-to {
-    margin: 0.75rem 0 0 0;
-    padding: 0.45rem 0.75rem;
-    border-left: 2px solid var(--accent);
-    background: var(--hover);
-    font-size: 0.93rem;
-}
-
-/* Profile links: one quiet row of icon + label under the bio. They are
-   deliberately unlike the top bar (site sections) — muted, iconed, no
-   separators — so the two rows no longer read as duplicate menus. */
-.profile-links ul {
-    list-style: none;
-    margin: 0.95rem 0 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.35rem;
-    font-family: var(--font-sans);
-    font-size: 0.84rem;
-}
-
-.profile-links li > a,
-.profile-links li > .email-reveal {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    color: var(--muted);
-    padding: 0.15rem 0;
-}
-
-.profile-links li > a:hover,
-.profile-links li > .email-reveal:hover {
-    color: var(--accent);
-    text-decoration: none;
-}
-
-.profile-links li[data-icon] > :first-child::before {
-    content: "";
-    flex: none;
-    width: 1em;
-    height: 1em;
-    background-color: currentColor;
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
-}
-
-.profile-links li[data-icon="mail"] > :first-child::before { -webkit-mask-image: var(--icon-mail); mask-image: var(--icon-mail); }
-.profile-links li[data-icon="github"] > :first-child::before { -webkit-mask-image: var(--icon-github); mask-image: var(--icon-github); }
-.profile-links li[data-icon="scholar"] > :first-child::before { -webkit-mask-image: var(--icon-scholar); mask-image: var(--icon-scholar); }
-.profile-links li[data-icon="cv"] > :first-child::before { -webkit-mask-image: var(--icon-cv); mask-image: var(--icon-cv); }
-.profile-links li[data-icon="albums"] > :first-child::before { -webkit-mask-image: var(--icon-albums); mask-image: var(--icon-albums); }
-
-/* --- CV rows ---------------------------------------------------------------
-   Title left, dates flush right in tabular figures, so the dates form a
-   column the eye can run down. */
-
-.cv-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.cv-item + .cv-item {
-    margin-top: 0.8rem;
-}
-
-.cv-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-}
-
-.cv-date,
-.project-year {
-    flex: none;
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.cv-misc {
-    list-style: none;
-    margin: 0.05rem 0 0 0;
-    padding: 0;
-    color: var(--muted);
-    font-size: 0.92rem;
-}
-
-.cv-highlights {
-    list-style: none;
-    margin: 0.35rem 0 0 0;
-    padding: 0;
-    font-size: 0.95rem;
-}
-
-/* An en dash hung in the gutter instead of a bullet: lighter, and the text
-   keeps the same left edge as the rows above it. */
-.cv-highlights li {
-    position: relative;
-}
-
-.cv-highlights li + li {
-    margin-top: 0.2rem;
-}
-
-.cv-highlights li::before {
-    content: "\2013";
-    position: absolute;
-    left: -1em;
-    color: var(--muted);
-}
-
-/* --- Rows (publications, writing, news) -----------------------------------
-   The same shape as a CV entry: title left, date or venue flush right in the
-   sans tabular face, detail line below. Every section on the home page
-   therefore starts at one left edge and keeps its dates in one right column. */
-
-.row-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.row-item + .row-item {
-    margin-top: 0.85rem;
-}
-
-.row-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1.25rem;
-}
-
-.row-aside {
-    flex: none;
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.row-sub {
-    margin: 0.1rem 0 0 0;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    color: var(--muted);
-}
-
-/* Titles in ink rather than link blue; the accent arrives on hover. */
-.entry-title {
-    color: var(--dark);
-    font-weight: 600;
-    line-height: 1.4;
-}
-
-.entry-title:hover {
-    color: var(--accent);
-}
-
-.entry-authors b {
-    color: var(--dark);
-    font-weight: 600;
-}
-
-/* PDF / Code sit at the end of the author line instead of on a third line. */
-.inline-link {
-    margin-left: 0.7em;
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    white-space: nowrap;
-}
-
-.entry-authors + .inline-link {
-    margin-left: 0.9em;
-}
-
-.entry-links {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.1rem 0.9rem;
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-}
-
-/* Paper pages: the same links as small outlined buttons under the venue. */
-.paper-links {
-    display: flex;
-    margin-top: 0.75rem;
-    gap: 0.4rem;
-}
-
-.paper-links a {
-    padding: 0.25rem 0.65rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-}
-
-.paper-links a:hover {
-    border-color: var(--accent);
-    text-decoration: none;
-}
-
-/* --- Projects --------------------------------------------------------------
-   A typographic list rather than boxed cards, so projects sit in the same
-   register as everything else on the page. */
-
-.project-list {
-    display: flex;
-    flex-direction: column;
-}
-
-.project-item + .project-item {
-    margin-top: 1.1rem;
-}
-
-.project-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.75rem;
-}
-
-.project-name {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.35;
-}
-
-.project-name a {
-    color: var(--dark);
-}
-
-.project-name a:hover {
-    color: var(--accent);
-}
-
-.project-summary {
-    margin: 0.1rem 0 0.2rem 0;
-    font-size: 0.93rem;
-}
-
-.project-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.2rem 1rem;
-    margin: 0;
-}
-
-.project-stack {
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.project-meta .entry-links {
-    margin-top: 0;
-}
-
-/* --- Skills ----------------------------------------------------------------*/
-
-.def-list {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: 0.35rem 1.25rem;
-    margin: 0;
-}
-
-.def-list dt {
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--muted);
-    padding-top: 0.22rem;
-}
-
-.def-list dd {
-    margin: 0;
-    font-size: 0.95rem;
-}
-
-/* --- Blog post furniture -------------------------------------------------*/
-
-.post-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2rem 0.5rem;
-    margin: 0;
-    font-family: var(--font-sans);
-    font-size: 0.82rem;
-    color: var(--muted);
-}
-
-.page-lede {
-    margin: 0 0 0.4rem 0;
-    color: var(--muted);
-}
-
-.post-pager {
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
-    margin-top: 2.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-}
-
-.post-pager a {
-    display: flex;
-    flex-direction: column;
-    max-width: 48%;
-    line-height: 1.4;
-}
-
-.pager-newer {
-    margin-left: auto;
-    text-align: right;
-}
-
-.pager-label {
-    font-family: var(--font-sans);
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-/* --- Layout adjustments for the top bar ------------------------------------*/
-
-.page {
-    padding-top: 1.25rem;
-}
-
-@media only screen and (min-width: 920px) {
-    .page {
-        padding-top: 2rem;
-    }
-
     .site-header {
-        grid-column: 2 / 4;
-        min-width: 0;
-        margin-bottom: 2.25rem;
-    }
-
-    .header.right {
         margin-bottom: 2rem;
     }
-}
 
-@media only screen and (max-width: 600px) {
+    .site-menu ul {
+        gap: 0.25rem 1rem;
+    }
+
+    /* Portrait above the text, small; the text keeps the full width. */
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.25rem;
+    }
+
+    .hero-photo {
+        order: -1;
+    }
+
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    .section {
+        margin-top: 2.5rem;
+    }
+
+    .row-head,
     .cv-head {
         flex-wrap: wrap;
         column-gap: 0.75rem;
@@ -1301,44 +1017,31 @@ h2.left, .left > h2 {
     }
 
     .def-list dd + dt {
-        margin-top: 0.5rem;
+        margin-top: 0.55rem;
     }
 
-
-    .site-menu ul {
-        gap: 0.25rem 1rem;
-    }
-}
-
-/* The header now carries a headline and focus tags, so it is taller than the
-   portrait; top-align the two so the photo sits level with the name instead
-   of hanging off the bottom of the bio. */
-@media only screen and (min-width: 920px) {
-    .index > .header.left,
-    .index > .header.right {
-        align-self: start;
+    .email-box {
+        left: 0;
+        transform: none;
     }
 
-    .index > .header.left {
-        margin-top: 0.4rem;
-    }
-}
-
-/* Phones: let a long title push its date or venue onto its own line. */
-@media only screen and (max-width: 600px) {
-    .row-head {
-        flex-wrap: wrap;
-        row-gap: 0;
+    .email-box::after {
+        left: 1.5rem;
     }
 
-    .cv-highlights {
-        padding-left: 1em;
+    /* Touch targets: raise the hit area without changing how links read. */
+    .profile-links li > a,
+    .profile-links li > .email-reveal,
+    .meta-line a {
+        padding: 0.2rem 0;
     }
-}
 
-/* The home page already sets the name as its heading; repeating it in the top
-   bar two lines above read as a stutter. Hidden, not removed, so the menu
-   keeps its right-hand position. */
-.index .site-brand {
-    visibility: hidden;
+    .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pref-options button {
+        padding: 0.45rem 0.4rem;
+    }
 }

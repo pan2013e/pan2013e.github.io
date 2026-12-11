@@ -1,9 +1,8 @@
 /* Portrait rotator.
  *
- * Responsibilities are deliberately small: fetch an image, publish its aspect
- * ratio as a custom property, and swap the background. All geometry lives in
- * avatar.css — the photo is absolutely positioned inside a fixed-height slot,
- * so changing pictures cannot reflow the page.
+ * Responsibilities are deliberately small: fetch an image and swap the
+ * background. All geometry lives in avatar.css — the photo is a fixed 4:5 box
+ * that crops whatever it shows, so changing pictures cannot reflow the page.
  *
  * An earlier version measured the neighbouring text and wrote explicit pixel
  * width/height onto the element on every load. That is what made the layout
@@ -14,7 +13,6 @@
     var avatarEl = document.getElementById('avatar-rotator');
     if (!avatarEl) return;
 
-    var slotEl = avatarEl.parentElement;
     var captionEl = avatarEl.querySelector('.avatar-caption');
     var options = avatarEl.querySelectorAll('.avatar-option[data-src]');
     if (!options || options.length === 0) return;
@@ -79,11 +77,6 @@
 
             img.onload = function () {
                 stopLoading();
-                if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-                    // The only geometry this script sets. CSS turns it into a
-                    // width via aspect-ratio against the slot's fixed height.
-                    slotEl.style.setProperty('--avatar-ar', img.naturalWidth + ' / ' + img.naturalHeight);
-                }
                 avatarEl.style.backgroundImage = 'url("' + src + '")';
                 if (captionEl) captionEl.textContent = caption;
                 avatarEl.setAttribute('aria-label', caption ? 'Photo: ' + caption : 'Portrait');
